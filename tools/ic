@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Guard around ibmcloud: refuses to run against the shared configuration in ~/.bluemix.
+set -uo pipefail
+
+refuse() { echo "ic: $*" >&2; exit 2; }
+
+[ -n "${IBMCLOUD_HOME:-}" ] || refuse "IBMCLOUD_HOME is not set. Export a folder of your own first."
+[ -d "$IBMCLOUD_HOME" ] || refuse "IBMCLOUD_HOME ($IBMCLOUD_HOME) is not a directory."
+
+physical() { (cd -P "$1" 2>/dev/null && pwd -P); }
+
+home=$(physical "$HOME")
+mine=$(physical "$IBMCLOUD_HOME")
+[ "$mine" != "$home" ] || refuse "IBMCLOUD_HOME is your home folder. Its .bluemix is the shared configuration."
+if [ -e "$mine/.bluemix" ] && [ -e "$home/.bluemix" ]; then
+  [ "$(physical "$mine/.bluemix")" != "$(physical "$home/.bluemix")" ] ||
+    refuse "IBMCLOUD_HOME/.bluemix is $HOME/.bluemix, the shared configuration."
+fi
+
+exec ibmcloud "$@"
