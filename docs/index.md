@@ -32,7 +32,7 @@ builds an item.
 
 ## New to IBM Cloud and no account yet?
 
-Start with the [course](course/index.html): short interactive units that teach the same estate with real recorded output, and need no IBM Cloud account. Each unit ends by naming the chapter that builds what it taught.
+Start with the [course](https://www.commsology.com/courses/vpc/video/): short interactive units that teach the same estate with real recorded output, and need no IBM Cloud account. Each unit ends by naming the chapter that builds what it taught.
 
 ## The series
 
