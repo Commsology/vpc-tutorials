@@ -17,7 +17,7 @@ The diagram shows the series in the order the chapters build them. Each series a
 3. Series 3, Compute, chapters 30 to 38.
 4. Series 4, Storage and backup, chapters 40 to 49.
 5. Series 5, Load balancing and DNS, chapters 50 to 57.
-6. Series 6, Private access and security, chapters 60 to 66.
+6. Series 6, Private access and security, chapters 60 to 67.
 7. Series 7, Connecting VPCs and sites, chapters 70 to 79.
 8. Series 8, Routing and firewalls, chapters 80 to 89.
 9. Series 9, End to end, chapters 90 to 96.
@@ -42,7 +42,7 @@ The primary region is us-east and the recovery region is us-south. The names, th
 | 3 Compute | 30 to 38 | Images, templates, instance groups, dedicated hosts |
 | 4 Storage and backup | 40 to 49 | Block and file storage, snapshots, Backup for VPC, Backup and Recovery |
 | 5 Load balancing and DNS | 50 to 57 | Load balancers, TLS, DNS Services, Private Path |
-| 6 Private access and security | 60 to 66 | Private endpoints, restrictions, logs, monitoring, compliance |
+| 6 Private access and security | 60 to 67 | Private endpoints, restrictions, logs, monitoring, compliance, revoking client certificates |
 | 7 Connecting VPCs and sites | 70 to 79 | A simulated site, VPNs, Transit Gateways, DNS sharing |
 | 8 Routing and firewalls | 80 to 89 | Route tables, a hub, FortiGate firewalls and their failover |
 | 9 End to end | 90 to 96 | The whole estate from code, the recovery region, and its deletion |
@@ -51,7 +51,7 @@ The primary region is us-east and the recovery region is us-south. The names, th
 
 One Terraform module describes the whole estate. A variable called `series`, from 1 to 9, says how far to build it. A reader who wants to start at series 5 applies the module with `series = 4`. Moving on is a change to one variable, so the estate grows in place, as it does for a reader working by hand. A checkpoint is correct when applying it from an empty account gives the same estate the chapters built by hand.
 
-The module is the folder `terraform/estate`, and the script that checks it is `tools/estate-check.sh`. Both are in one download: [vpc-tutorials-estate.tar.gz](../vpc-tutorials-estate.tar.gz). Download it from this page and unpack it. The folder it makes holds `terraform/` and `tools/`.
+The module is the folder `terraform/estate`, and the script that checks it is `tools/estate-check.sh`. Both are in one download: [vpc-tutorials-estate.tar.gz](vpc-tutorials-estate.tar.gz). Download it from this page and unpack it. The folder it makes holds `terraform/` and `tools/`.
 
 ## What it costs
 

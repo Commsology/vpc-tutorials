@@ -36,7 +36,7 @@ The diagram shows what the chapter removes and checks. Bold labels are the thing
 ## Before you begin
 
 - The lab account is shared. Delete only resources in the group `vpct-lab` or tagged `project:vpc-tutorials`. Delete by exact name or ID. Never delete by listing everything in a region.
-- The estate built by chapter 90, from the module in the folder `terraform/estate`. Download that folder and the checks `tools/hygiene-check.sh` and `tools/cost-guard.sh` from this page, as one file: [vpc-tutorials-estate.tar.gz](../vpc-tutorials-estate.tar.gz). Unpack it and run the commands from the folder that holds `terraform` and `tools`.
+- The estate built by chapter 90, from the module in the folder `terraform/estate`. Download that folder and the checks `tools/hygiene-check.sh` and `tools/cost-guard.sh` from this page, as one file: [vpc-tutorials-estate.tar.gz](vpc-tutorials-estate.tar.gz). Unpack it and run the commands from the folder that holds `terraform` and `tools`.
 - Your own `IBMCLOUD_HOME`, as the lab rules say, `IC_API_KEY` set, and the CLI targeted:
 
 ```sh

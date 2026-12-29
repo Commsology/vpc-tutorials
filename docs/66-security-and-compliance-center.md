@@ -4,7 +4,7 @@
 
 Create a Workload Protection instance with compliance scanning on, read the account's results, and fix one failed control on a vpct resource.
 
-This is chapter 66 of the series on building a hub-and-spoke IBM Cloud VPC estate, and the last chapter of series 6, Private access and security. It starts after chapter 64. The scan reads the account's resources. It needs no agent on a server.
+This is chapter 66 of the series on building a hub-and-spoke IBM Cloud VPC estate, in series 6, Private access and security. It starts after chapter 64. The scan reads the account's resources. It needs no agent on a server.
 
 By the end you can do four things:
 
@@ -165,7 +165,7 @@ ibmcloud cos bucket-delete --bucket vpct-flowlogs-hub-<unique-suffix> --force
 
 Step 3 also made a trusted profile with a name IBM chose. Find it in the console under **Manage**, **Access (IAM)**, **Trusted profiles** and delete it.
 
-Series 7 starts with chapter 70: a simulated on-premises site.
+Chapter 67, on revoking client certificates, completes series 6. It reads ahead, to the VPN server of chapter 72 and the load balancer of chapters 50 and 51. Series 7 starts with chapter 70: a simulated on-premises site.
 
 ## Where these come from
 

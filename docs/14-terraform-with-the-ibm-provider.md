@@ -320,7 +320,7 @@ Remove the working files. The state file can hold IDs and secrets, and the folde
 cd ~ && rm -rf ~/vpct/tf-test
 ```
 
-The same three files are in one download: [vpc-tutorials-chapter-14.tar.gz](../vpc-tutorials-chapter-14.tar.gz). Download it from this page and unpack it. Next is chapter 15, which runs them as a Schematics workspace.
+The same three files are in one download: [vpc-tutorials-chapter-14.tar.gz](vpc-tutorials-chapter-14.tar.gz). Download it from this page and unpack it. Next is chapter 15, which runs them as a Schematics workspace.
 
 ## Where these come from
 

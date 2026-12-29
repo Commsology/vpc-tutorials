@@ -45,4 +45,103 @@ validation:
 
 nav:
   - Home: index.md
-  - Course: course/index.html
+  - Getting started:
+      - Introduction: 00-introduction.md
+      - How the chapters were tested: 01-how-these-chapters-were-tested.md
+      - VMware to VPC terms: 02-vmware-to-vpc-concept-map.md
+  - "1. Foundations":
+      - "CLI and API keys": 10-cli-and-api-keys.md
+      - "Resource groups and access groups": 11-account-resource-groups-and-access-groups.md
+      - "IAM for VPC": 12-iam-for-vpc.md
+      - "Regions, zones and VPCs": 13-regions-zones-and-vpcs.md
+      - "Terraform with the IBM provider": 14-terraform-with-the-ibm-provider.md
+      - "Schematics workspaces": 15-schematics-workspaces.md
+      - "Tags, cost and teardown": 16-tags-cost-and-teardown.md
+      - "Ways to automate IBM Cloud": 17-ways-to-automate-ibm-cloud.md
+  - "2. Your first VPC":
+      - "Create a VPC": 20-create-a-vpc.md
+      - "Address prefixes and subnets": 21-address-prefixes-and-subnets.md
+      - "Network ACLs": 22-network-acls.md
+      - "Security groups": 23-security-groups.md
+      - "Public gateways": 24-public-gateways.md
+      - "Your first virtual server": 25-your-first-virtual-server.md
+      - "Reserved IPs and network interfaces": 26-reserved-ips-and-virtual-network-interfaces.md
+      - "A bastion host": 27-a-bastion-host.md
+      - "Ways in and out of the internet": 28-ways-in-and-out-of-the-internet.md
+  - "3. Compute":
+      - "Profiles and images": 30-profiles-and-images.md
+      - "User data and the metadata service": 31-user-data-and-the-metadata-service.md
+      - "Custom images": 32-custom-images.md
+      - "Placement groups": 33-placement-groups.md
+      - "Dedicated hosts": 34-dedicated-hosts.md
+      - "Bare metal servers": 35-bare-metal-servers.md
+      - "Instance templates": 36-instance-templates.md
+      - "Instance groups and autoscale": 37-instance-groups-and-autoscale.md
+      - "Server lifecycle": 38-server-lifecycle.md
+  - "4. Storage and backup":
+      - "Choosing block and file storage": 40-choosing-block-and-file-storage.md
+      - "Block volumes": 41-block-volumes.md
+      - "Encryption with Key Protect": 42-encryption-with-key-protect.md
+      - "Snapshots and consistency groups": 43-snapshots-and-consistency-groups.md
+      - "VPC Backup": 44-vpc-backup.md
+      - "File storage and replication": 45-file-storage-and-replication.md
+      - "Object Storage": 46-object-storage.md
+      - "Backup and Recovery setup": 47-backup-and-recovery-setup.md
+      - "Backup and Recovery for servers": 48-backup-and-recovery-protecting-servers.md
+      - "Which backup when": 49-which-backup-when.md
+  - "5. Load balancing and DNS":
+      - "Application load balancer": 50-application-load-balancer.md
+      - "TLS with Secrets Manager": 51-tls-with-secrets-manager.md
+      - "Network load balancer": 52-network-load-balancer.md
+      - "Load balancer and autoscale": 53-load-balancer-and-autoscale.md
+      - "DNS Services": 54-dns-services.md
+      - "Custom resolvers and forwarding": 55-custom-resolvers-and-forwarding.md
+      - "Private Path services": 56-private-path-services.md
+      - "Choosing a DNS option": 57-choosing-a-dns-option.md
+      - "Backing up SQL Server": 58-backing-up-sql-server-with-ibm-backup.md
+      - "Backing up Db2 on Linux": 59-backing-up-db2-on-linux-with-ibm-backup.md
+  - "6. Private access and security":
+      - "Virtual private endpoints": 60-virtual-private-endpoints.md
+      - "Context-based restrictions": 61-context-based-restrictions.md
+      - "Flow logs": 62-flow-logs.md
+      - "Activity Tracker events": 63-activity-tracker-events.md
+      - "Monitoring": 64-monitoring.md
+      - "Cloud Logs": 65-cloud-logs.md
+      - "Security and Compliance Center": 66-security-and-compliance-center.md
+      - "Revoking client certificates": 67-revoking-client-certificates.md
+  - "7. Connecting VPCs and sites":
+      - "A simulated on-premises site": 70-a-simulated-on-premises-site.md
+      - "Site-to-site VPN": 71-site-to-site-vpn.md
+      - "Client-to-site VPN": 72-client-to-site-vpn.md
+      - "Transit Gateway": 73-transit-gateway.md
+      - "Transit Gateway prefix filters": 74-transit-gateway-prefix-filters.md
+      - "GRE tunnels": 75-gre-tunnels.md
+      - "Direct Link": 76-direct-link.md
+      - "Global Transit Gateway": 77-global-transit-gateway.md
+      - "DNS sharing": 78-dns-sharing.md
+      - "Ways to connect VPCs and sites": 79-ways-to-connect-vpcs-and-sites.md
+  - "8. Routing and firewalls":
+      - "VPC route tables": 80-vpc-route-tables.md
+      - "Ingress routing": 81-ingress-routing.md
+      - "Route advertisement": 82-route-advertisement.md
+      - "Firewall options": 83-firewall-options.md
+      - "The hub VPC": 84-the-hub-vpc.md
+      - "A FortiGate from the catalogue": 85-a-fortigate-from-the-catalogue.md
+      - "Inspecting traffic between spokes": 86-inspecting-traffic-between-spokes.md
+      - "Inspecting internet traffic": 87-inspecting-internet-traffic.md
+      - "A FortiGate HA pair": 88-a-fortigate-ha-pair.md
+      - "Testing firewall failover": 89-testing-firewall-failover.md
+  - "9. End-to-end":
+      - "The full estate": 90-the-full-estate.md
+      - "The recovery region": 91-the-recovery-region.md
+      - "Recovering prod": 92-recovering-prod.md
+      - "Moving users to the recovery region": 93-moving-users-to-the-recovery-region.md
+      - "Failing back": 94-failing-back.md
+      - "Changing the estate with Terraform": 95-changing-the-estate-with-terraform.md
+      - "Deleting the estate": 96-deleting-the-estate.md
+  - Reference:
+      - Address plan: reference/address-plan.md
+      - CLI cheat sheet: reference/cli-cheat-sheet.md
+      - Glossary: reference/glossary.md
+      - Troubleshooting VPC networking: reference/troubleshooting-vpc-networking.md
+  - Video course: https://www.commsology.com/courses/vpc/video/

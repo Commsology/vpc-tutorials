@@ -218,7 +218,7 @@ ibmcloud is vpc-routing-table-route-update vpct-prod vpct-prod-default-rt vpct-p
 ibmcloud is vpc-routing-table-route-update vpct-dev  vpct-dev-default-rt  vpct-dev-to-prod-via-fgt-rt  --next-hop $want
 ```
 
-The estate module holds the loop as `terraform/estate/scripts/spoke-follow.sh`, which is in the estate download, [vpc-tutorials-estate.tar.gz](../vpc-tutorials-estate.tar.gz). It compares each spoke route with the hub route every five seconds and updates only the ones that differ. Start it from a machine that is logged in to the account, then repeat steps 3 and 4.
+The estate module holds the loop as `terraform/estate/scripts/spoke-follow.sh`, which is in the estate download, [vpc-tutorials-estate.tar.gz](vpc-tutorials-estate.tar.gz). It compares each spoke route with the hub route every five seconds and updates only the ones that differ. Start it from a machine that is logged in to the account, then repeat steps 3 and 4.
 
 With the loop running, the stream came back about 20 seconds after the failover command and about 28 seconds after the active server was stopped. The hub routes had moved after about 10 seconds. The rest is the time the loop takes to read and update the routes. The same loop moved the spoke routes back when the original node returned.
 

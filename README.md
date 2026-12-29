@@ -40,7 +40,7 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Open `http://localhost:8000`. Some links to the two download files (`vpc-tutorials-estate.tar.gz` and `vpc-tutorials-chapter-14.tar.gz`) work only on the site. In this repository, use the folders `terraform/estate`, `terraform/chapter-14` and `tools` instead.
+Open `http://localhost:8000`. The two download files the chapters link to (`vpc-tutorials-estate.tar.gz` and `vpc-tutorials-chapter-14.tar.gz`) are in `docs/`. They hold the files of `terraform/estate`, `terraform/chapter-14` and the check scripts in `tools`.
 
 ## Use the Terraform and the scripts
 
