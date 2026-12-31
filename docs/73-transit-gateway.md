@@ -1,6 +1,4 @@
 # Joining the VPCs with a local Transit Gateway
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the VPCs vpct-hub and vpct-dev, join them with vpct-prod and vpct-shared through a local Transit Gateway, and reach servers across it.
 
@@ -114,7 +112,6 @@ Status              pending
 IPv4 CIDR           10.30.0.0/24
 Zone                us-east-1
 ```
-<!-- ev: out1 -->
 
 Rename the default security group, network ACL and routing table of both VPCs and tag everything, as chapter 20 does, with `series:7` and `chapter:73`. The hub gets its subnets in series 8.
 
@@ -142,7 +139,6 @@ $ ibmcloud is instance-create vpct-dev-app-z1-01 vpct-dev us-east-1 bx2-2x8 vpct
 Name                                  vpct-dev-app-z1-01
 Status                                pending
 ```
-<!-- ev: out2 -->
 
 Tag the group as chapter 25 does. The server has no public address: the test comes from another VPC.
 
@@ -174,7 +170,6 @@ GRE Enhanced Route Propagation   false
 Connection count                 0
 Connection needs attention       false
 ```
-<!-- ev: out3 -->
 
 The command takes `--resource-group-id` (the ID, not the name). Get it with `ibmcloud resource group vpct-lab --output json | jq -r '.[0].id'`. Tag the gateway with its CRN, as chapter 11 does for the resource group.
 
@@ -217,7 +212,6 @@ vpct-tgw-dev vpc 00000179-0000-4000-8000-000000000179 attached
 vpct-tgw-shared vpc 0000017a-0000-4000-8000-00000000017a attached
 vpct-tgw-hub vpc 0000017b-0000-4000-8000-00000000017b attached
 ```
-<!-- ev: out4 -->
 
 The usage line lists `--network-account-id` as required, but the command worked without it for VPCs in the same account. All four connections were `attached` within two minutes.
 
@@ -255,7 +249,6 @@ $ nc -zv -w 3 $SHARED 22; nc -zv -w 3 $DEV 22   (on a vpct-prod server, after th
 Connection to 10.40.0.12 22 port [tcp/ssh] succeeded!
 Connection to 10.30.0.4 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: out5 -->
 
 Before the rules both connections time out. After them both succeed. (The rule names in the capture use a dash form of the prefix, because a name cannot hold a `/`.)
 
@@ -295,7 +288,6 @@ vpct-tgw-prod	10.20.64.0/18
 vpct-tgw-shared	10.40.0.0/18	
 vpct-tgw-shared	10.40.64.0/18	
 ```
-<!-- ev: out6 -->
 
 `route-reports` lists the reports; `route-report <gateway-id> <report-id>` prints one. A report is `pending` for a few seconds, then `complete`. It lists the address prefixes of each VPC, not the whole `/16` of the address plan: `10.30.0.0/18` for dev, `10.10.0.0/18` and `10.10.64.0/18` for the hub, three for prod and two for shared. The `status` field of each route was empty.
 

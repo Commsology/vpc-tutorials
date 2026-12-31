@@ -1,6 +1,4 @@
 # Creating a resource group and access group in IBM Cloud
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the `vpct-lab` resource group and the `vpct-lab-admins` access group in IBM Cloud, and give the group the access the rest of the series needs.
 
@@ -95,7 +93,6 @@ Name                              ID                                 Default Gro
 <redacted: other groups in the account, none named vpct-lab>
 ```
 
-<!-- ev: names-free -->
 
 In a shared account the command lists every team's groups. Look only for `vpct-lab` in the `Name` column. If one exists, another run of this series has already created it. Do not create a second one.
 
@@ -112,7 +109,6 @@ Name                       ID                                                   
 <redacted: other access groups in the account, none named vpct-lab-admins>
 ```
 
-<!-- ev: names-free -->
 
 Look only for `vpct-lab-admins` in the `Name` column.
 
@@ -131,7 +127,6 @@ Resource group vpct-lab was created.
 Resource Group ID: <resource-group-id>
 ```
 
-<!-- ev: rg-create -->
 
 Show the group.
 
@@ -151,7 +146,6 @@ Default Resource Group:   false
 State:                    ACTIVE
 ```
 
-<!-- ev: rg-show -->
 
 From here on, every create command in the series passes `vpct-lab` explicitly, even when the CLI is targeted at it. Many commands use the targeted group, or the Default group, when you give none. IBM's VPC pages say: "When you create a VPC or other resources, make sure that you specify the resource group in which to create the resource. If you don't specify a resource group, the resource is created in the Default resource group."
 
@@ -174,7 +168,6 @@ Tags:
 Service Tags:
 Access Tags:
 ```
-<!-- ev: search-before-tags -->
 
 If the command prints `No resources found`, wait 30 seconds and run it again. Search can take a few seconds to list a new resource group.
 
@@ -190,7 +183,6 @@ ibmcloud resource tag-attach \
 The tags were attached
 ```
 
-<!-- ev: rg-tag -->
 
 Check the tags.
 
@@ -205,7 +197,6 @@ Service Tags:
 Access Tags:
 ```
 
-<!-- ev: rg-tag-check -->
 
 The access group does not accept tags. `ibmcloud resource tag-attach` with the access group's ID fails with "The resourceType field must be valued for Classic Infrastructure resources." The same command with the access group's CRN fails with "The specified resource type is not supported: project".
 
@@ -227,7 +218,6 @@ ID:            AccessGroupId-<access-group-uuid>
 Description:   Administrators of the vpct-lab resource group
 ```
 
-<!-- ev: ag-create -->
 
 ## Step 5: Give the group access to the resource group and its services
 
@@ -255,7 +245,6 @@ Resources:
              Memo                  Policy applies to the resource group
 ```
 
-<!-- ev: policy-viewer -->
 
 Create a second policy. With no service named, `--resource-group-name` applies the policy to all IAM-enabled services in `vpct-lab`. The roles are Administrator (platform) and Manager (service), which IBM names as the pair that gives full access to IAM-enabled services.
 
@@ -280,7 +269,6 @@ Resources:
              Memo                  Policy applies to the resource(s) within the resource group
 ```
 
-<!-- ev: policy-admin -->
 
 The policy names no service. It names only the resource group `vpct-lab`, so it gives no access to other resource groups.
 
@@ -318,7 +306,6 @@ Resources:
              Memo                  Policy applies to the resource group
 ```
 
-<!-- ev: policies-list -->
 
 The output lists two policies, in either order. One has the roles `Administrator, Manager` and the memo "Policy applies to the resource(s) within the resource group". The other has the role `Viewer` and the memo "Policy applies to the resource group". Both name the resource group `vpct-lab`.
 
@@ -326,7 +313,6 @@ In the console, go to **Manage** > **Access (IAM)** > **Access groups** and open
 
 ![The Access tab of the vpct-lab-admins access group, with two policies on the vpct-lab resource group: Administrator and Manager on all Identity and Access enabled services, and Viewer on the resource group only](images/11/access-group-vpct-lab-admins-access-tab.png)
 
-<!-- ev: screenshot-access-tab -->
 
 IBM states that changes to IAM access policies for VPC can take up to 10 minutes to take effect.
 
@@ -360,7 +346,6 @@ OK
 No user found
 ```
 
-<!-- ev: ag-users -->
 
 Members keep any access they hold individually, and receive the group's policies as well.
 
@@ -384,7 +369,6 @@ Account:          <redacted> (<redacted>) <-> <redacted>
 Resource group:   vpct-lab
 ```
 
-<!-- ev: target-rg -->
 
 The output shows `Resource group:` with the value `vpct-lab`. Targeting does not replace the explicit group on create commands.
 

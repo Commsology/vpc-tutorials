@@ -1,6 +1,4 @@
 # Monitoring VPC servers with IBM Cloud Monitoring
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create an IBM Cloud Monitoring instance, install the monitoring agent on one vpct-prod server, and find the server and its metrics in the dashboard.
 
@@ -98,7 +96,6 @@ Last Operation:
                         Status    create succeeded
                         Message   Completed create instance operation
 ```
-<!-- ev: instance -->
 
 The plan is `lite`. The same commands take `graduated-tier`.
 
@@ -122,7 +119,6 @@ Sysdig Endpoint
 $ jq -r '.credentials["Sysdig Collector Endpoint"]' key.json
 ingest.us-east.monitoring.cloud.ibm.com
 ```
-<!-- ev: keyfields -->
 
 Keep `key.json` private and delete it after the install.
 
@@ -165,7 +161,6 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Created symlink '/etc/systemd/system/multi-user.target.wants/dragent.service' → '/usr/lib/systemd/system/dragent.service'.
 (took 89s)
 ```
-<!-- ev: install -->
 
 The agent connects to the collector on TCP port 6443. The network ACL of the server's subnet must allow it. The server `vpct-prod-app-z1-01` is in an app subnet, so its ACL is `vpct-prod-app-acl`. The captured run used a temporary test server in a web subnet, so the commands and output in this step name `vpct-prod-web-acl`. Replace the ACL name with `vpct-prod-app-acl` for your server. The web ACL from chapter 22 allows only ports 80 and 443 out, so the agent timed out until these two rules were added, before the deny rules:
 
@@ -202,7 +197,6 @@ Destination            10.20.0.0/16
 Protocol               tcp
 Min source port        6443
 ```
-<!-- ev: acl -->
 
 The app subnet's ACL also blocked port 6443 until rules to and from `166.9.0.0/16` were added; see "Alternative: a server with no route to the internet".
 
@@ -219,7 +213,6 @@ $ sudo grep -E "Lost connection|Connected to collector" /opt/draios/logs/draios.
 $ curl ... --data-urlencode query=sysdig_host_cpu_used_percent   (7 minutes after the restart)
 []
 ```
-<!-- ev: light -->
 
 Check that the agent runs:
 
@@ -240,7 +233,6 @@ sysdig_capture_enabled: false
 $ sudo systemctl is-active dragent   (after the restart without monitor_light)
 active
 ```
-<!-- ev: agent2 -->
 
 ## Step 4: Find the server and its metrics
 
@@ -261,7 +253,6 @@ $ curl -s -H ... -G --data-urlencode query=sysdig_host_cpu_used_percent https://
 {"host":"vpct-prod-client-z1-01","value":"0.758"}
 $ curl -s -H ... -G --data-urlencode query=sysdig_host_memory_used_percent https://us-east.monitoring.cloud.ibm.com/prometheus/api/v1/query | jq -c '.data.result[] | {host: .metric.host_hostname, value: .value[1]}'
 ```
-<!-- ev: metrics -->
 
 The instance shows the server by its host name, with the tags `role:app` and `location:us-east`.
 
@@ -298,7 +289,6 @@ $ sudo grep "Sent msgtype=1" /opt/draios/logs/draios.log | tail -1
 $ curl ... /api/agents/connected
 {"total":1,"agents":["vpct-prod-app-z1-01"]}
 ```
-<!-- ev: private -->
 
 ## What can go wrong
 
@@ -356,7 +346,6 @@ OK
 Service instance vpct-monitoring with ID crn:v1:bluemix:public:sysdig-monitor:us-east:a/<redacted>:0000015d-0000-4000-8000-00000000015d:: is deleted successfully
 $ ibmcloud resource service-instances --service-name sysdig-monitor   (afterwards, reclamation)
 ```
-<!-- ev: teardown -->
 
 ## Where these come from
 

@@ -1,6 +1,4 @@
 # Building the recovery hub and spoke in us-south
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the recovery spoke vpct-dr-prod in us-south, check the recovery hub subnets and firewall pair, and join both VPCs to a local Transit Gateway.
 
@@ -88,7 +86,6 @@ $ ibmcloud is subnets   (the vpct-dr-prod subnets)
 vpct-dr-prod-app-z1  10.120.1.0/24  vpct-dr-prod-default-acl  -
 vpct-dr-prod-web-z1  10.120.0.0/24  vpct-dr-prod-default-acl  -
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Check the recovery hub's subnets and firewall pair
 
@@ -120,7 +117,6 @@ Allow source IP spoofing        true
 Reserved IP                     ID                                          Name                                Address
 Security Groups                 ID                                          Name
 ```
-<!-- ev: s2 -->
 
 ## Step 3: Create the local gateway in us-south
 
@@ -140,7 +136,6 @@ $ ibmcloud tg connections vpct-dr-tgw-local
 vpct-dr-tgw-dr-hub
 vpct-dr-tgw-dr-prod
 ```
-<!-- ev: s3 -->
 
 ## Step 4: Read the route reports
 
@@ -186,7 +181,6 @@ vpct-tgw-global-dr-hub
    10.110.64.0/18
    10.120.0.0/16
 ```
-<!-- ev: s4 -->
 
 ## Step 5: Reach the recovery spoke
 
@@ -216,7 +210,6 @@ $ execute log display   (primary firewall, then recovery firewall)
 -- recovery firewall (us-south)
 1: date=2026-11-01 time=23:31:01 type="traffic" subtype="forward" level="notice" srcip=10.20.1.5 srcport=34924 srcintf="port2" srcintfrole="undefined" dstip=10.120.1.4 ds
 ```
-<!-- ev: s5 -->
 
 The log of each firewall shows the connection, once in us-east and once in us-south. The path is the primary firewall, the global gateway and the recovery firewall.
 

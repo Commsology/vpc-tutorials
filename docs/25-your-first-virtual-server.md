@@ -1,6 +1,4 @@
 # Creating your first virtual server and reaching it over SSH
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a virtual server in vpct-prod, give it a floating IP, connect over SSH, then block a web request with a network ACL rule and a security group change.
 
@@ -92,7 +90,6 @@ Key              ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIzXi0U3J2D3Blo2K/6u4EOhkUt
 Created          2026-10-29T15:45:23+00:00
 Resource group   vpct-lab
 ```
-<!-- ev: key-create -->
 
 ## Step 2: Choose an image
 
@@ -107,7 +104,6 @@ r014-00000047-0000-4000-8000-000000000047   ibm-ubuntu-26-04-1-minimal-amd64-2  
 r014-00000048-0000-4000-8000-000000000048   ibm-ubuntu-22-04-5-minimal-s390x-9                  available   public       Default          cloud_init         000000000000e5a00000000000000001
 r014-00000049-0000-4000-8000-000000000049   ibm-ubuntu-24-04-4-minimal-s390x-2                  available   public       Default          cloud_init         000000000000e5a00000000000000001
 ```
-<!-- ev: images -->
 
 Pick the newest Ubuntu image that is not deprecated and note its name. Replace `<image-name>` in the next step with it. IBM's page lists `ubuntu` as the default login user for Ubuntu images.
 
@@ -178,7 +174,6 @@ Network Attachments                   Interface   Name                       ID 
 
 Boot volume                           ID   Name   Attachment ID                               Attachment name
 ```
-<!-- ev: instance-create -->
 
 Check until the status is `running`:
 
@@ -241,7 +236,6 @@ Health State                          ok
 Volume bandwidth qos mode             weighted
 Threads per core                      2
 ```
-<!-- ev: instance-running -->
 
 ## Step 4: Tag the server and its parts
 
@@ -262,7 +256,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 5: Give the server a floating IP
 
@@ -285,7 +278,6 @@ Target           ID                                          Target type        
 
 Resource group   vpct-lab
 ```
-<!-- ev: fip-reserve -->
 
 Tag it, and save its address:
 
@@ -300,7 +292,6 @@ A floating IP stays in the account until you release it, even after the server i
 ```text
 The tags were attached
 ```
-<!-- ev: fip-tag -->
 
 ## Step 6: Connect over SSH
 
@@ -313,7 +304,6 @@ $ ssh -i ~/.ssh/id_ed25519 ubuntu@$FIP hostname
 Warning: Permanently added '<floating-ip>' (ED25519) to the list of known hosts.
 vpct-prod-web-z1-01
 ```
-<!-- ev: ssh -->
 
 The output shows the command with `hostname` added, so that it prints the server's name and returns. Without it you get a shell prompt on the server. The first connection asks you to accept the host key, which is the `Warning` line.
 
@@ -339,7 +329,6 @@ curl -m 5 http://$FIP/
 ```text
 vpct-prod-web-z1-01
 ```
-<!-- ev: curl -->
 
 The page text prints. The ACL allows port 80 inbound, the security group allows it, and the replies leave through the ACL's outbound reply rule.
 
@@ -371,7 +360,6 @@ Max destination port   80
 Created                2026-10-29T15:47:17+00:00
 curl: (28) Connection timed out after 5003 milliseconds
 ```
-<!-- ev: acl-deny -->
 
 The request times out. The ACL drops the packet before the server sees it. Remove the rule, and the page returns:
 
@@ -386,7 +374,6 @@ OK
 Rule deny-http-test is deleted.
 vpct-prod-web-z1-01
 ```
-<!-- ev: acl-restore -->
 
 ## Step 9: Block the page at the security group
 
@@ -405,7 +392,6 @@ r014-0000003b-0000-4000-8000-00000000003b   inbound     ipv4         <your-publi
 r014-0000003c-0000-4000-8000-00000000003c   inbound     ipv4         <your-public-ip>/32   icmp Type=8,Code=0          0.0.0.0/0   web-ping-in
 r014-0000003d-0000-4000-8000-00000000003d   outbound    ipv4         0.0.0.0/0          icmp_tcp_udp                0.0.0.0/0   web-all-out
 ```
-<!-- ev: sg-rules-before -->
 
 ```sh
 ibmcloud is security-group-rule-delete vpct-prod-web-sg <port-80-rule-id> -f --vpc vpct-prod
@@ -438,7 +424,6 @@ Name                   web-http-in
 Remote                 0.0.0.0/0
 vpct-prod-web-z1-01
 ```
-<!-- ev: sg-block-restore -->
 
 Stop the web server with Ctrl-C and leave the SSH session with `exit`.
 
@@ -483,7 +468,6 @@ Key vpct-lab-key is deleted.
 --- floating IPs
 vpct-prod-pgw-z1
 ```
-<!-- ev: teardown -->
 
 Chapter 26 starts from this server and adds a second interface. Keep it until then.
 

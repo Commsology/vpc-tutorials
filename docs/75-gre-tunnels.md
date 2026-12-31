@@ -1,6 +1,4 @@
 # Choosing a GRE tunnel type for Transit Gateway
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare unbound, redundant and bound GRE tunnels on IBM Cloud Transit Gateway, and learn which one IBM deprecated and which CLI commands carry the old name.
 

@@ -1,6 +1,4 @@
 # Revoking client certificates on VPN servers and ALBs
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Revoke a client certificate, check that a VPN server and an application load balancer (ALB) refuse it, and learn the set-up mistakes that let it in.
 
@@ -83,7 +81,7 @@ Each command returns the secret's ID. Build one OpenVPN profile for each certifi
 ibmcloud is vpn-server-create --name vpct-prod-vpnserver-rev --vpc vpct-prod --subnet vpct-prod-vpn-z1 --client-ip-pool 172.16.4.0/22 --cert <server-cert-crn> --client-auth-methods certificate --client-ca <crn-of-the-vpct-vpn-good-cert-secret> --sg vpct-prod-vpnserver-sg --enable-split-tunnel true --resource-group-name vpct-lab
 ```
 
-Upload no CRL here. The server became `stable` about 100 seconds after the create. <!-- ev: vpn-create -->
+Upload no CRL here. The server became `stable` about 100 seconds after the create. 
 Add the route to `vpct-prod` as chapter 72, Step 4 does.
 
 ## Step 3: Connect with both certificates
@@ -100,7 +98,6 @@ A connection succeeded when the log shows `Initialization Sequence Completed` an
 RESULT good: CONNECTED after 1s (15:46:13Z)
 [15:49:26Z] revoked-cert: CONNECTED
 ```
-<!-- ev: vpn-connect -->
 
 ## Step 4: Revoke a certificate
 
@@ -114,9 +111,8 @@ ibmcloud secrets-manager secret-action-create --id <vpct-vpn-revoked-cert-id> --
 Action Type               private_cert_action_revoke_certificate
 Revocation Time Seconds   1794584968
 ```
-<!-- ev: vpn-revoke -->
 
-The CA rebuilt and published its CRL within 6 seconds. You do not rotate anything. <!-- ev: vpn-crl -->
+The CA rebuilt and published its CRL within 6 seconds. You do not rotate anything. 
 
 ## Step 5: Check that the revoked certificate is refused
 
@@ -126,7 +122,6 @@ Connect with the revoked certificate's profile every few seconds, and with the g
 [15:49:26Z] revoked-cert: CONNECTED
 [15:50:45Z] revoked-cert: TIMEOUT
 ```
-<!-- ev: vpn-refused -->
 
 The refused attempt began 38 seconds after the revocation. IBM's page says an hour. With this set-up, refusal took under two minutes.
 
@@ -136,13 +131,12 @@ The refused attempt began 38 seconds after the revocation. IBM's page says an ho
 TLS Error: TLS key negotiation failed to occur within 60 seconds (check your network connectivity)
 TLS Error: TLS handshake failed
 ```
-<!-- ev: vpn-refusal-log -->
 
 The first line also appeared when the CRL was out of date, so it alone does not say which cause it is. No server-side log of the VPN server was available.
 
 ### What happens to a session that is already connected
 
-A session that was open when the certificate was revoked stayed up. One session was still passing traffic almost 30 minutes after its certificate was revoked, with no packet loss. On another server, a session whose certificate was added to an uploaded CRL kept passing traffic until its TLS keys ran out: the server stopped answering the key renegotiation 60 minutes before the session ended, and the session ended 75 minutes after the CRL was applied. <!-- ev: vpn-sessions -->
+A session that was open when the certificate was revoked stayed up. One session was still passing traffic almost 30 minutes after its certificate was revoked, with no packet loss. On another server, a session whose certificate was added to an uploaded CRL kept passing traffic until its TLS keys ran out: the server stopped answering the key renegotiation 60 minutes before the session ended, and the session ended 75 minutes after the CRL was applied. 
 
 No way to end such a session was run. Deleting the VPN client and changing the server were not tried.
 
@@ -228,7 +222,6 @@ Revoked Certificates:
     Serial Number: 1001
         Revocation Date: Nov 13 18:28:40 2026 GMT
 ```
-<!-- ev: own-crl-commands -->
 
 After the next-update date the VPN server refuses every client, so write a new list with `openssl ca -config ca.cnf -gencrl -out crl.pem` before then and upload it again.
 
@@ -238,7 +231,7 @@ After the next-update date the VPN server refuses every client, so write a new l
 ibmcloud is vpn-server-update <server> --vpc vpct-prod --client-auth-methods certificate --client-ca <client-ca-crn> --client-crl @crl.pem
 ```
 
-The server is then `stable` and the REST API shows that it holds a CRL. With this command, the revoked certificate connected at an attempt that began 26 seconds after the command and was refused at an attempt that began 36 seconds after it, and the good certificate connected throughout. <!-- ev: own-vpn-crl-result -->
+The server is then `stable` and the REST API shows that it holds a CRL. With this command, the revoked certificate connected at an attempt that began 26 seconds after the command and was refused at an attempt that began 36 seconds after it, and the good certificate connected throughout. 
 
 The same command without `--client-ca` also ends with `Status stable` and exit code 0, but the REST API shows no CRL:
 
@@ -246,7 +239,6 @@ The same command without `--client-ca` also ends with `Status stable` and exit c
 Status                       stable
 {"lifecycle_state":"stable","auth":{"method":"certificate","has_crl":false,"has_ca":true}}
 ```
-<!-- ev: own-ca-trap -->
 
 The CLI has no option that removes a CRL. `--client-crl ""` and `--client-crl -` were accepted and changed nothing. Use the REST API for that. A PATCH to the server's `href` needs an `If-Match` header that holds the `ETag` of a GET of the server; without it the API answers `vpn_server_if_match_header_missed`. This body removes the CRL:
 
@@ -257,7 +249,6 @@ The CLI has no option that removes a CRL. `--client-crl ""` and `--client-crl -`
 ```text
 {"lifecycle_state":"updating","auth":{"method":"certificate","has_crl":false,"crl_len":0},"errors":null}
 ```
-<!-- ev: own-ca-remove -->
 
 Leaving `crl` out of the body did not remove it. These times were measured on a server with its own CA:
 
@@ -265,11 +256,10 @@ Leaving `crl` out of the body did not remove it. These times were measured on a 
 - After the CRL was removed, the revoked certificate connected again within 23 seconds.
 - Two sessions of revoked certificates were cut within 19 seconds of the CRL being applied. A session of a good certificate stayed up. This differs from the Secrets Manager CA servers in Step 5, and the reason is not known.
 
-<!-- ev: own-ca-timing -->
 
 ## Step 7: Give a load balancer listener a revocation list
 
-The load balancer does not read the CRL distribution point. With a Secrets Manager CA and no CRL on the listener, the revoked certificate was accepted for the whole time it was checked, 2 hours. Upload the CRL to the listener with `--client-auth-crl`. <!-- ev: alb-cdp -->
+The load balancer does not read the CRL distribution point. With a Secrets Manager CA and no CRL on the listener, the revoked certificate was accepted for the whole time it was checked, 2 hours. Upload the CRL to the listener with `--client-auth-crl`. 
 
 **Make the load balancer's client CA secret.** The secret that `--client-auth-ca-crn` names holds the CA certificate and nothing else: no intermediate certificate and no private key. **Use a CA of one tier**, a root that signs the client certificates, such as the CA that Step 6 made. Import its certificate alone:
 
@@ -286,7 +276,6 @@ Intermediate Included   false
 Issuer                  vpct-own-ca
 Private Key Included    false
 ```
-<!-- ev: alb-ca-secret-command -->
 
 The command prints the secret's ID. The secret's CRN is `crn:v1:bluemix:public:secrets-manager:us-east:a/<account-id>:<instance-id>:secret:<secret-id>`, where `<instance-id>` is the ID of the Secrets Manager instance.
 
@@ -305,7 +294,6 @@ ibmcloud is load-balancer-listener-update vpct-prod-web-alb <listener-id> --clie
 ```text
 Provision status               update_pending
 ```
-<!-- ev: alb-update -->
 
 Check from the client. The good certificate gets the page and the revoked one gets a TLS alert:
 
@@ -317,7 +305,6 @@ curl -k --cert <chain>.pem --key <key>.pem https://<alb-host-name>:8445/
 vpct-backend
 curl: (56) OpenSSL SSL_read: OpenSSL/3.0.13: error:0A000414:SSL routines::sslv3 alert certificate revoked, errno 0
 ```
-<!-- ev: alb-refused -->
 
 A listener that held the secret from this step and the list from Step 6 gave the same two results. A listener that held the secret and no list accepted both certificates; after the list was added by an update, the revoked certificate was refused at the next check, 11 seconds after the update command. A request with no client certificate got `tlsv13 alert certificate required`.
 
@@ -328,7 +315,6 @@ What the load balancer did:
 - An update that gave only `--client-auth-ca-crn` kept the CRL that the listener already held.
 - The listener refused a private certificate secret as its client CA, with `listener_invalid_certificate`.
 
-<!-- ev: alb-behaviour -->
 
 The alert tells the cause. What curl printed for each cause on the load balancer:
 
@@ -339,11 +325,10 @@ The alert tells the cause. What curl printed for each cause on the load balancer
 | CRL past its next-update date | `sslv3 alert certificate expired` |
 | No client certificate sent | `tlsv13 alert certificate required` |
 
-<!-- ev: alb-errors -->
 
 ### Two tiers of CA
 
-A CRL on the listener with a two-tier CA (a root and an intermediate that signs the clients) refused every client, the good ones too, with `unknown ca`. The same chain with no CRL worked, and a one-tier CA with a CRL worked. A file with both CAs' lists in it was refused with `listener_invalid_crl_format`. Without a CRL, a two-tier chain worked only when the client CA secret held the root certificate alone; with the intermediate in the secret, every client was refused even before any revocation. So for a load balancer the path that worked was a one-tier CA. <!-- ev: alb-two-tier -->
+A CRL on the listener with a two-tier CA (a root and an intermediate that signs the clients) refused every client, the good ones too, with `unknown ca`. The same chain with no CRL worked, and a one-tier CA with a CRL worked. A file with both CAs' lists in it was refused with `listener_invalid_crl_format`. Without a CRL, a two-tier chain worked only when the client CA secret held the root certificate alone; with the intermediate in the secret, every client was refused even before any revocation. So for a load balancer the path that worked was a one-tier CA. 
 
 ## What happens when the client CA secret expires, is rotated or is revoked
 
@@ -361,7 +346,7 @@ The secret was destroyed by Secrets Manager within five minutes of its expiry da
 ibmcloud is vpn-server-update <server> --vpc vpct-prod --client-auth-methods certificate --client-ca <new-client-ca-crn>
 ```
 
-The server was `stable` with health state `ok` 17 to 19 seconds after the command. <!-- ev: client-ca-lifecycle -->
+The server was `stable` with health state `ok` 17 to 19 seconds after the command. 
 
 ## Set-up mistakes and what they look like
 
@@ -377,7 +362,6 @@ The mistakes and the symptom of each:
 | Two-tier CA with a CRL on a load balancer listener | Every client is refused with `unknown ca` |
 | No CRL on a load balancer listener, relying on the distribution point | The revoked certificate connected |
 
-<!-- ev: mistakes -->
 
 A Secrets Manager CA sets the life of its CRL with `crl_expiry`. The default is 72 hours, and the service refused a value of less than one hour. An uploaded CRL that was past its next-update date refused every client, on both services.
 

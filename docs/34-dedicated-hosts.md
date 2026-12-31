@@ -1,6 +1,4 @@
 # Running a VPC server on a dedicated host and deleting it
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a dedicated host group and a dedicated host in us-east-1, run one server on it, and delete everything, in the order IBM requires.
 
@@ -81,7 +79,6 @@ mx2d-host-152x1216   amd64          Intel               4                  152  
 vx2d-host-176x2464   amd64          Intel               4                  176     2464     very-high-memory   vx2d    2x3200        current
 ux2d-host-200x5600   amd64          Intel               4                  200     5600     high-memory        ux2d    2x3200        current
 ```
-<!-- ev: profiles -->
 
 Pick a balanced profile such as `bx2-host-152x608`, so the host matches the `bx2-2x8` server profile used since chapter 25. Note the family (`balanced`) and the class (`bx2`). The family and class of the group, the host and every server on it must be the same.
 
@@ -104,7 +101,6 @@ Supported Instance Profiles   -
 Resource Group                vpct-lab
 Hosts                         ID   Name
 ```
-<!-- ev: group -->
 
 ## Step 3: Create the host
 
@@ -145,7 +141,6 @@ Host Group                    ID                                          Name
 Resource Group                vpct-lab
 Instances                     ID   Name
 ```
-<!-- ev: host-create -->
 
 Tag the host. A dedicated host group takes no tags: `tag-attach` with the group's CRN fails with `The specified resource type is not supported: project`.
 
@@ -161,7 +156,6 @@ The specified resource type is not supported: project
 
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 4: Create a server on the host
 
@@ -229,7 +223,6 @@ Network Attachments                   Interface   Name                       ID 
 
 Boot volume                           ID   Name   Attachment ID                               Attachment name
 ```
-<!-- ev: instance-c -->
 
 To place the server in the group instead of on one host, use `--dedicated-host-group vpct-dhg-z1`.
 
@@ -284,7 +277,6 @@ Resource Group                vpct-lab
 Instances                     ID                                          Name
                               0757_00000088-0000-4000-8000-000000000088   vpct-prod-app-z1-03
 ```
-<!-- ev: check -->
 
 ## Step 5: Try a server with the wrong profile
 
@@ -301,7 +293,6 @@ Error code: bad_field_instance_profile
 Error message: instance profile not found in host's supported instance profile list
 Trace ID: 0000008b-0000-4000-8000-00000000008b
 ```
-<!-- ev: bad -->
 
 ## Step 6: Delete in order
 
@@ -340,7 +331,6 @@ Deleting host group vpct-dhg-z1 under account <redacted> as user <redacted>...
 OK
 Host group vpct-dhg-z1 is deleted.
 ```
-<!-- ev: delete -->
 
 Check that nothing is left, and that the host no longer bills:
 
@@ -355,7 +345,6 @@ No host is found
 Listing dedicated host groups in resource group vpct-lab and region us-east under account <redacted> as user <redacted>...
 No host group is found
 ```
-<!-- ev: lists -->
 
 ## Next steps
 

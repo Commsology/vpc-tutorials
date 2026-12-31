@@ -1,6 +1,4 @@
 # Tagging, pricing and tearing down the IBM Cloud VPC estate
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Tag every IBM Cloud resource the series builds, find them all with one search, look up a price before you build, and know the order to delete everything in.
 
@@ -94,7 +92,6 @@ vpc                vpct-prod              chapter:20
 vpc-routing-table  vpct-prod-default-rt   chapter:20
 ```
 
-<!-- ev: search-project -->
 
 At the end of series 1 you see the resource group and the service ID. Rows from later chapters, such as the VPC rows after chapter 20 and an SSH key after chapter 25, appear once you have built those chapters.
 
@@ -111,7 +108,6 @@ ibmcloud resource search 'name:vpct-* AND NOT tags:"project:vpc-tutorials"' --ou
 groups	vpct-lab-admins
 ```
 
-<!-- ev: search-untagged -->
 
 The access group is listed because it cannot take tags. Any other line is a resource to tag.
 
@@ -125,7 +121,6 @@ ibmcloud resource search 'tags:"chapter:12"' --output json | jq -r '.items[] | [
 serviceid	vpct-lab-tester
 ```
 
-<!-- ev: search-chapter -->
 
 ## Step 4: Look up a price before you build
 
@@ -143,7 +138,6 @@ curl -s "$C/$DEP/pricing" | \
 part-is.floating-ip-instance	Instance-Hour	0.006	9999-12-31T00:00:00Z
 ```
 
-<!-- ev: price-fip -->
 
 The columns are the metric, the unit, the price in US dollars and the date the price is valid until. The year 9999 means the price has no end date. Your account's currency and any discount can change what you pay. For a priced estimate of several products, use the cost estimator in the console.
 

@@ -1,6 +1,4 @@
 # Backing up and restoring SQL Server with IBM Backup
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Build a Windows server with SQL Server, register it as a source, back up one database, drop it and restore it, and keep the protection group pointed at it.
 
@@ -104,7 +102,6 @@ Status                                pending
 Profile                               bx2-4x16
 ```
 
-<!-- ev: windows-create -->
 
 The bastion's security group allows SSH out only to `vpct-prod-maint-sg`. Add the new server's virtual network interface to that group:
 
@@ -117,7 +114,6 @@ Name            vpct-prod-sql-z1-01-vni0
 Resource type   virtual_network_interface
 ```
 
-<!-- ev: maint-group -->
 
 Without the group, every port on the server answered as closed from the bastion, including the SSH port that was listening, and the server's own firewall made no difference.
 
@@ -133,7 +129,6 @@ ssh -i <private-key> -o ProxyCommand="ssh -i <private-key> -W %h:%p ubuntu@<bast
 vpct-prod-sql-z
 ```
 
-<!-- ev: ssh -->
 
 SQL Server is installed and running on port 1433. The local `Administrator` has no SQL login, so the first `sqlcmd` fails with `Login failed for user 'VPCT-PROD-SQL-Z\Administrator'`. Add the login in single-user mode. Save this as `login.ps1`, copy it to the server with `scp` and run it with `ssh`:
 
@@ -151,7 +146,6 @@ Microsoft SQL Server 2019 (RTM-CU16) (KB5011644) - 15.0.4223.1 (X64)
 	Web Edition (64-bit) on Windows Server 2019 Standard 10.0 <X64> (Build 17763: ) (Hypervisor)
 ```
 
-<!-- ev: sql-login -->
 
 Create the database with 100,000 rows and read the row count and a checksum:
 
@@ -172,7 +166,6 @@ row_count   checksum
      100000  1620878498
 ```
 
-<!-- ev: database -->
 
 The database is in the `FULL` recovery model. Keep the two numbers for step 8.
 
@@ -185,7 +178,6 @@ ibmcloud is security-group-rule-add vpct-prod-brs-sg inbound tcp --port-min 1111
 ibmcloud is security-group-rule-add vpct-prod-app-sg inbound tcp --port-min 50051 --port-max 50051 --remote vpct-prod-brs-sg --vpc vpct-prod
 ```
 
-<!-- ev: ports -->
 
 IBM lists 445, 11113, 11117 and 50051 for a server with an installed agent ([requirements](https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-requirements_for_microsoft_sql_server_protection)). With only 50051 into the server and 11117 into the connector, the registration, a full backup, a restore and later runs all worked. Ports 445 and 11113 were opened for one failed run and not needed after it was removed. The ACL of the app subnet allowed all traffic inside the VPC.
 
@@ -203,7 +195,6 @@ Output written to brs-agent.exe
 -rw-r--r--  1 user  wheel  21952176  brs-agent.exe
 ```
 
-<!-- ev: agent-download -->
 
 The download took 4 seconds and the copy through the bastion 47 seconds. On the server, run the installer silently with the service account `LocalSystem`. IBM says to choose it if you are unsure which account to use:
 
@@ -225,7 +216,6 @@ DisplayName               Enabled Direction Action
 Cohesity Agent Port 50051    True   Inbound  Allow
 ```
 
-<!-- ev: agent-install -->
 
 The install took 15 seconds. It opens only port 50051 in the Windows firewall.
 
@@ -247,7 +237,6 @@ ibmcloud backup-recovery protection-source register --environment kPhysical --xi
 {"id":4619,"environment":"kPhysical"}
 ```
 
-<!-- ev: register -->
 
 Both calls return the source ID 4619. Check that the registration holds the SQL application. Set `TOK` to an IAM token first:
 
@@ -264,7 +253,6 @@ About 40 seconds after the second register, the application showed `authenticati
 {"checkType":"kCheckServiceLoginsConfig","resultType":"kFail","userMessage":"The account NT AUTHORITY\\SYSTEM for the service Cohesity Agent Service is not a sysadmin of the sql instance(s) MSSQLSERVER."}
 ```
 
-<!-- ev: registration-fail -->
 
 On this image `NT AUTHORITY\SYSTEM` has a SQL login but is not a sysadmin. Make it one, register again and read the checks:
 
@@ -276,7 +264,6 @@ sqlcmd -S localhost -E -Q "ALTER SERVER ROLE sysadmin ADD MEMBER [NT AUTHORITY\S
 {"authenticationStatus":"kFinished","checks":[{"checkType":"kAreSQLInstancesRunning","resultType":"kPass"},{"checkType":"kCheckServiceLoginsConfig","resultType":"kPass"},{"checkType":"kIsAgentRunning","resultType":"kPass"},{"checkType":"kCheckSQLDiskSpace","resultType":"kPass"}]}
 ```
 
-<!-- ev: registration-pass -->
 
 ## Step 6: Find the database
 
@@ -292,7 +279,6 @@ curl -s "https://$GUID.us-east.backup-recovery.cloud.ibm.com/irisservices/api/v1
 [{"id":4621,"name":"MS SQL Servers","t":"kRootContainer"},{"id":4622,"name":"MSSQLSERVER","t":"kInstance"},{"id":4629,"name":"MSSQLSERVER/master","t":"kDatabase"},{"id":4625,"name":"MSSQLSERVER/model","t":"kDatabase"},{"id":4624,"name":"MSSQLSERVER/msdb","t":"kDatabase"},{"id":4623,"name":"MSSQLSERVER/DWConfiguration","t":"kDatabase"},{"id":4628,"name":"MSSQLSERVER/DWDiagnostics","t":"kDatabase"},{"id":4627,"name":"MSSQLSERVER/DWQueue","t":"kDatabase"},{"id":4626,"name":"MSSQLSERVER/vpct_db","t":"kDatabase"}]
 ```
 
-<!-- ev: tree -->
 
 The ID of `vpct_db` is 4626.
 
@@ -318,7 +304,6 @@ The run lists two objects, the host and the database. A first full backup, run w
 {"n":"MSSQLSERVER/vpct_db","a":{"status":"Succeeded","bytesRead":29486080,"physicalBytesTransferred":1149310,"logicalSizeBytes":150994944}}
 ```
 
-<!-- ev: first-run -->
 
 The database part took 5 seconds and the host part 15. The host's warning reads "Protection Policy vpct-brs-daily-7d does not specify a periodic full backup. VDI backups require a periodic full to be configured in the protection policy." A group with the policy `vpct-brs-sql-7d` ended with both objects as `Succeeded` and no message:
 
@@ -327,7 +312,6 @@ The database part took 5 seconds and the host part 15. The host's warning reads 
 {"n":"MSSQLSERVER/vpct_db","a":{"status":"Succeeded","bytesRead":25290752}}
 ```
 
-<!-- ev: full-policy -->
 
 Check the run list after every `run create`. A request that returned `OK` once started no run, and a second `run create` while a run is active answers `Cannot add a new request`.
 
@@ -346,7 +330,6 @@ before      100000  1620878498
 dbs_with_name           0
 ```
 
-<!-- ev: drop -->
 
 Restore it over the original. The snapshot ID is `archivalInfo.archivalTargetResults[0].snapshotId` of the database object in the run:
 
@@ -363,7 +346,6 @@ ibmcloud backup-recovery recovery list --xibm-tenant-id $T --output json | jq -r
 Succeeded
 ```
 
-<!-- ev: restore -->
 
 The restore took 23 seconds. On the server the count and the checksum are the values from before the drop:
 
@@ -371,7 +353,6 @@ The restore took 23 seconds. On the server the count and the checksum are the va
 after      100000  1620878498
 ```
 
-<!-- ev: restore-check -->
 
 ## Step 9: Point the group at the restored database
 
@@ -389,7 +370,6 @@ http=204
 [{"id":4630,"name":"MSSQLSERVER/vpct_db"}]
 ```
 
-<!-- ev: new-id -->
 
 Update the group with the new ID and run again:
 
@@ -407,7 +387,6 @@ The run listed the database and read 29,486,080 bytes:
 {"n":"MSSQLSERVER/vpct_db","a":{"status":"Succeeded","bytesRead":29486080}}
 ```
 
-<!-- ev: repoint -->
 
 IBM says the service refreshes the source tree every four hours and that you can refresh it by hand with the refresh call in the earlier step.
 
@@ -436,7 +415,6 @@ OK
 Deletion request for instance vpct-prod-sql-z1-01 has been accepted.
 ```
 
-<!-- ev: teardown -->
 
 Deleting the server stops the Windows and SQL Server licences. Then delete the two security group rules from step 3. Chapters 47 and 48 delete the connector, the connection and the instance. Next is chapter 59, Db2 on Linux.
 

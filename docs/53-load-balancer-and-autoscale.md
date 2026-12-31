@@ -1,6 +1,4 @@
 # Attaching an instance group to a load balancer pool
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Empty the web pool of chapter 50, create an instance group that fills it, and watch the group replace a deleted server and add the replacement to the pool.
 
@@ -81,7 +79,6 @@ Deletion request for member r014-000000f0-0000-4000-8000-0000000000f0 has been a
 Listing members of load balancer pool vpct-prod-web-pool under account <redacted> as user <redacted>...
 No members were found.
 ```
-<!-- ev: empty -->
 
 A load balancer takes one change at a time. While one delete is going, the next fails with `load_balancer_update_conflict`, so the loop waits for `active` after each. The two web servers from chapter 50 can stay running or be deleted. They are no longer in the pool.
 
@@ -124,7 +121,6 @@ Reservation Affinity Pool     -
 Created                       2026-10-30T14:19:26+00:00
 Volume bandwidth qos mode     -
 ```
-<!-- ev: template -->
 
 ## Step 3: Create the group attached to the pool
 
@@ -183,7 +179,6 @@ Resource group                ID                                 Name
 Created at                    2026-10-30T14:21:49+00:00
 Updated at                    2026-10-30T14:21:43+00:00
 ```
-<!-- ev: group -->
 
 Add a manager and a CPU policy as in chapter 37 if you want the group to scale:
 
@@ -235,7 +230,6 @@ $ ibmcloud resource tag-attach ... (server and boot volume)
 The tags were attached
 The tags were attached
 ```
-<!-- ev: rename1 -->
 
 The pages the servers serve show the host name the server had at its first boot, which is the generated name. A rename does not change it.
 
@@ -261,7 +255,6 @@ vpct-prod-web-ig-642ntvz7g0-alq1r
 vpct-prod-web-ig-f4rz46ix1b-tdvrf
 vpct-prod-web-ig-642ntvz7g0-alq1r
 ```
-<!-- ev: pool -->
 
 The members are the group's two servers. Try to remove one by hand:
 
@@ -284,7 +277,6 @@ ID                                          Port   Target       Weight   Health 
 r014-00000105-0000-4000-8000-000000000105   80     10.20.64.8   50       ok       2026-10-30T14:23:38+00:00   active
 r014-00000104-0000-4000-8000-000000000104   80     10.20.0.19   50       ok       2026-10-30T14:23:38+00:00   active
 ```
-<!-- ev: managed -->
 
 The error is `member_managed_pool_create_conflict`. While the load balancer is still changing, the same command fails with `load_balancer_update_conflict` instead; wait for `Provisioning status` `active` and run it again.
 
@@ -320,7 +312,6 @@ ID                                          Port   Target       Weight   Health 
 r014-00000105-0000-4000-8000-000000000105   80     10.20.64.8   50       ok        2026-10-30T14:23:38+00:00   active
 r014-00000104-0000-4000-8000-000000000104   80     10.20.0.19   50       faulted   2026-10-30T14:23:38+00:00   active
 ```
-<!-- ev: replace -->
 
 The group creates a new server from the template and adds it to the pool. The replacement comes back with generated names for the server, boot volume, network attachment, virtual network interface, reserved IP and membership, and its boot volume has no tags. Run the loop of Step 4 again after a replacement. For a short time the pool lists the replaced server's address as `faulted`.
 
@@ -345,7 +336,6 @@ Instance template vpct-prod-web-tpl-v2 is deleted.
 $ ibmcloud is instance-groups
 No instance group is found
 ```
-<!-- ev: teardown -->
 
 Keep the load balancer for chapter 54 if it uses it. Next is chapter 54, DNS Services.
 

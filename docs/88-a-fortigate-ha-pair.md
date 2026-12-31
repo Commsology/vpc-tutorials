@@ -1,6 +1,4 @@
 # Deploying a cross-zone FortiGate HA pair in the hub
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Replace the single firewall with IBM's cross-zone active-passive pair, switch on IP spoofing for both private ports, and route the hub to the active one.
 
@@ -103,7 +101,6 @@ Security group vpct-hub-fgt-sg-public-<suffix> is deleted.
 $ ibmcloud is vpc-routing-table-delete vpct-hub vpct-hub-tgw-ingress-rt -f
 Routing table vpct-hub-tgw-ingress-rt is deleted.
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Deploy the pair
 
@@ -152,7 +149,6 @@ vpct-hub-fgt-par-jkcw   <par-address>/32   vpct-lab
 $ ibmcloud is vpc-routing-tables vpct-hub   (the table the tile made, for the range)
 vpct-hub-fgt-par-rtb-jkcw   internet ingress true, one route: <par-address>/32 to 10.10.0.10 in us-east-1
 ```
-<!-- ev: s2 -->
 
 The apply took about four minutes and made 34 resources. This tile **honoured the resource group** for the servers, interfaces, security groups, range and route table, which chapter 85's tile did not. The two floating IPs on port1 and the two on port4 and the two log disks were still created in the `Default` group. Tag all of it. Names are `vpct-hub-fgt-...-<suffix>`; none is made up by IBM. The tile's private security group has a rule that lets its own members in, which the single tile lacked.
 
@@ -183,7 +179,6 @@ IBM-HA-Passive  , <serial-2>, HA cluster index = 0
 Primary: <serial-1>, HA operating index = 0
 Secondary: <serial-2>, HA operating index = 1
 ```
-<!-- ev: s3 -->
 
 Two members, one active and one passive, health OK, unicast heartbeat on port3, session pickup on. The secondary reported `out-of-sync` from the first minutes and kept doing so while a change made on the primary reached it within five seconds. It reported `in-sync` after a configuration change was made on the secondary itself, and after the first failover. Management access: the lab could reach the nodes' port4 floating IPs over SSH once its own address was allowed on the tile's public security group (TCP 22 and 443), a minute or two after the apply. The passive node's port1 address did not answer. SSH to the tile works with the RSA key you gave it, as `admin`, with no password. An ED25519 key given to the same tile was refused with `Permission denied (publickey,password)`.
 
@@ -204,7 +199,6 @@ $ ibmcloud is virtual-network-interface-update <node2-port2-vni> --allow-ip-spoo
 Name                            vpct-hub-fgt-fgt2-interface2-jkcw
 Allow source IP spoofing        true
 ```
-<!-- ev: s4 -->
 
 Both interfaces are virtual network interfaces; the updates were accepted for an administrator. A later apply of the workspace can reset them.
 
@@ -249,7 +243,6 @@ Destination   10.20.0.0/16
 Next hop      10.10.1.10
 Zone          us-east-1
 ```
-<!-- ev: s5 -->
 
 All four routes were `stable`. The firewall also needs the routes and the policy of chapter 86, and **its routes must work on both nodes**. Chapter 86's static routes name the gateway `10.10.1.1`, which is in node 1's subnet. The configuration is the same on both nodes, so on node 2 those routes are inactive. Add a second pair that names node 2's gateway `10.10.65.1`: on each node, the route whose gateway is in a connected subnet is the one that works (chapter 89 shows what happens without it).
 
@@ -303,7 +296,6 @@ Protocol     icmp_tcp_udp
 Name         hub-fgt-out-estate
 Remote       10.0.0.0/8
 ```
-<!-- ev: s6 -->
 
 The outbound rule is needed as in chapter 86: the tile's private group lets the firewall send only to its own members. The policy of chapter 86 (`prod-to-dev`) was visible on the secondary after it was made on the primary. Test the path from prod to dev as in chapter 86:
 
@@ -347,7 +339,6 @@ Route vpct-hub-tgw-dev-to-fgt-rt is deleted.
 $ ibmcloud is vpc-routing-table-delete vpct-hub vpct-hub-tgw-ingress-rt -f
 Routing table vpct-hub-tgw-ingress-rt is deleted.
 ```
-<!-- ev: s7 -->
 
 ## Where these come from
 

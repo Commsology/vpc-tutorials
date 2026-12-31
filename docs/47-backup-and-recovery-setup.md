@@ -1,6 +1,4 @@
 # Setting up Backup and Recovery with a VPC connector
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Order a Backup and Recovery instance in us-east, create a data source connection, and run the connector server in the app subnet of vpct-prod.
 
@@ -103,7 +101,6 @@ OK
 OK
 {}
 ```
-<!-- ev: config -->
 
 A new instance has four protection policies: Gold, Silver, Bronze and Basic.
 
@@ -121,7 +118,6 @@ ibmcloud backup-recovery data-source-connection create --connection-name vpct-br
   "tenantId": "9bugixc0r0/"
 }
 ```
-<!-- ev: conn -->
 
 Save the connection ID. Make a claim token whenever you need one:
 
@@ -204,7 +200,6 @@ allow-ntp-123-out	outbound	allow	udp
 allow-ntp-323-out	outbound	allow	udp
 deny-all-out	outbound	deny	any
 ```
-<!-- ev: acl -->
 
 IBM lists the time rules as required. In a run on 3 November 2026 a connector claimed and stayed connected for at least 25 minutes with no time rules in its security group or in the ACL, so the lab did not show what fails without them. They stay in the steps because IBM lists them.
 
@@ -239,7 +234,6 @@ ibmcloud is catalog-image-offering <catalog-id> <offering-id> --output JSON | jq
 {"version":"7.3.13","state":"consumable"}
 {"version":"7.3.12","state":"consumable"}
 ```
-<!-- ev: catalog -->
 
 The second and third commands print the version's CRN and the plan's CRN. Pass them to the next command.
 
@@ -330,7 +324,6 @@ Target           ID                                          Target type        
 
 Resource group   vpct-lab
 ```
-<!-- ev: server -->
 
 IBM says the account administrator may first need to accept an invitation for the catalog image at `cloud.ibm.com/notifications`. The floating IP is temporary: Step 5 needs it, and Step 6 removes it. Tag the floating IP and the server as in chapter 25.
 
@@ -346,7 +339,6 @@ ibmcloud is network-acl-rule-add vpct-prod-app-acl allow outbound tcp 10.20.0.0/
 A new connector has the login `admin` with the password `admin`, and that password has expired. Open `https://<floating-ip>` in a browser from your machine, change the password, enter a domain name, and paste the claim token. The Save button stays disabled until the domain name has a value.
 
 ![The connector's configuration page, status Not Configured. Primary Network shows the connector's address 10.20.1.5, subnet mask 255.255.255.0, gateway 10.20.1.1, two DNS servers and the NTP server time.google.com. The Domain Names field is empty, Connector Name reads Data-Source-Connector, and the Description and Connection Claim Token fields are empty above the Save button.](images/47/claim-page.png)
-<!-- ev: claim -->
 
 
 IBM's page gives `cloud.ibm.com` as an example domain name.
@@ -376,7 +368,6 @@ ibmcloud backup-recovery data-source-connector list --xibm-tenant-id $T --connec
   ]
 }
 ```
-<!-- ev: connector -->
 
 ## Step 6: Remove the temporary address and rules
 

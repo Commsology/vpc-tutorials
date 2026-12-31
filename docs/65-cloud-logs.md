@@ -1,6 +1,4 @@
 # Collecting server logs with the IBM Cloud Logs agent
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create an IBM Cloud Logs instance, install the logging agent on one vpct-prod server, write a test log line, and find it in the instance.
 
@@ -104,7 +102,6 @@ Last Operation:
 $ ibmcloud resource service-instance vpct-logs --output json | jq -r ".[0].extensions | {external_ingress, external_ingress_private, external_api}"
 {"external_ingress":"<instance-guid>.ingress.us-east.logs.cloud.ibm.com","external_ingress_private":"<instance-guid>.ingress.private.us-east.logs.cloud.ibm.com"}
 ```
-<!-- ev: c1 -->
 
 The plan is `standard`. The create call returns while the state is `provisioning`; wait until it is `active`. The public ingress endpoint is `<GUID>.ingress.us-east.logs.cloud.ibm.com`.
 
@@ -143,7 +140,6 @@ Resources:
              Service Name       logs
              Service Instance   <instance-guid>
 ```
-<!-- ev: out1 -->
 
 Create the server with the metadata service on and the profile linked. IBM says the link must be made when the server is created:
 
@@ -162,7 +158,6 @@ OK
 ID:        ClaimRule-<id>
 CR Type:   VSI
 ```
-<!-- ev: out2 -->
 
 The server needs three outbound rules in its security group: 443 for the private IAM endpoint, 53 for DNS, and TCP 80 to `169.254.169.254` for the metadata service. Without the last one the agent logs `Failed to obtain token ... dial tcp 169.254.169.254:80: i/o timeout`:
 
@@ -183,7 +178,6 @@ Max destination port   80
 Local                  0.0.0.0/0
 Name                   private-metadata-out
 ```
-<!-- ev: out3 -->
 
 ## Step 3: Install the agent over the private network
 
@@ -255,7 +249,6 @@ $ ibmcloud is network-acl-rule-add vpct-prod-app-acl allow inbound tcp 166.9.0.0
 ID                     00000165-0000-4000-8000-000000000165
 Name                   allow-logs-replies-in-3443
 ```
-<!-- ev: out4 -->
 
 ## Step 4: Write a test line and find it
 
@@ -274,7 +267,6 @@ $ ibmcloud logs query --query "source logs | filter $d.applicationName == 'vpct-
 timestamp: 2026-10-31T11:48:19.778728165
 user_data: {"applicationName":"vpct-prod","file":"/var/log/vpct/test.log","log":"vpct chapter 65 test line 2026-10-31T11:43:25Z","meta":{"hostname":"vpct-prod-app-z1-01"},"subsystemName":"app","tag":"host.var.log.vpct.test.log"}
 ```
-<!-- ev: out5 -->
 
 The record has `applicationName` `vpct-prod`, `subsystemName` `app`, the file name, `meta.hostname` and the line in `log`. The query ran from the laptop, which reads the instance over its public API address. The dashboard shows the same record.
 
@@ -320,7 +312,6 @@ Resources:
 $ ibmcloud iam service-api-key-create vpct-logs-sender-key vpct-logs-sender --file key.json   (key not shown)
 OK
 ```
-<!-- ev: c2 -->
 
 Delete `key.json` after the install.
 
@@ -357,7 +348,6 @@ Setting up logs-router-agent (1.9.1) ...
 -rwxr-xr-x 1 root root 4571 Aug 10 20:04 /opt/fluent-bit/bin/post-config.sh
 logs-router-agent 1.9.1
 ```
-<!-- ev: c3 -->
 
 Run IBM's configuration script with the public ingress address and the public IAM endpoint. The key goes in on standard input, so it does not appear in the process list:
 
@@ -385,7 +375,6 @@ IBM Cloud Logs agent is active and running!
 $ sudo systemctl daemon-reload && sudo systemctl restart fluent-bit && systemctl is-active fluent-bit
 active
 ```
-<!-- ev: c4 -->
 
 ### Test line with the key
 
@@ -402,7 +391,6 @@ $ sudo journalctl -u fluent-bit | grep inotify_fs_add | sed ... | awk {print $NF
 $ sudo mkdir -p /var/log/vpct && echo "vpct chapter 65 test line $(date -u +%FT%TZ)" | sudo tee -a /var/log/vpct/test.log
 vpct chapter 65 test line 2026-10-31T08:14:01Z
 ```
-<!-- ev: c5 -->
 
 Query the instance from the command line. The plug-in needs the instance's API address:
 
@@ -417,7 +405,6 @@ $ ibmcloud logs query --query "source logs | filter \$d.applicationName == 'vpct
 timestamp: 2026-10-31T08:14:04.486177758
 user_data: {"applicationName":"vpct-prod","file":"/var/log/vpct/test.log","log":"vpct chapter 65 test line 2026-10-31T08:14:01Z","meta":{"hostname":"vpct-prod-client-z1-01"},"subsystemName":"app","tag":"host.var.log.vpct.test.log"}
 ```
-<!-- ev: c6 -->
 
 The record has `applicationName` `vpct-prod`, `subsystemName` `app`, the file name, `meta.hostname` and the line in `log`. It was in the instance 3 seconds after it was written, and the query found it 34 seconds later. The dashboard shows the same record.
 
@@ -463,7 +450,6 @@ $ ibmcloud resource service-instance-delete vpct-logs -f
 OK
 Service instance vpct-logs with ID crn:v1:bluemix:public:logs:us-east:a/<redacted>:<instance-guid>:: is deleted successfully
 ```
-<!-- ev: c7 -->
 
 Chapter 66 scans the estate with Security and Compliance Center.
 

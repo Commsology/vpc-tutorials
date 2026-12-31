@@ -1,6 +1,4 @@
 # Scaling the web tier with an IBM VPC instance group
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create an instance group from a template, add a CPU scaling policy, and watch the group add servers when the load is high.
 
@@ -124,7 +122,6 @@ Reservation Affinity Pool     -
 Created                       2026-10-29T22:17:11+00:00
 Volume bandwidth qos mode     -
 ```
-<!-- ev: tpl -->
 
 This template names the boot volume, the network attachment, the virtual network interface and its reserved IP. A group builds each server from the template, so it cannot use these names as they are: they must be unique. The group adds two random strings to each (`vpct-prod-web-load-vni0-4js2kpcywe-0dub0`), so every member's parts start with `vpct-` and none gets four random words. A template with no names gives them four random words. The server itself is named after the group: `vpct-prod-web-ig-<random>-<random>`.
 
@@ -158,7 +155,6 @@ Resource group                ID                                 Name
 Created at                    2026-10-29T22:17:23+00:00
 Updated at                    2026-10-29T22:17:19+00:00
 ```
-<!-- ev: group -->
 
 The first template does not burn CPU, so the group stays at one server. Check it:
 
@@ -192,7 +188,6 @@ Resource group                ID                                 Name
 
 Created at           
 ```
-<!-- ev: members-c -->
 
 ## Step 3: Add the manager and the CPU policy
 
@@ -226,7 +221,6 @@ Policy type    target
 Created at     2026-10-29T22:17:49+00:00
 Updated at     2026-10-29T22:17:49+00:00
 ```
-<!-- ev: mgr -->
 
 IBM's limits: the aggregation window is 90 to 600 seconds in steps of 30, and the cooldown is 120 to 3600 seconds. The group can have one policy for each metric type.
 
@@ -262,7 +256,6 @@ Resource group                ID                                 Name
 Created at                    2026-10-29T22:17:23+00:00
 Updated at                    2026-10-29T22:17:51+00:00
 ```
-<!-- ev: update -->
 
 IBM does not say whether existing members change. They do not: the first member keeps the old template and its CPU stays low, so the manager adds nothing. Delete that member. The group replaces it from the load template, the new server burns CPU, and the manager adds servers while the average CPU is over 50%:
 
@@ -321,7 +314,6 @@ $ ibmcloud is instance-group-membership-update vpct-prod-web-ig <member> --name 
 Updating instance group membership 0000009b-0000-4000-8000-00000000009b under account <redacted> as user <redacted>...
 Name                                   vpct-prod-web-ig-member-a
 ```
-<!-- ev: watch-c -->
 
 The group stops at the maximum of three. The cooldown holds further changes for 300 seconds after each change.
 
@@ -351,7 +343,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 The instance template cannot be tagged (chapter 36, Step 3). The members' servers, interfaces and boot volumes do not get the group's tags, and the `user_tags` in the template's boot volume do not reach them: this loop tags the members that exist now. A member that the group adds or replaces later has no tags until you run the loop again.
 
@@ -415,7 +406,6 @@ vpct-prod-web-z1-01-boot-vol
 vpct-prod-web-z1-03-boot-vol
 (end of list)
 ```
-<!-- ev: teardown -->
 
 Next is chapter 38, server lifecycle.
 

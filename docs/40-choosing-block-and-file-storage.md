@@ -1,6 +1,4 @@
 # Choosing block and file storage profiles in IBM VPC
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare the Block Storage and File Storage profiles in IBM Cloud VPC, see which are retired or restricted, and choose storage for the estate's app tier.
 

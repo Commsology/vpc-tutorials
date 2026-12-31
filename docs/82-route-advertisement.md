@@ -1,6 +1,4 @@
 # Advertising VPC routes to an IBM Cloud Transit Gateway
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Advertise the VPN route of vpct-prod to the Transit Gateway so vpct-shared can reach the on-premises DNS server, and read the route report that shows it.
 
@@ -76,7 +74,6 @@ ibmcloud is vpc-routing-tables vpct-prod --output json | jq '.[] | {name, advert
 $ ibmcloud is vpc-routing-tables vpct-prod --output json | jq '.[] | {name, advertise_routes_to, route_transit_gateway_ingress}'
 {"name":"vpct-prod-default-rt","advertise_routes_to":[],"route_transit_gateway_ingress":false}
 ```
-<!-- ev: s1 -->
 
 `advertise_routes_to` is empty and the table is not a Transit Gateway ingress table.
 
@@ -99,7 +96,6 @@ Advertise     true
 $ route report
  Name vpct-tgw-prod; Route 10.20.0.0/18; Route 10.20.64.0/18; Route 10.20.128.0/18; Route 10.20.0.0/18; Route 10.20.64.0/18; Route 10.20.128.0/18; Name vpct-tgw-shared; Route 10.40.0.0/18; Route 10.40.64.0/18; Route 10.40.0.0/18; Route 10.40.64.0/18; Name vpct-tgw-dev; Route 10.30.0.0/18; Route 10.30.0.0/18;
 ```
-<!-- ev: s2a -->
 
 The route says `Advertise true` and `192.168.0.0/24` is not in the report. Now set the table's target, and try to make the default table an ingress table:
 
@@ -119,7 +115,6 @@ $ ibmcloud is vpc-routing-table-update vpct-prod vpct-prod-default-rt --transit-
 FAILED
 Error message: Routing table validation failed - ingress flags can not be enabled on routing table attached to a subnet
 ```
-<!-- ev: e1 -->
 
 Neither works. Turn the route's flag off again (`--advertise false`) and use a separate table.
 
@@ -144,7 +139,6 @@ Destination   192.168.0.0/24
 Next hop      0757-00000195-0000-4000-8000-000000000195
 Advertise     true
 ```
-<!-- ev: s2 -->
 
 This one route tells the Transit Gateway that prod can reach `192.168.0.0/24`. It is also an ingress route with the VPN connection as its next hop, which covers the traffic that arrives from the gateway. IBM's custom routes page says a routing table with a VPN next hop cannot be an ingress table. The CLI accepted the route, and the lookup in step 5 passed with it in place. The route sits in zone 1, where the VPN gateway is.
 
@@ -183,7 +177,6 @@ $ ibmcloud tg route-report-create <gateway-id>; ibmcloud tg route-reports <gatew
           Route   192.168.0.0/24
      Connection ID   00000196-0000-4000-8000-000000000196
 ```
-<!-- ev: s3 -->
 
 The report lists `192.168.0.0/24` under the prod connection, with a long AS path (the same number repeated). The prefix reached the report about 40 seconds after the route was created.
 
@@ -204,7 +197,6 @@ $ dig +short +time=5 +tries=1 files.onprem.vpct.internal   (from the prod app se
 ;; communications error to 127.0.0.53#53: timed out
 ;; no servers could be reached
 ```
-<!-- ev: s4pre -->
 
 The on-premises VPC must send the estate's addresses into the tunnel. Chapter 71 added a route for `10.20.0.0/16` only:
 
@@ -218,7 +210,6 @@ Name          vpct-onprem-to-shared-rt
 Action        deliver
 Destination   10.40.0.0/16
 ```
-<!-- ev: s4 -->
 
 Ask again:
 
@@ -228,7 +219,6 @@ $ dig +short files.onprem.vpct.internal   (from the shared server)
 $ dig +short files.onprem.vpct.internal   (from the prod app server)
 192.168.0.10
 ```
-<!-- ev: s5 -->
 
 Both servers get `192.168.0.10`. The hub resolver forwarded the query to the site, over the Transit Gateway and the VPN, and the answer came back over the return route. This closes the lookup that chapter 78 left unproven. The prod server uses the hub resolver by delegation.
 
@@ -259,7 +249,6 @@ Route vpct-onprem-to-shared-rt is deleted.
 $ ibmcloud tg route-reports <gateway-id> | grep 192.168.0.0/24
 matches: 0
 ```
-<!-- ev: s6 -->
 
 The report no longer lists the prefix about 40 seconds after the table is deleted.
 

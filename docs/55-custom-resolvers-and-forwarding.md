@@ -1,6 +1,4 @@
 # Forwarding on-premises names with a custom resolver
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a custom resolver in the shared-services VPC, add a forwarding rule for the on-premises zone, and check that servers in the VPC now use the resolver.
 
@@ -122,7 +120,6 @@ VPC                 ID                                          Name
 Resource group      ID                                 Name
                     0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: subnet -->
 
 Tag the new subnet:
 
@@ -238,7 +235,6 @@ Modified On                2026-10-30T16:29:17.000Z
 99s CRITICAL
 115s HEALTHY
 ```
-<!-- ev: resolver -->
 
 Read the two location addresses. They are the resolver's addresses. The resolver also has a default forwarding rule for every other name, which sends it to `161.26.0.7` and `161.26.0.8`.
 
@@ -275,7 +271,6 @@ ID                                     Description               Type      Match
 00000124-0000-4000-8000-000000000124   on-premises names         zone      onprem.vpct.internal   192.168.0.10
 00000125-0000-4000-8000-000000000125   default forwarding rule   default   *                      161.26.0.7, 161.26.0.8
 ```
-<!-- ev: rule -->
 
 ## Step 4: Enable the resolver and check a server
 
@@ -321,7 +316,6 @@ Health                     HEALTHY
     Enabled                true
     Healthy                true
 ```
-<!-- ev: enable -->
 
 The server's security group from chapter 54 allows DNS out only to the addresses in `161.26.0.0/24`. Add the two subnets that hold the resolver's addresses, or every lookup from the server times out:
 
@@ -362,7 +356,6 @@ Current DNS Server: 10.40.0.5
 ;; communications error to 127.0.0.53#53: timed out
 ;; no servers could be reached
 ```
-<!-- ev: server -->
 
 The server uses the resolver's addresses instead of `161.26.0.7` and `161.26.0.8`. A name in a permitted private zone still resolves. A name under `onprem.vpct.internal` goes to `192.168.0.10`, where nothing answers yet.
 
@@ -397,7 +390,6 @@ No Custom Resolver was created in the instance.
 0757-00000128-0000-4000-8000-000000000128   vpct-shared-svc-z1-01-ip0   10.40.0.4     true          user       0757-00000117-0000-4000-8000-000000000117   virtual_network_interface
 0757-00000129-0000-4000-8000-000000000129   ibm-broadcast-address       10.40.0.255   false         provider   -                                           -
 ```
-<!-- ev: teardown -->
 
 Next is chapter 56, Private Path services.
 

@@ -1,6 +1,4 @@
 # Deleting the estate and checking that nothing is left
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Delete what you made by hand, destroy the estate module, and run the lab checks until they report that nothing that costs money remains.
 
@@ -108,7 +106,6 @@ $ ibmcloud is vpc-routing-table-delete vpct-dr-hub vpct-dr-hub-tgw-ingress-rt -f
 $ ibmcloud is security-group-delete <the six security groups made by hand> -f
 $ ibmcloud iam authorization-policy-delete <policy-id> -f
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Destroy the module
 
@@ -127,7 +124,6 @@ terraform_data.fgt["hub"] (local-exec): fgt: after destroy the workspace is INAC
 ibm_tg_gateway.local[0]: Destruction complete after 53s
 Apply complete! Resources: 0 added, 0 changed, 134 destroyed.
 ```
-<!-- ev: s2 -->
 
 The module's script destroys each firewall pair's workspace before the VPCs go. The module also deletes the key it made for the firewall tile.
 
@@ -152,7 +148,6 @@ cost-guard: nothing costing money is tagged project:vpc-tutorials
 $ ibmcloud iam api-keys | grep -c vpct-hub-fgt-tile-key
 0
 ```
-<!-- ev: s3 -->
 
 The cost guard exits non-zero while anything that costs money remains. Delete a leftover by its exact name and run it again.
 
@@ -184,7 +179,6 @@ Successfully deleted bucket 'vpct-images-nrt92'. The bucket name 'vpct-images-nr
 Service instance vpct-cos with ID crn:v1:bluemix:public:cloud-object-storage:global:...: is deleted successfully
 ```
 
-<!-- ev: services-delete -->
 
 Each instance then shows in `ibmcloud resource reclamations` with the state `SCHEDULED` and a date seven days after the delete. The reclamations of Secrets Manager, Key Protect, DNS Services and Object Storage were created at 21:00 UTC and scheduled for 21:00 UTC seven days later.
 

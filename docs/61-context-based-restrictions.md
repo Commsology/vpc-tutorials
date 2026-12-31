@@ -1,6 +1,4 @@
 # Restricting Object Storage and Key Protect to your VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a network zone for vpct-prod and context-based restrictions on one Object Storage and one Key Protect instance, so requests from outside the VPC fail.
 
@@ -97,7 +95,6 @@ created_by_id         <redacted>
 last_modified_at      2026-10-30T18:18:09.980Z
 last_modified_by_id   <redacted>
 ```
-<!-- ev: zone -->
 
 IBM says that to allow access from a VPC to public endpoints, you add the public gateway addresses to the zone as well. This zone has no public gateway address, so requests that leave the VPC through the public gateway of chapter 24 do not match it.
 
@@ -152,7 +149,6 @@ created_by_id         <redacted>
 last_modified_at      2026-10-30T18:18:46.966Z
 last_modified_by_id   <redacted>
 ```
-<!-- ev: rules -->
 
 IBM's tutorial suggests a bucket scope as an alternative: give the bucket name as the resource. This chapter scopes to the instance.
 
@@ -176,7 +172,6 @@ Targeting endpoint: https://us-east.kms.cloud.ibm.com
 Retrieving keys...
 The Key Protect instance does not have any associated keys.
 ```
-<!-- ev: orep -->
 
 Both requests succeed. IBM says report-only logs every attempt to access resources in the account, so the events show who would have been denied.
 
@@ -201,7 +196,6 @@ OK
 description           vpct-key-protect-vpc-only
 enforcement_mode      enabled
 ```
-<!-- ev: enable -->
 
 The Object Storage request is denied at once. The Key Protect rule takes about four minutes to apply everywhere: during that time the same request sometimes succeeds and sometimes fails. Wait until it fails every time:
 
@@ -213,7 +207,6 @@ $ ibmcloud kp keys -i $KP_ID   (about five minutes after enabling)
 FAILED
 kp.Error: msg='Unauthorized: Either the user does not have access to the specified resource, the resource does not exist, or the region is incorrectly set'
 ```
-<!-- ev: oen -->
 
 Now send the same requests from a server in `vpct-prod` through the gateways of chapter 60. Send the token on standard input, so it does not appear in the process list:
 
@@ -233,7 +226,6 @@ $ curl -s -o /dev/null -w "%{http_code}
 $ the same COS request from the laptop, for comparison
 403
 ```
-<!-- ev: ins -->
 
 A request from inside the VPC returns 200. The same request from the laptop returns 403.
 
@@ -265,7 +257,6 @@ Creating volume vpct-cbr-test-vol in resource group vpct-lab
 ID                                     r014-00000150-0000-4000-8000-000000000150
 Status                                 pending
 ```
-<!-- ev: vol1 -->
 
 With the rule in report-only mode the same command succeeds, so the rule is what blocks it. VPC block storage reaches Key Protect as the service `server-protect`. Make a zone for that service and add it as a second context of the Key Protect rule:
 
@@ -291,7 +282,6 @@ Status                                 pending
 Attachment state                       unattached
 Capacity                               10
 ```
-<!-- ev: spzone -->
 
 The volume create now succeeds, and a request from the laptop is still denied. Two contexts mean a request is allowed if it matches either. A zone for the service named `is` did not help: the volume create still failed.
 
@@ -329,7 +319,6 @@ OK
 $ ibmcloud cbr zones
 OK
 ```
-<!-- ev: teardown -->
 
 ## Where these come from
 

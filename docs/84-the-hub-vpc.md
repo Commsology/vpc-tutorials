@@ -1,6 +1,4 @@
 # Building the subnets of the hub VPC for firewalls
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Add the public, private, heartbeat, management and VPN subnets to vpct-hub in zones 1 and 2, with the address plan's names, and check them.
 
@@ -139,7 +137,6 @@ Status              pending
 IPv4 CIDR           10.10.68.0/24
 Zone                us-east-2
 ```
-<!-- ev: s1 -->
 
 The block's address prefix sets the zone. The CLI takes no zone argument when a block is given (chapter 21).
 
@@ -155,7 +152,6 @@ done
 $ ibmcloud resource tag-attach --tag-names "project:vpc-tutorials,owner:<your-user-name>,series:8,chapter:84" --resource-id <subnet-crn>   (for each of the 10 subnets)
 The tags were attached
 ```
-<!-- ev: s2 -->
 
 The hub's default security group, network ACL and routing table are already renamed `vpct-hub-default-sg`, `-acl` and `-rt` (chapter 73). `subnet-create` takes no tag option in this plug-in, so tag after creating.
 
@@ -183,7 +179,6 @@ vpct-hub-public-z2	us-east-2	10.10.64.0/24	251
 vpct-hub-vpn-z1	us-east-1	10.10.4.0/24	251
 vpct-hub-vpn-z2	us-east-2	10.10.68.0/24	251
 ```
-<!-- ev: s3 -->
 
 Each subnet sits inside its zone's prefix, and a `/24` has 251 addresses free: IBM keeps five.
 
@@ -212,7 +207,6 @@ Subnet vpct-hub-mgmt-z1 is deleted.
 Subnet vpct-hub-private-z1 is deleted.
 Subnet vpct-hub-public-z1 is deleted.
 ```
-<!-- ev: s4 -->
 
 ## Where these come from
 

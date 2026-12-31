@@ -1,6 +1,4 @@
 # Authorizing VPC services and a service ID in IBM Cloud IAM
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Let block storage use Key Protect keys and flow logs write to Object Storage, then add a service ID to the lab's access group for automation.
 
@@ -100,7 +98,6 @@ Target resource group ID:   <resource-group-id>
 Roles:                      Reader
 ```
 
-<!-- ev: auth-block-kms -->
 
 `Target resource group ID` shows the ID from Step 1, so the authorization covers Key Protect instances in `vpct-lab` only.
 
@@ -129,7 +126,6 @@ Target resource group ID:   <resource-group-id>
 Roles:                      Writer
 ```
 
-<!-- ev: auth-flowlogs-cos -->
 
 ## Step 4: Check the authorizations
 
@@ -159,7 +155,6 @@ Target resource group ID:   <resource-group-id>
 Roles:                      Reader
 ```
 
-<!-- ev: auth-list -->
 
 Authorizations take no name and no tags. Keep the two IDs in your notes so that you can delete them at the end of the series.
 
@@ -183,7 +178,6 @@ Version       <version>
 Locked        false
 ```
 
-<!-- ev: sid-create -->
 
 A service ID accepts user tags. Tag it like every other resource in the series. Directly after the service ID is created, the command can print `The resource is not found`. Wait one minute and run it again.
 
@@ -196,7 +190,6 @@ ibmcloud resource tag-attach --resource-name vpct-lab-tester \
 The tags were attached
 ```
 
-<!-- ev: sid-tag -->
 
 ## Step 6: Add the service ID to the access group
 
@@ -218,7 +211,6 @@ ID                                               IAM ID                         
 ServiceId-<service-id-uuid>   iam-ServiceId-<service-id-uuid>   vpct-lab-tester
 ```
 
-<!-- ev: sid-group -->
 
 The service ID now holds the access group's policies from chapter 11.
 
@@ -237,7 +229,6 @@ chmod 600 ~/vpct/vpct-lab-tester.json
 created
 ```
 
-<!-- ev: sid-key -->
 
 ## Step 8: Log in as the service ID and check its access
 
@@ -260,7 +251,6 @@ Name       ID                                 Default Group   State
 vpct-lab   <resource-group-id>   false           ACTIVE
 ```
 
-<!-- ev: sid-login -->
 
 The service ID sees the `vpct-lab` resource group and nothing else, which is the access chapter 11 gave the group. The VPC is listed only if you have already built `vpct-prod` in series 2.
 
@@ -276,7 +266,6 @@ Account:          <redacted>
 Resource group:   vpct-lab
 ```
 
-<!-- ev: sid-login-back -->
 
 ## If it fails
 
@@ -299,7 +288,6 @@ OK
 Service ID API key vpct-lab-tester-key ApiKey-<api-key-id> is deleted
 ```
 
-<!-- ev: sid-key-delete -->
 
 When the whole series is done, delete the authorizations by ID with `ibmcloud iam authorization-policy-delete <authorization-id> -f`, then the service ID with `ibmcloud iam service-id-delete vpct-lab-tester -f`. IBM states that deleting a service ID also deletes its API keys and policies.
 

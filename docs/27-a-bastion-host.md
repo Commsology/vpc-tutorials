@@ -1,6 +1,4 @@
 # Reaching private VPC servers through a bastion host
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a bastion server, take the public address off the web server, and reach the web server through the bastion by using a maintenance security group.
 
@@ -86,7 +84,6 @@ VPC              ID                                          Name
 Resource group   ID                                 Name
                  0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: sg-create -->
 
 The bastion accepts SSH from your address only:
 
@@ -126,7 +123,6 @@ Local                  0.0.0.0/0
 Name                   maint-ssh-in
 Remote                 vpct-prod-bastion-sg
 ```
-<!-- ev: sg-rules -->
 
 ## Step 2: Limit what the bastion can reach
 
@@ -154,7 +150,6 @@ ID                                          Direction   IP version   Remote     
 r014-0000005f-0000-4000-8000-00000000005f   inbound     ipv4         <your-public-ip>/32     tcp Ports:Min=22,Max=22   0.0.0.0/0   bastion-ssh-in
 r014-00000061-0000-4000-8000-000000000061   outbound    ipv4         vpct-prod-maint-sg   tcp Ports:Min=22,Max=22   0.0.0.0/0   bastion-ssh-out
 ```
-<!-- ev: rules-final -->
 
 The bastion now sends only SSH to maintenance-group servers.
 
@@ -259,7 +254,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: instance -->
 
 The last two commands tag the security groups from Step 1.
 
@@ -273,7 +267,6 @@ ssh -i ~/.ssh/id_ed25519 ubuntu@$BASTION
 Warning: Permanently added '198.51.100.8' (ED25519) to the list of known hosts.
 vpct-prod-bastion-z1-01
 ```
-<!-- ev: ssh -->
 
 The `ssh` outputs on this page show each command with `hostname` added, so that it prints the server's name and returns. Without it you get a shell prompt on the server.
 
@@ -294,7 +287,6 @@ OK
 Floating IP vpct-prod-web-z1-01-fip is deleted.
 ssh: connect to host 203.0.113.115 port 22: Operation timed out
 ```
-<!-- ev: release -->
 
 The old address no longer answers. Read the web server's private address and save it:
 
@@ -306,7 +298,6 @@ echo "$WEB"
 ```text
 10.20.0.4
 ```
-<!-- ev: web -->
 
 ## Step 6: Open the maintenance path
 
@@ -327,7 +318,6 @@ Resource type   virtual_network_interface
 Warning: Permanently added '10.20.0.4' (ED25519) to the list of known hosts.
 vpct-prod-web-z1-01
 ```
-<!-- ev: jump -->
 
 The `-J` option connects to the bastion first and then to the web server, using your default key for both, and `-i` does not reach the jump. If your key has another name, put it in `~/.ssh/config` with `IdentityFile`. Type `exit`.
 
@@ -345,7 +335,6 @@ Target vpct-prod-web-z1-01-vni0 is detached.
 Connection timed out during banner exchange
 Connection to UNKNOWN port 65535 timed out
 ```
-<!-- ev: remove -->
 
 The connection through the bastion fails. The web server accepts SSH only while it is in the maintenance group.
 
@@ -377,7 +366,6 @@ Security group vpct-prod-maint-sg is deleted.
 OK
 Security group vpct-prod-bastion-sg is deleted.
 ```
-<!-- ev: teardown -->
 
 Series 2 ends here. Keep `vpct-prod-web-z1-01` and the groups until the series' teardown, or delete the server and the key with chapter 25's commands.
 

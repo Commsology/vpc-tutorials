@@ -1,6 +1,4 @@
 # Offering a service from the shared VPC with Private Path
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Offer a web service in vpct-shared as a Private Path service, connect to it from vpct-prod through an endpoint gateway, and approve the connection.
 
@@ -106,7 +104,6 @@ Local                  0.0.0.0/0
 Name                   atonable-curing-grill-hypocrisy
 Remote                 10.40.0.0/24
 ```
-<!-- ev: step1 -->
 
 ## Step 2: Create the Private Path load balancer
 
@@ -206,7 +203,6 @@ Listing members of load balancer pool vpct-shared-pp-pool
 ID                                          Port   Target                                      Weight   Health   Created                     Provision status
 r014-00000132-0000-4000-8000-000000000132   80     0757_00000134-0000-4000-8000-000000000134   -        ok       2026-10-30T17:41:00+00:00   active
 ```
-<!-- ev: step2 -->
 
 ## Step 3: Create and publish the service
 
@@ -268,7 +264,6 @@ Created at                                     2026-10-30T17:42:58.934+00:00
 Resource group                                 vpct-lab
 Resource type                                  private_path_service_gateway
 ```
-<!-- ev: step3 -->
 
 The default policy `review` leaves each request for you to approve. IBM offers `permit` and `deny` as well. A policy for one account takes precedence over the default:
 
@@ -288,7 +283,6 @@ Access Policy   review
 Created at      2026-10-30T17:43:21.69+00:00
 Resource type   private_path_service_gateway_account_policy
 ```
-<!-- ev: step3b -->
 
 ## Step 4: Connect from the consumer
 
@@ -355,7 +349,6 @@ Lifecycle Reasons             Code             Message                          
 Health State                  ok
 Resource Group                vpct-lab
 ```
-<!-- ev: step4 -->
 
 ## Step 5: Approve the connection
 
@@ -385,7 +378,6 @@ Health State                  ok
 Security groups               ID                                          Name
                               r014-00000138-0000-4000-8000-000000000138   vpct-prod-vpe-sg
 ```
-<!-- ev: step5 -->
 
 ## Step 6: Reach the service
 
@@ -434,7 +426,6 @@ $ curl -s -m 5 http://10.20.0.23/   (on vpct-prod-client-z1-01, over SSH to its 
 vpct-shared-svc-z1-01
  [curl exit 0]
 ```
-<!-- ev: step6 -->
 
 The call in this capture came from a temporary server, `vpct-prod-client-z1-01`, because the bastion had already been removed. The rule in `vpct-prod-vpe-sg` allows only members of `vpct-prod-web-sg`, so use a server in that group.
 
@@ -491,7 +482,6 @@ Deleting reserved IP vpct-prod-pps-vpe-ip0
 OK
 Reserved IP vpct-prod-pps-vpe-ip0 is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 57, a comparison of the DNS options.
 

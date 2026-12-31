@@ -1,6 +1,4 @@
 # Resolving names across VPCs with a DNS Services private zone
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the shared-services VPC, a DNS Services instance and a private zone, permit both VPCs to use the zone, and resolve one name from a server in each.
 
@@ -209,7 +207,6 @@ Resource group      ID                                 Name
 $ the defaults after the renames:
 {"vpc":"vpct-shared","sg":"vpct-shared-default-sg","acl":"vpct-shared-default-acl","rt":"vpct-shared-default-rt"}
 ```
-<!-- ev: vpcall -->
 
 Tag the VPC, its defaults and the subnet as in chapters 20 and 21, with `series:5,chapter:54`.
 
@@ -327,7 +324,6 @@ $ ibmcloud is instance vpct-shared-svc-z1-01 (status)
 running
 <floating-ip>
 ```
-<!-- ev: server -->
 
 ## Step 3: Create the DNS Services instance and the zone
 
@@ -339,7 +335,6 @@ ZONE=$(ibmcloud dns zones --output json | jq -r '.[0].id')
 ```
 
 ```text
-[1m                    [0m[1m                                       [0m
 Name                vpct-dns
 ID                  0000011a-0000-4000-8000-00000000011a
 Service Name        dns-svcs
@@ -353,7 +348,7 @@ OK
 Context service instance set succeeded.
 Creating zone 'vpct.internal' for service instance 'vpct-dns' ...
 OK
-[1m              [0m[1m                                       [0m
+
 ID            0000011d-0000-4000-8000-00000000011d
 Name          vpct.internal
 Description   private zone for the vpct estate
@@ -363,7 +358,6 @@ Created On    2026-10-30T15:49:33.000Z
 Modified On   2026-10-30T15:49:33.000Z
 ZONE=0000011d-0000-4000-8000-00000000011d
 ```
-<!-- ev: dns -->
 
 Tag the instance:
 
@@ -415,7 +409,6 @@ Per_Page     200
 ID                                       Name                Type   TTL   Content      
 A:0000011e-0000-4000-8000-00000000011e   app.vpct.internal   A      900   10.20.1.19
 ```
-<!-- ev: record -->
 
 ## Step 5: Permit the two VPCs
 
@@ -462,7 +455,6 @@ Name          ID                                          Type   VPC CRN        
 vpct-prod     r014-0000006d-0000-4000-8000-00000000006d   vpc    crn:v1:bluemix:public:is:us-east:a/<redacted>::vpc:r014-0000006d-0000-4000-8000-00000000006d   ACTIVE
 vpct-shared   r014-00000109-0000-4000-8000-000000000109   vpc    crn:v1:bluemix:public:is:us-east:a/<redacted>::vpc:r014-00000109-0000-4000-8000-000000000109   ACTIVE
 ```
-<!-- ev: permit -->
 
 IBM says resources in a permitted VPC resolve the zone because the DHCP server returns `161.26.0.7` and `161.26.0.8` as the DNS servers. A server with DHCP disabled needs those addresses set by hand.
 
@@ -488,7 +480,6 @@ $ dig +short app.vpct.internal    (on vpct-shared-svc-z1-01, over SSH to its flo
 $ curl -m 4 http://app.vpct.internal:8080/
 curl exit code 28
 ```
-<!-- ev: dig -->
 
 Both servers return the address from Step 4, although they are in different VPCs. The shared server cannot reach that address yet: no route joins the two VPCs until series 7. Name resolution and reachability are separate.
 
@@ -513,7 +504,6 @@ $ ibmcloud dns resource-record-delete $ZONE <record-id> -f
 Deleting resource record 'A:0000011e-0000-4000-8000-00000000011e' in zone '0000011d-0000-4000-8000-00000000011d' for service instance 'vpct-dns' ...
 OK
 ```
-<!-- ev: teardown -->
 
 Keep the `vpct-shared` VPC, the DNS instance and the zone: chapters 55 to 57 and series 7 use them.
 

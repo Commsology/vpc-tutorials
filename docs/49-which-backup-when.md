@@ -1,6 +1,4 @@
 # Choosing between the backup options for IBM VPC
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare Backup for VPC, snapshots, file share replication, Backup and Recovery, and sort out the names that get confused.
 

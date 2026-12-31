@@ -1,6 +1,4 @@
 # Putting a private network load balancer before the app tier
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a private network load balancer in the app subnet, add the two app servers to its pool, and reach them from a web server through one address.
 
@@ -89,7 +87,6 @@ vpct-prod-app-z1-02
 $ curl -s -m 3 localhost:8080/
 vpct-prod-app-z1-02
 ```
-<!-- ev: start -->
 
 The app security group allows port 8080 from the web security group (chapter 23), which covers the client. It does not cover the load balancer: the health checks and the requests reach the app servers from the load balancer's own group. Step 2 adds that rule. The app ACL allows traffic inside the VPC (chapter 22).
 
@@ -136,7 +133,6 @@ No resource found with ID or name: vpct-prod-app-nlb-sg
 (The app group rule is added in the same step and is removed in the teardown; it appears under the app group:)
 $ ibmcloud is security-group-rule-add vpct-prod-app-sg inbound tcp --port-min 8080 ... --remote vpct-prod-app-nlb-sg --name app-8080-from-nlb
 ```
-<!-- ev: sg -->
 
 ## Step 3: Create the load balancer, pool and listener
 
@@ -217,7 +213,6 @@ $ ibmcloud is subnet-reserved-ip-update vpct-prod-app-z1 <reserved-ip> --name vp
 Name              vpct-prod-app-nlb-ip0
 Address           10.20.1.21
 ```
-<!-- ev: lb -->
 
 The load balancer's address is a reserved IP with a name IBM made up. Rename it:
 
@@ -285,7 +280,6 @@ ID                                          Port   Target       Weight   Health 
 r014-000000fc-0000-4000-8000-0000000000fc   8080   10.20.1.19   50       ok       2026-10-30T13:43:08+00:00   active
 r014-000000fd-0000-4000-8000-0000000000fd   8080   10.20.1.20   50       ok       2026-10-30T13:43:08+00:00   active
 ```
-<!-- ev: poolall -->
 
 Tag it:
 
@@ -313,7 +307,6 @@ vpct-prod-app-z1-01
 vpct-prod-app-z1-02
 vpct-prod-app-z1-01
 ```
-<!-- ev: curl -->
 
 The responses show both app servers. IBM says a network load balancer keeps the source address. On an app server, the web log shows which address the request came from:
 
@@ -332,7 +325,6 @@ $ tail -3 /tmp/app.log   (on 10.20.1.20)
 10.20.64.6 - - [30/Oct/2026 13:57:39] "GET / HTTP/1.1" 200 -
 (client web-z2-01 is 10.20.64.6; the VIP is 10.20.1.21)
 ```
-<!-- ev: log -->
 
 ## What a network load balancer does not do
 
@@ -370,7 +362,6 @@ Deleting security group vpct-prod-app-nlb-sg
 OK
 Security group vpct-prod-app-nlb-sg is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 53, a load balancer and autoscale together.
 

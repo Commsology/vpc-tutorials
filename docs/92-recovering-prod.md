@@ -1,6 +1,4 @@
 # Recovering the prod tier in the recovery region
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Rebuild the prod app server from its snapshot copy, promote the file share replica, scale an instance group up in vpct-dr-prod, and record the times.
 
@@ -96,7 +94,6 @@ $ ibmcloud is instance-volume-attachment-add vpct-dr-app-z1-01-data1-att vpct-dr
 Name  vpct-dr-app-z1-01-data1-att   Status attaching
 first command 08:18:20, server running and volume available 08:19:06, volume attached 08:19:12 (52 seconds)
 ```
-<!-- ev: s1 -->
 
 On the server, mount the volume and read the checksum list of chapter 41:
 
@@ -117,7 +114,6 @@ file2.bin: OK
 file3.bin: OK
 (the data volume is vdd)
 ```
-<!-- ev: s2 -->
 
 ## Step 2: Promote the file share replica
 
@@ -178,7 +174,6 @@ written in us-east
 $ echo "written in us-south after failover" | sudo tee /mnt/share/after.txt
 written in us-south after failover
 ```
-<!-- ev: s3 -->
 
 After the failover the share's replication role is `source`, not `none`. The share is writable. The first sync of the replica ran 22 seconds after it was created, long before the 15-minute schedule. The security group `vpct-dr-prod-fs-sg` allows TCP 2049 in from `vpct-dr-prod-app-sg`.
 
@@ -213,7 +208,6 @@ healthy
 healthy
 $ ibmcloud is instance-group-membership-update vpct-dr-prod-web-ig <membership> --name vpct-dr-prod-web-ig-m1   (and -m2)
 ```
-<!-- ev: s4 -->
 
 Members take names the service makes and carry none of your tags. Rename them with `instance-group-membership-update`, then tag the instance, its virtual network interface and its boot volume.
 
@@ -230,7 +224,6 @@ Replica created, first sync complete              10:17:37 to 10:17:59       22 
 Share promoted (role replica to source)           10:22:19 to 10:22:57       38 s (polled)
 Mount target created, share mounted on DR server  10:24:17 to 10:25:59       1 min 42 s
 ```
-<!-- ev: s5 -->
 
 The image took the longest, and it can start only once the exported file exists. With the file already in the bucket, the share and the volume each took under a minute.
 

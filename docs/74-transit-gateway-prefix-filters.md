@@ -1,6 +1,4 @@
 # Filtering routes on a Transit Gateway and proving it
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Add a prefix filter to the dev connection of a Transit Gateway, read route reports before and after, and show that no other VPC can reach vpct-dev.
 
@@ -82,7 +80,6 @@ vpct-tgw-prod	10.20.64.0/18
 vpct-tgw-shared	10.40.0.0/18
 vpct-tgw-shared	10.40.64.0/18
 ```
-<!-- ev: out1 -->
 
 The prefix learned from `vpct-tgw-dev` is `10.30.0.0/18`, the address prefix of the dev VPC, not the `/16` of the address plan. `route-report <gateway-id> <report-id>` prints one report.
 
@@ -121,7 +118,6 @@ Before
 Created    2026-10-31T13:21:41.34+00:00
 Updated    2026-10-31T13:21:41.34+00:00
 ```
-<!-- ev: out2 -->
 
 The first command's options are the ones IBM's page lists. `--le 32` makes the filter cover every prefix inside `10.30.0.0/16`.
 
@@ -142,7 +138,6 @@ vpct-tgw-prod	10.20.64.0/18
 vpct-tgw-shared	10.40.0.0/18
 vpct-tgw-shared	10.40.64.0/18
 ```
-<!-- ev: out3 -->
 
 The dev prefix is gone from the report. A route the filter drops is not shown with a status; it is missing. The report was taken 30 seconds after the filter was created.
 
@@ -158,7 +153,6 @@ $ nc -zv -w 3 $DEV 22   (on a vpct-prod server)
 nc: connect to 10.30.0.4 port 22 (tcp) timed out: Operation now in progress
 Connection to 10.40.0.12 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: out4 -->
 
 The connection from prod to dev fails, and the one to shared still works. A filter on the dev connection hides the dev range from every other connection.
 
@@ -207,7 +201,6 @@ vpct-tgw-dev	10.30.0.0/18
 $ nc -zv -w 3 10.30.0.4 22   (on a vpct-prod server)
 Connection to 10.30.0.4 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: out5 -->
 
 With the host permit the report still lacked the dev prefix and the connection still timed out. With the permit for `10.30.0.0/18` before the deny, the prefix came back and the connection worked.
 
@@ -236,7 +229,6 @@ $ (route report after the deletes; dev connection only)
 after a further minute or two the prefix is back:
 vpct-tgw-dev	10.30.0.0/18
 ```
-<!-- ev: out6 -->
 
 The prefix was back in the report about 20 seconds after the last delete, and the connection worked. Delete all three filters. The `prefix-filter-delete` command asks for confirmation unless it gets `y` on standard input.
 

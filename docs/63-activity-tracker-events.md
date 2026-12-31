@@ -1,6 +1,4 @@
 # Finding who changed a resource with Activity Tracker events
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Route VPC audit events to an Object Storage bucket with Activity Tracker Event Routing, make one change, and find the event that shows who made it.
 
@@ -93,7 +91,6 @@ Details about bucket vpct-audit-nrt29b:
 Region: us-east
 Class: Standard
 ```
-<!-- ev: bucket -->
 
 ## Step 2: Authorize Activity Tracker
 
@@ -119,7 +116,6 @@ Target service name:       cloud-object-storage
 Target service instance:   0000014e-0000-4000-8000-00000000014e
 Roles:                     Object Writer
 ```
-<!-- ev: auth -->
 
 ## Step 3: Create the target
 
@@ -164,7 +160,6 @@ CreatedAt:                    2026-10-30T22:32:32.572Z
 UpdatedAt:                    2026-10-30T22:32:32.572Z
 Managed by:                   -
 ```
-<!-- ev: target -->
 
 The write status in the output is `success` when the authorization works.
 
@@ -190,7 +185,6 @@ UpdatedAt:     2026-10-30T22:33:10.711Z
 API version:   2
 Managed by:    -
 ```
-<!-- ev: route -->
 
 IBM says a route can take up to 1 hour to take effect. Look at the route again after a few minutes and wait before the next step.
 
@@ -217,7 +211,6 @@ $ ibmcloud is security-group-delete vpct-prod-audit-test-sg --vpc vpct-prod -f  
 OK
 Security group vpct-prod-audit-test-sg is deleted.
 ```
-<!-- ev: change -->
 
 ## Step 6: Find the event
 
@@ -245,7 +238,6 @@ $ jq -c ".line | fromjson | select(.target.name == \"vpct-prod-audit-test-sg\") 
 {"action":"is.security-group.security-group.read","outcome":"success","initiator":"ServiceId-<id>","eventTime":"2026-10-30T22:33:39.93+0000"}
 {"action":"is.security-group.security-group.delete","outcome":"success","initiator":"<your-email>","eventTime":"2026-10-30T22:33:44.84+0000"}
 ```
-<!-- ev: find -->
 
 The objects are not compressed. Each line is `{app, line, timestamp}`, and `line` is the event as a JSON string. Read the objects with `curl` and the IAM token, because the Object Storage plug-in's `object-get` crashes on some keys (chapter 62). Do not read events that are not yours.
 
@@ -294,7 +286,6 @@ Name
 example-team-route-us
 example-team-route-eu-de
 ```
-<!-- ev: teardown -->
 
 Events kept arriving after the route was removed, so the bucket was not empty. Empty it again, wait a minute, then delete it.
 

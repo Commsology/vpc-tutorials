@@ -1,6 +1,4 @@
 # Creating a cross-region bucket for VPC backups and logs
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a cross-region bucket in the Object Storage instance from chapter 32, store a test backup and log file in it, and read the endpoints a VPC uses.
 
@@ -73,7 +71,6 @@ Details about bucket vpct-backups-nrt30c:
 Region: us
 Class: Standard
 ```
-<!-- ev: bucket -->
 
 Bucket names are unique across Object Storage, so add a suffix of your own. Set `COS_GUID` as in chapter 32, Step 1. The `--region` value `us-geo` creates a bucket in the `us` cross-region location. Every later command on the bucket names that location, `--region us`: the plug-in otherwise looks in its default region and answers that the bucket is not found.
 
@@ -87,7 +84,6 @@ ibmcloud resource tag-attach --tag-names "project:vpc-tutorials,owner:<your-user
 ```text
 The tags were attached
 ```
-<!-- ev: tag -->
 
 ## Step 2: Store and read objects
 
@@ -118,7 +114,6 @@ Are you sure you would like to continue? [y/N]>
 Operation canceled.
 test log line
 ```
-<!-- ev: objects -->
 
 A bucket has no folders: IBM says it stores data in a flat structure and simulates a folder hierarchy with identical prefixes in related object names. The `backups/` and `logs/` parts are part of each key. Tools show them as folders.
 
@@ -138,7 +133,6 @@ Details about bucket vpct-backups-nrt30c:
 Region: us
 Class: Standard
 ```
-<!-- ev: location -->
 
 IBM's endpoints page lists, for the `us` cross-region location, the public endpoint `s3.us.cloud-object-storage.appdomain.cloud` and the direct endpoint `s3.direct.us.cloud-object-storage.appdomain.cloud`. IBM says private endpoints are not available from a VPC, and that requests must go to the endpoint of the bucket's location. IBM says the data of a `us` bucket is spread across regions such as Dallas, Washington DC and San Jose.
 
@@ -162,7 +156,6 @@ Successfully deleted bucket 'vpct-backups-nrt30c'. The bucket name 'vpct-backups
 OK
 No buckets found in your account.
 ```
-<!-- ev: teardown -->
 
 Keep the instance `vpct-cos` for later series.
 

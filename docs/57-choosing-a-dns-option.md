@@ -1,6 +1,4 @@
 # Choosing a DNS option for IBM Cloud VPC servers
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare Cloud Internet Services, DNS Services, custom resolvers and DNS sharing to pick a DNS option, and see which IBM examples use a wrong command.
 

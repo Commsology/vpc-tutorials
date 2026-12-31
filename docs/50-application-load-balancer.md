@@ -1,6 +1,4 @@
 # Putting an application load balancer before the web tier
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create two web servers in different zones, a public application load balancer across the three web subnets, and check that requests reach both servers.
 
@@ -203,7 +201,6 @@ $ ibmcloud is instances
 vpct-prod-web-z2-01	running	us-east-2
 vpct-prod-web-z3-01	running	us-east-3
 ```
-<!-- ev: servers -->
 
 Read their private addresses:
 
@@ -253,7 +250,6 @@ ID                                          Direction   IP version   Remote     
 r014-000000eb-0000-4000-8000-0000000000eb   inbound     ipv4         0.0.0.0/0          tcp Ports:Min=80,Max=80   0.0.0.0/0   alb-http-in
 r014-000000ec-0000-4000-8000-0000000000ec   outbound    ipv4         vpct-prod-web-sg   tcp Ports:Min=80,Max=80   0.0.0.0/0   alb-http-out
 ```
-<!-- ev: sg -->
 
 A new security group allows nothing outbound, and the load balancer sends its health checks and requests from this group. Without the outbound rule every pool member is `faulted` and requests get a 503. The web servers' group already allows port 80 from anywhere (chapter 23). The web ACL allows port 80 in and the replies out (chapter 22).
 
@@ -320,7 +316,6 @@ Is public                          true
 Subnets                            ID                                          Name
 Is public                          true
 ```
-<!-- ev: lb -->
 
 IBM says three subnets in three zones give the load balancer appliances in each zone, which is how it keeps working if a zone fails.
 
@@ -375,7 +370,6 @@ ID                                          Port   Target        Weight   Health
 r014-000000ef-0000-4000-8000-0000000000ef   80     10.20.64.6    50       ok       2026-10-30T12:02:28+00:00   active
 r014-000000f0-0000-4000-8000-0000000000f0   80     10.20.128.6   50       ok       2026-10-30T12:02:28+00:00   active
 ```
-<!-- ev: pool2 -->
 
 The arguments after the algorithm are the protocol, the health check delay in seconds, the number of retries, the timeout in seconds and the health check type.
 
@@ -402,7 +396,6 @@ Created                        0000-12-31T23:58:45-00:01
 Client Authentication CA CRN   -
 Client Authentication CRL      -
 ```
-<!-- ev: listener -->
 
 The `--default-pool` option takes the pool's ID. The pool's name gives `pool_not_found`.
 
@@ -422,7 +415,6 @@ vpct-prod-web-z2-01
 vpct-prod-web-z3-01
 vpct-prod-web-z2-01
 ```
-<!-- ev: curl -->
 
 Both servers' host names appear. If a request times out, look at the pool members' health.
 
@@ -453,7 +445,6 @@ $ restore: weight 50 and round_robin
 Weight             50
 Algorithm                                  round_robin
 ```
-<!-- ev: weight -->
 
 Set the weight back to 50 and the method to `round_robin`. A load balancer accepts one change at a time: while `Provisioning status` is `update_pending`, the next update fails. Wait until it reads `active` between updates.
 
@@ -491,7 +482,6 @@ Deleting security group vpct-prod-web-alb-sg
 OK
 Security group vpct-prod-web-alb-sg is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 51, TLS with Secrets Manager.
 

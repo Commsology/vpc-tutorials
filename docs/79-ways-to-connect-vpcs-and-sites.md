@@ -1,6 +1,4 @@
 # Choosing a way to connect IBM Cloud VPCs and sites
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare local and global Transit Gateways, prefix filters, GRE, Direct Link, VPN and the retired options, to choose a way to join VPCs, regions and sites.
 

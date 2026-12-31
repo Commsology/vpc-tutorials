@@ -1,6 +1,4 @@
 # Building a simulated on-premises site in a VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the VPC vpct-onprem with one server that runs a DNS service for onprem.vpct.internal, and show that it has no network path to the other VPCs.
 
@@ -90,7 +88,6 @@ Name             vpct-onprem-default-acl
 $ ibmcloud is vpc-routing-table-update vpct-onprem "$DEFAULT_RT_ID" --name vpct-onprem-default-rt
 Name                                       vpct-onprem-default-rt
 ```
-<!-- ev: step1 -->
 
 Tag the VPC and its defaults as chapter 20 does, with `series:7` and `chapter:70`.
 
@@ -121,7 +118,6 @@ CRN                 crn:v1:bluemix:public:is:us-east-1:a/<redacted>::subnet:0757
 --
 Public Gateway      ID                                          Name
 ```
-<!-- ev: step2 -->
 
 ## Step 3: Create the security group
 
@@ -162,7 +158,6 @@ Protocol     icmp_tcp_udp
 Name         onprem-internal-in
 Remote       vpct-onprem-servers-sg
 ```
-<!-- ev: step3 -->
 
 The run added the four inbound rules; the three outbound rules came after the package download failed without them.
 
@@ -193,7 +188,6 @@ Address          <floating-ip>
 Name             vpct-onprem-dns-z1-01-fip
 Target           ID                                          Target type                 Name
 ```
-<!-- ev: step4 -->
 
 A floating IP for a network attachment goes on the virtual network interface (`--vni`), not on the attachment. Tag the server, the interface, the reserved IP and the floating IP as chapter 25 does.
 
@@ -234,7 +228,6 @@ UNCONN 0      0           192.168.0.10:53        0.0.0.0:*    users:(("dnsmasq",
 UNCONN 0      0             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=498,fd=18))
 UNCONN 0      0          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=498,fd=16))
 ```
-<!-- ev: step5 -->
 
 On the Ubuntu image the resolver service already holds port 53, but only on `127.0.0.53` and `127.0.0.54`. With `listen-address` and `bind-interfaces`, dnsmasq binds to `192.168.0.10` alone and the two coexist, so nothing needs to be stopped.
 
@@ -255,7 +248,6 @@ $ nc -zv -w 3 10.20.0.29 22   (on vpct-onprem-dns-z1-01, the other direction)
 exit 1
 nc: connect to 10.20.0.29 port 22 (tcp) timed out: Operation now in progress
 ```
-<!-- ev: step6 -->
 
 Both connections time out. The two VPCs have no route between them. That is not the only thing that stops the traffic here: the prod subnet's network ACL and the site's security group would also drop it. So the timeout shows that the traffic does not pass, not why. Chapter 71 adds the route and the rules together.
 
@@ -301,7 +293,6 @@ Deleting vpc vpct-onprem under account <redacted> as user <redacted>...
 OK
 vpc vpct-onprem is deleted.
 ```
-<!-- ev: step7 -->
 
 The subnet delete printed nothing in the run and the subnet was gone afterwards. The run waited for the server to finish deleting before the subnet delete.
 

@@ -1,6 +1,4 @@
 # Building the full estate from the series 9 checkpoint
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Apply the estate module at series 9 to build the whole IBM Cloud VPC estate from code, check it against the address plan, and run the hygiene and cost checks.
 
@@ -116,7 +114,6 @@ $ terraform state list | sed -E 's/\[.*//' | sort | uniq -c | sort -rn | head -8
    5 ibm_is_vpc_address_prefix.dr
    4 ibm_tg_connection.local
 ```
-<!-- ev: s1 -->
 
 ## Step 3: Check the estate
 
@@ -128,7 +125,6 @@ bash tools/estate-check.sh 9
 $ bash tools/estate-check.sh 9
 estate-check: series 9: all present (58 items)
 ```
-<!-- ev: s2 -->
 
 ## Step 4: Run the lab checks
 
@@ -146,7 +142,6 @@ us-south instance vpct-dr-hub-fgt-fortigate1-eppk, vpct-dr-hub-fgt-fortigate2-ep
 global transit-gateway vpct-tgw-us-east, vpct-tgw-global, vpct-dr-tgw-local
 cost-guard: FAIL: these cost money and no chapter is in progress. Tear them down.
 ```
-<!-- ev: s3 -->
 
 The hygiene violations that remain are the firewall tile's: it puts its floating IPs and log disks in the Default resource group and makes names of its own. The module tags the rest.
 

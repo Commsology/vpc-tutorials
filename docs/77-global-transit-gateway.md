@@ -1,6 +1,4 @@
 # Connecting two regions with a global Transit Gateway
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the recovery hub VPC in us-south, join it and the us-east hub to a global Transit Gateway, and read the route report that shows each side's prefixes.
 
@@ -87,7 +85,6 @@ Name          vpct-dr-hub-z2
 CIDR block    10.110.64.0/18
 Zone          us-south-2
 ```
-<!-- ev: s1 -->
 
 Rename the default security group, network ACL and routing table to `vpct-dr-hub-default-sg`, `vpct-dr-hub-default-acl` and `vpct-dr-hub-default-rt`, and tag the VPC and the group, as chapter 20 does, with `series:7` and `chapter:77`.
 
@@ -117,7 +114,6 @@ GRE Enhanced Route Propagation   false
 Connection count                 0
 Connection needs attention       false
 ```
-<!-- ev: s2 -->
 
 Get the group ID with `ibmcloud resource group vpct-lab --output json | jq -r '.[0].id'`. Tag the gateway with its CRN. It was `available` within about a minute.
 
@@ -157,7 +153,6 @@ Name                     Network Type   Connection ID                          S
 vpct-tgw-global-hub      vpc            00000183-0000-4000-8000-000000000183   attached   permit                  crn:v1:bluemix:public:is:us-east:a/<redacted>::vpc:r014-00000184-0000-4000-8000-000000000184
 vpct-tgw-global-dr-hub   vpc            00000185-0000-4000-8000-000000000185   attached   permit                  crn:v1:bluemix:public:is:us-south:a/<redacted>::vpc:r006-00000186-0000-4000-8000-000000000186
 ```
-<!-- ev: s3 -->
 
 ## Step 4: Read the route report
 
@@ -220,7 +215,6 @@ Connections
 Overlapping Routes
      None
 ```
-<!-- ev: s4 -->
 
 Each connection shows the two address prefixes of its own VPC: the `/18` prefixes `10.10.0.0/18` and `10.10.64.0/18` for the hub, and `10.110.0.0/18` and `10.110.64.0/18` for the recovery hub. The report lists prefixes, not the `/16` block that each VPC's plan uses. It shows no overlapping routes. No server exists in the recovery hub yet, so the chapter checks the routes and not a connection. Chapter 91 tests the path.
 
@@ -236,7 +230,6 @@ Error code: invalid_state
 Error message: The requested network is already connected to an existing transit gateway.
 Trace ID: 00000189-0000-4000-8000-000000000189
 ```
-<!-- ev: s5 -->
 
 The attach fails with `invalid_state` while the hub is on `vpct-tgw-global`. Delete the second gateway when you have seen it.
 
@@ -280,7 +273,6 @@ Deleting vpc vpct-dr-hub under account <redacted> as user <redacted>...
 OK
 vpc vpct-dr-hub is deleted.
 ```
-<!-- ev: s6 -->
 
 Delete the connections first, then the gateway, then the VPC. The gateway stays in the list as `deleting` for a few minutes after the delete returns. Delete the VPC from its own region: `ibmcloud target -r us-south` first.
 

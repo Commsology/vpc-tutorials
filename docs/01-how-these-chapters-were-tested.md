@@ -1,6 +1,4 @@
 # How the chapters of this IBM Cloud VPC series were tested
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Learn what each chapter's statements rest on, how the test record is kept for every chapter, and what a chapter without steps cites instead of running.
 

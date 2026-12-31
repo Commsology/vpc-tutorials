@@ -1,6 +1,4 @@
 # Backing up and restoring server files with IBM Backup
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Register an app server as a source, back up its data folder in full and incrementally, restore a deleted folder, and see which databases are supported.
 
@@ -82,7 +80,6 @@ Local                  0.0.0.0/0
 Name                   brs-agent-in
 Remote                 vpct-prod-brs-sg
 ```
-<!-- ev: rule -->
 
 ## Step 2: Install the backup agent
 
@@ -129,7 +126,6 @@ active
 LISTEN 0      4096               *:50051            *:*   
 LISTEN 0      500                *:59999            *:*   
 ```
-<!-- ev: agent -->
 
 IBM lists `lsof` and `wget`, among others, as packages the Linux agent depends on, for Red Hat, SUSE, CentOS, Ubuntu and Debian. On the Red Hat image the install reported `lsof` and `wget` as missing. On the Ubuntu image used here, `lsof`, `wget` and `nfs-common` were already installed. Add whatever the package install reports.
 
@@ -183,7 +179,6 @@ physicalParams
                          hostType       kLinux
                          physicalType   kHost
 ```
-<!-- ev: register -->
 
 If the command says it cannot find a valid connector, wait a few minutes: the connector had not finished joining. Save the source ID.
 
@@ -263,7 +258,6 @@ physicalParams
 
                              protectionType             kFile
 ```
-<!-- ev: pg -->
 
 The group is paused, so only the runs you start happen.
 
@@ -282,7 +276,6 @@ sudo wc -l /root/manifest-before.sha256
 ```text
 102 /root/manifest-before.sha256
 ```
-<!-- ev: files -->
 
 ## Step 6: Run a full backup, then an incremental one
 
@@ -299,7 +292,6 @@ protectionGroupId   8009179080677672:1753125047518:213388
 $ ibmcloud backup-recovery protection-group-run list ... (final poll)
 {"status":"Succeeded","startTimeUsecs":1793359903476011,"endTimeUsecs":1793359925480159,"stats":{"avgLogicalTransferRateBps":32513,"backupFileCount":106,"bytesRead":3422554,"fileWalkDone":true,"logicalBytesTransferred":3422554,"logicalSizeBytes":3422554,"physicalBytesTransferred":227596,"totalFileCount":106}}
 ```
-<!-- ev: fullrun -->
 
 If the first run starts soon after the registration and stays `Running` with 0 bytes, the backup agent was restarting. This happened when a run began 47 seconds after the registration. Cancel it with the run ID and the archival task ID, wait for the agent to restart, and run again:
 
@@ -321,7 +313,6 @@ $ (no file changes) protection-group-run create ... ; the run:
 $ (after changing files) protection-group-run create ... ; the run:
 {"status":"Succeeded","startTimeUsecs":1793360039492770,"endTimeUsecs":1793360059495018,"stats":{"avgLogicalTransferRateBps":0,"backupFileCount":8,"bytesRead":3159568,"fileWalkDone":true,"logicalBytesTransferred":3159568,"logicalSizeBytes":6582122,"physicalBytesTransferred":0,"totalFileCount":112}}
 ```
-<!-- ev: incrrun -->
 
 A file-based incremental run reads only what changed. A run with no changes reads 0 bytes.
 
@@ -351,7 +342,6 @@ $ ls /data/docs | wc -l
 $ ibmcloud backup-recovery recovery create ... ; the recovery status over time:
 11:35:15 Succeeded
 ```
-<!-- ev: recoveryall -->
 
 The snapshot ID is the `snapshotId` of `archivalInfo.archivalTargetResults[0]` of the run you restore from. Check the files against the list:
 
@@ -363,7 +353,6 @@ sudo bash -c 'cd /; grep "/data/docs/" /root/manifest-before.sha256 | sha256sum 
 $ sudo bash -c 'cd /; grep "/data/docs/" /root/manifest-before.sha256 | sha256sum -c - | grep -c ": OK"'
 100
 ```
-<!-- ev: checksum -->
 
 ## Databases on VPC servers
 
@@ -417,7 +406,6 @@ vpct-prod-bastion-z1-01	running
 vpct-prod-brs-dsc-z1-01	deleting
 No service instance found.
 ```
-<!-- ev: teardown -->
 
 The four built-in policies stay with the instance. Delete the temporary files that held the claim token.
 

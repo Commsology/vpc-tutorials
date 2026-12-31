@@ -1,6 +1,4 @@
 # Deploying one FortiGate firewall in the hub VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Deploy IBM's single FortiGate into vpct-hub, switch on IP spoofing for its private port, open its security group to the spokes, and add a hub ingress table.
 
@@ -97,7 +95,6 @@ Schematics workspace:
 Install request successful
 OK
 ```
-<!-- ev: s1 -->
 
 **Protect the key.** The install put `IBMCLOUD_API_KEY` in the workspace as an ordinary value, and a read of the workspace showed it in clear text. Update the workspace and mark the variable secure with `ibmcloud schematics workspace update --id <workspace-id> --file vars.json`, and put `"secure": true` on that variable. **The file replaces the whole variable list.** A file with one variable leaves the workspace with one variable. The lab sent only the key, wiped all the other inputs, and a later destroy failed in its refresh step with "identifier value must not be empty". Send every input again, with the key marked secure. Check with `workspace get` that the key reads "Sensitive value stored on server" and that the other inputs are still there. A workspace that is applying is locked, so the update has to wait until the apply has finished.
 
@@ -143,7 +140,6 @@ $ ibmcloud is virtual-network-interface <port1-vni> / <port2-vni>   (port1, then
 $ ibmcloud is floating-ip vpct-hub-fgt-publicip-zjzv --output json | jq ...
 {"name":"vpct-hub-fgt-publicip-zjzv","resource_group":"Default","target":"vpct-hub-fgt-fgt-interface1-zjzv","target_type":"virtual_network_interface"}
 ```
-<!-- ev: s2 -->
 
 The interfaces are virtual network interfaces, bound to the server as network attachments. Port1 is `10.10.0.4` and port2 is `10.10.1.4`.
 
@@ -162,7 +158,6 @@ $ ibmcloud is virtual-network-interface-update vpct-hub-fgt-fgt-interface2-zjzv 
 Name                            vpct-hub-fgt-fgt-interface2-zjzv
 Allow source IP spoofing        true
 ```
-<!-- ev: s3 -->
 
 The update was accepted with infrastructure NAT left on, for a user with the account's administrator access. A service ID with the Editor role on VPC infrastructure Services in the resource group, and no IP Spoofing Operator role, could read the interfaces and rename one, but its request to set `--allow-ip-spoofing true` failed with `not_authorized`: "The user is missing the following IAM permission: is.virtual-network-interface.virtual-network-interface.manage-ip-spoofing". The interface stayed unchanged.
 
@@ -212,7 +207,6 @@ Protocol               tcp
 Name                   hub-fgt-mgmt-22
 Remote                 <your-address>/32
 ```
-<!-- ev: s4 -->
 
 The public group has outbound rules only (DNS, licensing on 443, updates on 8890 and DNS over TLS). The last two rules let your own address reach the firewall's web page and SSH.
 
@@ -237,7 +231,6 @@ Priority      2
 Next hop      10.10.1.4
 Zone          us-east-1
 ```
-<!-- ev: s5 -->
 
 Traffic from the Transit Gateway to the hub's range reaches the firewall's port2. Chapter 86 sends spoke traffic here and sets the firewall's rules.
 
@@ -284,7 +277,6 @@ Security group vpct-hub-fgt-sg-public-<suffix> is deleted.
 $ ibmcloud is vpc-routing-table-delete vpct-hub vpct-hub-tgw-ingress-rt -f
 Routing table vpct-hub-tgw-ingress-rt is deleted.
 ```
-<!-- ev: s6 -->
 
 **The destroy failed in the lab, and the firewall was still running.** The workspace ended in `FAILED` and none of the 14 resources was gone. The lab deleted the workspace before reading its log. The cause is almost certainly the one chapter 88 found in its own failed destroy: the workspace update in step 1 had replaced the whole variable list with the API key alone. Read the log with `ibmcloud schematics logs --id <workspace-id>` before you delete the workspace. Then delete by hand: the instance, its interfaces, the floating IP, the log disk and the security groups. The resources are in the `Default` group, so `ibmcloud is instances` does not list them under `vpct-lab`; use their IDs. A group cannot be deleted while an interface still uses it, so delete the interfaces first.
 

@@ -1,6 +1,4 @@
 # Taking consistent snapshots of a VPC server and copying them
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Snapshot the boot and data volumes of an app server together in a consistency group, copy the snapshots to us-south, and restore a volume there.
 
@@ -106,7 +104,6 @@ Resource group              ID                                 Name
 Created                     2026-10-30T07:59:53+00:00
 Service Tags                -
 ```
-<!-- ev: cg -->
 
 Look at the snapshots:
 
@@ -141,7 +138,6 @@ ID                                          Name                             Sta
 r014-000000b3-0000-4000-8000-0000000000b3   vpct-prod-app-z1-01-boot-snap    stable   r014-000000b5-0000-4000-8000-0000000000b5   true       vpct-lab         2026-10-30T07:59:49+00:00   -             
 r014-000000b4-0000-4000-8000-0000000000b4   vpct-prod-app-z1-01-data1-snap   stable   r014-000000a2-0000-4000-8000-0000000000a2   false      vpct-lab         2026-10-30T07:59:51+00:00   -             
 ```
-<!-- ev: snaps -->
 
 Wait until both are `stable`. IBM says snapshot creation is asynchronous and a snapshot is `pending` until its data reaches the regional repository. Do not detach a volume until its snapshot is `stable`.
 
@@ -159,7 +155,6 @@ done
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tag -->
 
 ## Step 3: Copy the data snapshot to us-south
 
@@ -221,7 +216,6 @@ Source Image           -
 76s copy pending
 89s copy stable
 ```
-<!-- ev: copy -->
 
 The copy takes time that grows with the volume's size; IBM's example is up to 12.5 hours for a 3 TB volume. The volume here holds a small file system, so the first copy is a full copy of 10 GB.
 
@@ -281,7 +275,6 @@ Capacity                               20
 Profile                                general-purpose
 Zone                                   us-south-1
 ```
-<!-- ev: restore -->
 
 IBM says restoring creates a new, fully provisioned volume and does not overwrite the parent volume. Data starts to copy at once and performance is reduced until all of it has arrived.
 
@@ -341,7 +334,6 @@ ID                                          Name                             Sta
 r014-000000b3-0000-4000-8000-0000000000b3   vpct-prod-app-z1-01-boot-snap    deleting   r014-000000b5-0000-4000-8000-0000000000b5   true       vpct-lab         2026-10-30T07:59:49+00:00   -                          -                       1                    -
 r014-000000b4-0000-4000-8000-0000000000b4   vpct-prod-app-z1-01-data1-snap   deleting   r014-000000a2-0000-4000-8000-0000000000a2   false      vpct-lab         2026-10-30T07:59:51+00:00   -                          -                       1                    -
 ```
-<!-- ev: teardown -->
 
 Next is chapter 44, VPC Backup.
 

@@ -1,6 +1,4 @@
 # Adding and growing data volumes on VPC servers
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a data volume for each app server, attach it, format and mount it in the guest, then grow the volume while the server keeps running.
 
@@ -119,7 +117,6 @@ Busy                                   false
 Tags                                   chapter:41,owner:<your-user-name>,project:vpc-tutorials,series:4
 Storage Generation                     1
 ```
-<!-- ev: vol -->
 
 ## Step 2: Attach them
 
@@ -162,7 +159,6 @@ ID                                          Name                            Volu
 0757-000000a4-0000-4000-8000-0000000000a4   vpct-prod-app-z1-01-data1-att   vpct-prod-app-z1-01-data1      attached   data   0757-000000a4-0000-4000-8000-0000000000a4-9t8b6   true
 0757-000000a6-0000-4000-8000-0000000000a6   vpct-prod-app-z1-01-boot        vpct-prod-app-z1-01-boot-vol   attached   boot   0757-000000a6-0000-4000-8000-0000000000a6-x8tkv   true
 ```
-<!-- ev: attach -->
 
 The volume and the server must be in the same zone. Both are in us-east-1.
 
@@ -185,7 +181,6 @@ Resource type   virtual_network_interface
 $ ssh -J ubuntu@$BASTION ubuntu@$APP1 hostname
 vpct-prod-app-z1-01
 ```
-<!-- ev: maint -->
 
 ## Step 4: Format and mount the volume
 
@@ -207,7 +202,6 @@ vdb     253:16   0  366K  0 disk
 vdc     253:32   0   44K  0 disk 
 vdd     253:48   0   10G  0 disk 
 ```
-<!-- ev: lsblk -->
 
 The data disk is the one that is 10 GB with no partitions. Do not take the first disk after the boot disk: on this image `vdb` and `vdc` are small configuration disks (366K and 44K), and the 10 GB data disk is `vdd`. Formatting a configuration disk would overwrite it. Set `DEV` to the data disk's device name, then create a file system, mount the disk and write a file:
 
@@ -227,23 +221,22 @@ $ sudo mkdir /data
 $ sudo mount $DEV /data
 $ echo "vpct-prod-app-z1-01 data1" | sudo tee /data/hello.txt
 $ df -h /data
-Discarding device blocks:       0/2621440               done                            
+Discarding device blocks: done
 Creating filesystem with 2621440 4k blocks and 655360 inodes
 Filesystem UUID: 000000a7-0000-4000-8000-0000000000a7
 Superblock backups stored on blocks: 
 	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632
 
-Allocating group tables:  0/80     done                            
+Allocating group tables: done
 mke2fs 1.47.2 (1-Jan-2025)
-Writing inode tables:  0/80     done                            
+Writing inode tables: done
 Creating journal (16384 blocks): done
-Writing superblocks and filesystem accounting information:  0/80     done
+Writing superblocks and filesystem accounting information: done
 
 vpct-prod-app-z1-01 data1
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/vdd        9.8G  2.1M  9.3G   1% /data
 ```
-<!-- ev: mkfs -->
 
 A mount made this way does not survive a reboot. To keep it, add the volume's UUID (from `sudo blkid $DEV`) to `/etc/fstab` with the `nofail` option.
 
@@ -287,7 +280,6 @@ Status                                 available
 Capacity                               20
 IOPS                                   3000
 ```
-<!-- ev: update -->
 
 Back on the server, grow the file system into the new space:
 
@@ -316,7 +308,6 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/vdd         20G  2.1M   19G   1% /data
 vpct-prod-app-z1-01 data1
 ```
-<!-- ev: resize -->
 
 IBM says capacity of a tiered volume can be increased only while the volume is attached to a running server, and that capacity can only grow.
 
@@ -347,7 +338,6 @@ Deleting volume vpct-prod-app-z1-02-data1 under account <redacted> as user <reda
 OK
 Volume vpct-prod-app-z1-02-data1 is deleted.
 ```
-<!-- ev: detach -->
 
 ## Next steps
 
@@ -367,7 +357,6 @@ vpct-prod-app-z1-02-boot-vol	available	100
 vpct-prod-app-z1-02-data1	available	10
 vpct-prod-bastion-z1-01-boot-vol	available	100
 ```
-<!-- ev: delete -->
 
 Next is chapter 42, encryption with Key Protect.
 

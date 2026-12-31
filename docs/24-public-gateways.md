@@ -1,6 +1,4 @@
 # Giving a subnet outbound access with a public gateway
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a public gateway in us-east-1, attach it to one app subnet of vpct-prod, and check which subnet uses it and what it costs.
 
@@ -80,7 +78,6 @@ VPC              ID                                          Name
 Resource group   ID                                 Name
                  0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: pgw-create -->
 
 ## Step 2: Attach it to the subnet
 
@@ -115,7 +112,6 @@ VPC                 ID                                          Name
 Resource group      ID                                 Name
                     0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: subnet-update -->
 
 ## Step 3: Check the attachment
 
@@ -130,7 +126,6 @@ ID                                          Name               Status      Float
 r014-00000040-0000-4000-8000-000000000040   vpct-prod-pgw-z1   available   198.51.100.94   vpct-prod   us-east-1   vpct-lab
 vpct-prod-pgw-z1
 ```
-<!-- ev: pgws -->
 
 Look at the row for `vpct-prod-pgw-z1`. It shows `vpct-prod`, `us-east-1`, and a floating IP. The second command prints `vpct-prod-pgw-z1`.
 
@@ -145,7 +140,6 @@ ibmcloud resource tag-attach --tag-names "$TAGS" --resource-id "$CRN"
 ```text
 The tags were attached
 ```
-<!-- ev: tag-pgw -->
 
 The gateway's floating IP is a separate resource. Find it and tag it as well:
 
@@ -161,7 +155,6 @@ ibmcloud is floating-ip $FIP --output json | jq '{name, address, resource_group:
   "resource_group": "vpct-lab"
 }
 ```
-<!-- ev: fip -->
 
 IBM names this address after the gateway, so it already starts with `vpct-` and is in the `vpct-lab` resource group. Tag it:
 
@@ -190,7 +183,6 @@ OK
 Public gateway vpct-prod-pgw-z1 is deleted.
 No floating IPs named vpct- remain.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 25, your first virtual server, reached over SSH through a floating IP.
 

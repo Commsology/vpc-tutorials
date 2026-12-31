@@ -1,6 +1,4 @@
 # Stopping, resizing and maintaining a VPC virtual server
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Stop, start and resize an app server, set its host failure policy, and read how maintenance and reservations affect virtual servers.
 
@@ -60,7 +58,6 @@ Type      stop
 Created   2026-10-29T22:28:52+00:00
 Status                                stopped
 ```
-<!-- ev: stop -->
 
 Start it and read the address again:
 
@@ -78,7 +75,6 @@ Created   2026-10-29T22:29:05+00:00
 running
 10.20.1.7
 ```
-<!-- ev: start -->
 
 IBM says a server that is stopped and restarted gets a new private address unless it was created with a static address. This server's address is a named reserved IP from chapter 33.
 
@@ -96,7 +92,6 @@ Creating action reboot for instance vpct-prod-app-z1-01 under account <redacted>
 Type      reboot
 Created   2026-10-29T22:29:18+00:00
 ```
-<!-- ev: reboot -->
 
 ## Step 3: Resize
 
@@ -123,7 +118,6 @@ Profile                               bx2-4x16
 vCPUs                                 4
 Memory(GiB)                           16
 ```
-<!-- ev: resize-c -->
 
 Resize it back:
 
@@ -145,7 +139,6 @@ Profile                               bx2-2x8
 vCPUs                                 2
 Memory(GiB)                           8
 ```
-<!-- ev: back-c -->
 
 Other rules, from IBM's resize page:
 
@@ -173,7 +166,6 @@ Availability policy on host failure   stop
 Availability policy on host failure   stop
 Availability policy on host failure   restart
 ```
-<!-- ev: policy-c -->
 
 ## Host maintenance
 

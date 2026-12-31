@@ -1,6 +1,4 @@
 # Backing up and restoring Db2 on Linux with IBM Backup
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Build a Red Hat server with Db2, register it with IBM Cloud Backup and Recovery, protect one database, back it up and restore it with the API.
 

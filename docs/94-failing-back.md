@@ -1,6 +1,4 @@
 # Returning prod to us-east after a recovery in us-south
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Copy the data back to us-east, reverse the file share replication, move the DNS name back to the us-east balancer, and then remove the recovery servers.
 
@@ -82,7 +80,6 @@ ssh -J <bastion>,<prod-app-server> ubuntu@<dr-server> 'echo "written in us-south
 $ ssh -J <bastion>,<prod-app-server> ubuntu@<dr-server> 'echo "written in us-south $(date -u +%FT%TZ)" | sudo tee /data/failback-test.txt; sync'
 written in us-south 2026-11-02T11:11:51Z
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Snapshot the volume and copy it
 
@@ -104,7 +101,6 @@ Name  vpct-app-z1-01-data1-failback-snap
 11:13:03 pending
 11:13:16 stable      (49 seconds)
 ```
-<!-- ev: s2 -->
 
 ## Step 3: Restore and attach in us-east
 
@@ -133,7 +129,6 @@ file2.bin: OK
 file3.bin: OK
 (the device is vde; the original data volume is vdd)
 ```
-<!-- ev: s3 -->
 
 The file written in us-south is on the us-east volume.
 
@@ -172,7 +167,6 @@ After the failback:
 vpct-prod-app-share            replication_role source   replica share vpct-dr-app-share-replica
 vpct-dr-app-share-replica      replication_role replica  source share vpct-prod-app-share
 ```
-<!-- ev: s4 -->
 
 A new replica of the recovery share is refused with `shares_replica_cannot_be_created`, because that share already has a replica.
 
@@ -194,7 +188,6 @@ TTL   60
 east client   11:16:03  10.20.1.8   curl: app served from us-east
 dr client     11:16:07  10.20.1.8   curl: app served from us-east
 ```
-<!-- ev: s5 -->
 
 Both clients had the us-east address within 13 seconds of the change.
 
@@ -218,7 +211,6 @@ Deletion request for instance vpct-dr-prod-app-z1-01 has been accepted.
 Left behind: template vpct-dr-prod-web-tpl-v1; snapshots vpct-dr-app-z1-01-data1-snap and vpct-dr-app-z1-01-data1-failback-snap; the test server.
 The restored data volume vpct-dr-app-z1-01-data1 and the app server's boot volume were deleted with the server.
 ```
-<!-- ev: s6 -->
 
 Deleting the group removes its members. Deleting the server removes the volumes attached to it, including the restored data volume, so copy the data first (Step 3). The template, the snapshots and any test server stay until you delete them.
 

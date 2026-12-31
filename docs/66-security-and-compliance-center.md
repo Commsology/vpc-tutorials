@@ -1,6 +1,4 @@
 # Scanning the estate with Security and Compliance Center
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a Workload Protection instance with compliance scanning on, read the account's results, and fix one failed control on a vpct resource.
 
@@ -93,7 +91,6 @@ Saving creates a trusted profile with read access to all IAM-enabled and account
 
 ![The Configuration aggregator page of vpct-appconfig: Active collection Periodic, Latest update with the time since the first run, Coverage Entire account, Collection region all, and the Periodic collection switch On.](images/66/aggregator-recording.png)
 
-<!-- ev: aggregator-screenshot -->
 
 ## Step 4: Let Workload Protection read the aggregator
 
@@ -113,7 +110,6 @@ The console has no command for this step. The Integrations page of the dashboard
 
 ![The Sources page of vpct-scc on the IBM Cloud Account tab: one source with the App Configuration instance vpct-appconfig and the status Active.](images/66/sources-account-active.png)
 
-<!-- ev: sources-screenshot -->
 
 ## Step 6: Wait for the first results and open them
 
@@ -125,7 +121,6 @@ Open **Attack Surface**, then **Compliance Findings**. The page shows how many r
 
 ![The Compliance results page of Workload Protection for Entire Infrastructure: 232 requirements evaluated, 108 failing and 124 passing, and the first requirements of the failing policies with their failed and passing control counts.](images/66/compliance-results.png)
 
-<!-- ev: results-screenshot -->
 
 ## Step 7: Pick a failed control for a vpct resource
 

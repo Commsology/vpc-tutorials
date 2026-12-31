@@ -1,6 +1,4 @@
 # Adding an HTTPS listener with a Secrets Manager certificate
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Import a certificate into Secrets Manager, authorize the load balancer to read it, add an HTTPS listener to the chapter 50 load balancer, and redirect HTTP.
 
@@ -125,7 +123,6 @@ OK
 338s provisioning
 350s active
 ```
-<!-- ev: sm -->
 
 ## Step 2: Make and import the certificate
 
@@ -174,7 +171,6 @@ Validity
 Certificate             <PEM certificate, not shown>
 Private Key             <removed from this capture: the command prints the key>
 ```
-<!-- ev: cert -->
 
 The `secret-create` and `secret` commands print the private key to the terminal. Do not paste their output into a ticket or a page. IBM says the certificate must be X.509 in PEM format, and the private key must be unencrypted. The CLI parses single-line PEM values, so IBM points to a troubleshooting page for converting files if the import fails.
 
@@ -218,7 +214,6 @@ Validity
 Certificate             <PEM certificate, not shown>
 Private Key             <removed from this capture: the command prints the key>
 ```
-<!-- ev: crn -->
 
 Delete `key.pem` from your machine when the import is done.
 
@@ -247,7 +242,6 @@ Target service name:       secrets-manager
 Target service instance:   000000f2-0000-4000-8000-0000000000f2
 Roles:                     Writer
 ```
-<!-- ev: auth -->
 
 ## Step 4: Add the HTTPS listener
 
@@ -282,7 +276,6 @@ Protocol               tcp
 Min destination port   443
 Name                   alb-https-in
 ```
-<!-- ev: listener -->
 
 Wait until the load balancer is active again, then request the page:
 
@@ -309,7 +302,6 @@ $ curl -k -v -m 5 https://$LB/ 2>&1 | grep -E subject:\|TLSv\|issuer:
 * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
 * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
 ```
-<!-- ev: https -->
 
 IBM says TLS 1.2 and 1.3 are supported and that 1.3 is used unless the client asks for 1.2. The pool is HTTP, so this is SSL offloading: the load balancer ends TLS and talks plain HTTP to the servers.
 
@@ -338,7 +330,6 @@ HTTP/1.1 301 Moved Permanently
 content-length: 0
 location: https://f935fd10-us-east.lb.appdomain.cloud:443/
 ```
-<!-- ev: redirect2 -->
 
 IBM allows the status codes 301, 302, 303, 307 and 308. The redirect needs no rules on the listener.
 
@@ -359,7 +350,6 @@ $ ibmcloud is load-balancer-pool-update ... --health-delay 5
 Health monitor                             Type   Port   Health monitor URL   Delay   Retries   Timeout   Request Body   Request Headers   Request Method   Response Body   Response Codes
                                            http   80     /                    5       2         2         -              -                 get              -               200
 ```
-<!-- ev: refresh -->
 
 ## Next steps
 
@@ -386,7 +376,6 @@ OK
 $ (afterwards) listeners
 {"port":80,"protocol":"http"}
 ```
-<!-- ev: teardown -->
 
 When the instance holds no secrets, delete it by name, then the authorization that lets load balancers read it. Find the authorization's ID with `ibmcloud iam authorization-policies`; its source is the load balancer service and its target is `secrets-manager`:
 
@@ -400,7 +389,6 @@ Service instance vpct-secrets with ID crn:v1:bluemix:public:secrets-manager:us-e
 Authorization policy 000000f6-0000-4000-8000-0000000000f6 is deleted successfully
 ```
 
-<!-- ev: cleanup-4nov -->
 
 The instance does not disappear at once. `ibmcloud resource reclamations` lists it with the state `SCHEDULED` and a date seven days after the delete.
 

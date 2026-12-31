@@ -1,6 +1,4 @@
 # Encrypting VPC volumes with a Key Protect root key
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a Key Protect instance and a root key, authorize Block Storage to use it, and attach a volume encrypted with that key to an app server.
 
@@ -146,7 +144,6 @@ ibmcloud iam authorization-policies --output json | jq '.[] | select(.subjects[0
   ]
 }
 ```
-<!-- ev: auth -->
 
 ## Step 2: Create the Key Protect instance and the root key
 
@@ -186,7 +183,6 @@ Key ID                                 Key Name
 000000ae-0000-4000-8000-0000000000ae   vpct-volume-root-key
 /tmp/vpct/blk42.tmp:5: ==KEYS not found
 ```
-<!-- ev: kp -->
 
 The `ibmcloud kp` commands go to the region stored in the plug-in's own configuration, not to the region you targeted. Without `region-set` the plug-in used the region stored in its configuration, `eu-de` in the lab, and the key create failed with `Unauthorized`.
 
@@ -200,7 +196,6 @@ echo $KEY_CRN
 ```text
 crn:v1:bluemix:public:kms:us-east:a/<redacted>:000000ad-0000-4000-8000-0000000000ad:key:000000ae-0000-4000-8000-0000000000ae
 ```
-<!-- ev: keys -->
 
 ## Step 3: Authorize Block Storage
 
@@ -222,7 +217,6 @@ Target service name:       kms
 Target service instance:   000000ad-0000-4000-8000-0000000000ad
 Roles:                     Reader
 ```
-<!-- ev: authp -->
 
 If the account already holds a rule with the same attributes, for example one left by an earlier run, this command fails with `policy_conflict_error` (status 409) and names the existing rule. The existing rule then does the work, and you need no new one.
 
@@ -269,7 +263,6 @@ Profile                                general-purpose
 Encryption key                         crn:v1:bluemix:public:kms:us-east:a/<redacted>:000000ad-0000-4000-8000-0000000000ad:key:000000ae-0000-4000-8000-0000000000ae
 Encryption                             user_managed
 ```
-<!-- ev: vol -->
 
 The volume's `Encryption` line is `user_managed`. A volume without a key shows `provider_managed`. List the encrypted volumes of the account:
 
@@ -282,7 +275,6 @@ Listing volumes in resource group vpct-lab and region us-east under account <red
 ID                                          Name                        Status      Capacity   IOPS   Profile           Attachment state   Attachment type   Zone        Resource group   Catalog Offering Version   Catalog Offering Plan   Storage Generation   Software Attachments
 r014-000000b0-0000-4000-8000-0000000000b0   vpct-prod-app-z1-02-data1   available   10         3000   general-purpose   unattached         -                 us-east-1   vpct-lab         -                          -                       1                    -
 ```
-<!-- ev: list -->
 
 ## Step 5: Attach the volume
 
@@ -305,7 +297,6 @@ Device            -
 Auto delete       true
 Created           2026-10-30T07:58:53+00:00
 ```
-<!-- ev: attach -->
 
 Format and mount it as in chapter 41, Step 4.
 
@@ -332,7 +323,6 @@ ibmcloud resource service-instance-delete vpct-key-protect -g vpct-lab -f
 Service instance vpct-key-protect with ID crn:v1:bluemix:public:kms:us-east:...: is deleted successfully
 ```
 
-<!-- ev: cleanup-4nov -->
 
 The instance does not disappear at once. `ibmcloud resource reclamations` lists it with the state `SCHEDULED` and a date seven days after the delete. Key Protect bills while the instance exists and holds no keys.
 

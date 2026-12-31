@@ -1,6 +1,4 @@
 # Mapping VMware vSphere and NSX terms to IBM Cloud VPC
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Find the IBM Cloud VPC term that is closest to each vSphere and NSX term, and see where the two models differ enough that the closest term misleads.
 

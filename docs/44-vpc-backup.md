@@ -1,6 +1,4 @@
 # Backing up VPC volumes by tag with IBM Backup for VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Authorize the Backup service, create a backup policy that matches servers by a user tag, run one backup, and restore a volume from it.
 
@@ -105,7 +103,6 @@ ibmcloud iam authorization-policies --output json | jq '.[] | select(.subjects[0
   ]
 }
 ```
-<!-- ev: auth-list -->
 
 Create the four rules from a loop:
 
@@ -180,7 +177,6 @@ Target service name:       is
 Target service instance:   All instances
 Roles:                     Editor
 ```
-<!-- ev: auth-create -->
 
 ## Step 2: Create the policy and plan
 
@@ -217,7 +213,6 @@ Scope                 ID                                 Resource type
 Health State          ok
 Created at            2026-10-30T08:02:52+00:00
 ```
-<!-- ev: policy -->
 
 `--match-resource-type instance` backs up the volumes of a server as a consistency group. For that, IBM says the tag goes on the server, not on the volumes. `--plan-delete-after 1` sets the retention to one day: IBM describes the option as the maximum number of days that backups are kept. The job list shows `Auto delete after 30` whatever the plan says; that figure is not the snapshot's retention, and the snapshot has no expiry field of its own.
 
@@ -231,7 +226,6 @@ ibmcloud resource tag-attach --tag-names "backup:vpct-daily" --resource-id "$CRN
 ```text
 The tag was attached
 ```
-<!-- ev: tag-server -->
 
 A user tag is visible account-wide. Tag the policy as well:
 
@@ -253,7 +247,6 @@ Listing jobs of backup policy vpct-prod-daily-bp under account <redacted> as use
 ID                                          Auto delete   Auto delete after   Completed at                Created at                  Job type   Status      Match resource type
 r014-000000c3-0000-4000-8000-0000000000c3   true          30                  2026-10-30T08:24:14+00:00   2026-10-30T08:23:15+00:00   creation   succeeded   -
 ```
-<!-- ev: jobs -->
 
 When the status is `succeeded`, list the snapshots the policy made:
 
@@ -271,7 +264,6 @@ Listing snapshot consistency groups in resource group vpct-lab and region us-eas
     ID                                          Name                                     Backup policy job   Backup policy plan                          Snapshots count   Lifecycle State   Service Tags                                            Resource group
 1   r014-000000c6-0000-4000-8000-0000000000c6   vpct-prod-daily-plan-101d26922314-4387   -                   r014-000000c2-0000-4000-8000-0000000000c2   2                 stable            is.instance:0757_000000a8-0000-4000-8000-0000000000a8   vpct-lab
 ```
-<!-- ev: snaps -->
 
 If a job fails, IBM says the health status code shows why.
 
@@ -317,7 +309,6 @@ Status                                 available
 Capacity                               20
 Profile                                general-purpose
 ```
-<!-- ev: restore -->
 
 The restored volume has the same capacity and profile as the original. Its performance is reduced until all the data has copied from the regional repository.
 
@@ -352,7 +343,6 @@ $ ibmcloud is snapshots --resource-group-name vpct-lab
 Listing snapshots in resource group vpct-lab and region us-east under account <redacted> as user <redacted>...
 No snapshots were found.
 ```
-<!-- ev: teardown -->
 
 The backups are in a snapshot consistency group, one for each run. Deleting the group deletes its member snapshots:
 

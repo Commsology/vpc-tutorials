@@ -1,6 +1,4 @@
 # Connecting administrators with a client-to-site VPN
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a client-to-site VPN server in vpct-prod with a certificate from Secrets Manager, connect from a laptop with OpenVPN, and reach a private server.
 
@@ -117,7 +115,6 @@ $ ibmcloud secrets-manager configurations --output json | jq -c ".configurations
 {"name":"vpct-root-ca","status":"configured"}
 {"name":"vpct-vpn-template","status":null}
 ```
-<!-- ev: out1 -->
 
 Issue the server and the client certificate from the template:
 
@@ -132,9 +129,8 @@ $ ibmcloud secrets-manager secret-create --secret-prototype='{"name":"vpct-vpn-s
 $ ibmcloud secrets-manager secret-create --secret-prototype='{"name":"vpct-vpn-client1-cert","secret_type":"private_cert","certificate_template":"vpct-vpn-template","common_name":"client1.vpct.internal","ttl":"500h","rotation":{"auto_rotate":false}}'
 {"name":"vpct-vpn-client1-cert","id":"00000171-0000-4000-8000-000000000171","secret_type":"private_cert","common_name":"client1.vpct.internal","state_description":"active","expiration_date":"2026-11-21T08:48:48.000Z"}
 ```
-<!-- ev: out2 -->
 
-The VPN server also needs a client CA, the CA it trusts for client certificates. **Use the secret of a client certificate, here `vpct-vpn-client1-cert`, as the client CA.** The server then reads the revocation list that the CA publishes, and refuses a certificate that is revoked. Use a certificate that you will not revoke; chapter 67 revokes a different one. <!-- ev: client-ca-private -->
+The VPN server also needs a client CA, the CA it trusts for client certificates. **Use the secret of a client certificate, here `vpct-vpn-client1-cert`, as the client CA.** The server then reads the revocation list that the CA publishes, and refuses a certificate that is revoked. Use a certificate that you will not revoke; chapter 67 revokes a different one. 
 
 `intermediate-ca.crt` is the `issuing_ca` field of a client certificate secret. The client keeps its own certificate, its key and the intermediate CA certificate. Take them from the client secret's `certificate`, `private_key` and `issuing_ca` fields.
 
@@ -164,7 +160,6 @@ $ ibmcloud secrets-manager secret-create --secret-name vpct-vpn-server-cert --se
 ID                      00000172-0000-4000-8000-000000000172
 crn:v1:bluemix:public:secrets-manager:us-east:a/<redacted>:000000f2-0000-4000-8000-0000000000f2:secret:00000172-0000-4000-8000-000000000172
 ```
-<!-- ev: out4 -->
 
 Let the VPN service read the secrets. Look at the existing authorizations first, because other teams share the account. The account already held two that let any VPN server read from Secrets Manager, so a scoped one proves nothing here. It is still the safe one to keep:
 
@@ -187,7 +182,6 @@ Target service name:       secrets-manager
 Target service instance:   000000f2-0000-4000-8000-0000000000f2
 Roles:                     SecretsReader
 ```
-<!-- ev: out5 -->
 
 ## Step 3: Make the security group and the server
 
@@ -236,7 +230,6 @@ Security groups              ID                                          Name
 
 Resource group               vpct-lab
 ```
-<!-- ev: out6 -->
 
 The server was `stable` and healthy about 100 seconds after the create. `--client-ca` takes a secret of its own, the client CA from Step 1; it is not the server certificate. With Recipe A, point the server at the new secrets instead, with `vpn-server-update` and the same options plus `--client-auth-methods certificate`:
 
@@ -249,7 +242,6 @@ $ ibmcloud is vpn-server-update vpct-prod-vpnserver --vpc vpct-prod --cert $SERV
 Name                         vpct-prod-vpnserver
 Status                       updating
 ```
-<!-- ev: out7 -->
 
 The inbound rule is open to the internet on UDP 443.
 
@@ -269,7 +261,6 @@ Destination        10.20.0.0/16
 Lifecycle reason   -
 Lifecycle state    pending
 ```
-<!-- ev: out8 -->
 
 The default routing table of `vpct-prod` already accepted routes from `vpn_server` in this lab, so the replies to the pool found their way back. Check `accept_routes_from` on the table in your VPC. IBM says traffic that matches no route is dropped, so only `10.20.0.0/16` is reachable.
 
@@ -306,7 +297,6 @@ verb 3
 </ca>
 reneg-sec 0
 ```
-<!-- ev: out9 -->
 
 Add the client certificate and key to the profile, each in its own section. **The downloaded file does not end with a newline**, so add one first, or OpenVPN reads `0<cert>` and stops with `Cannot parse argument '0<cert>' as non-negative integer`:
 
@@ -363,7 +353,6 @@ $ ssh ubuntu@$PROD_IP 'who am i; echo $SSH_CONNECTION'   (from the client over t
 Connection to 10.20.0.29 22 port [tcp/ssh] succeeded!
 10.20.0.29 via 172.16.0.129 dev tun0 src 172.16.0.130 uid 1000 
 ```
-<!-- ev: out10 -->
 
 The target saw the client's pool address, `172.16.0.130`, as the source. The route action `deliver` does not change it; `translate` would.
 
@@ -395,7 +384,6 @@ To replace the client CA secret, issue another client certificate secret from th
 ```sh
 ibmcloud is vpn-server-update vpct-prod-vpnserver --vpc vpct-prod --client-auth-methods certificate --client-ca <new-client-ca-secret-crn>
 ```
-<!-- ev: client-ca-lifecycle -->
 
 ## Next steps
 
@@ -437,7 +425,6 @@ OK
 $ ibmcloud iam authorization-policy-delete 00000173-0000-4000-8000-000000000173 -f
 Authorization policy 00000173-0000-4000-8000-000000000173 is deleted successfully
 ```
-<!-- ev: out11 -->
 
 The VPN server was gone after 41 seconds.
 

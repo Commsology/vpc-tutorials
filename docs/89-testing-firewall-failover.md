@@ -1,6 +1,4 @@
 # Measuring a FortiGate failover and what moves
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Stop the active FortiGate, measure how long traffic stops, and read the hub routes and the public address range before and after to see what moved.
 
@@ -87,7 +85,6 @@ par-route-jkcw	<par-address>/32	10.10.0.10	us-east-1	20d19cc2
 $ ibmcloud is public-address-range vpct-hub-fgt-par-jkcw --output json | jq -c '{name, cidr, zone: .target.zone.name, vpc: .target.vpc.name}'
 {"name":"vpct-hub-fgt-par-jkcw","cidr":"<par-address>/32","zone":"us-east-1","vpc":"vpct-hub"}
 ```
-<!-- ev: before -->
 
 The range is the one the tile made, `vpct-hub-fgt-par-<suffix>`. The binding to the zone is in `target.zone`; the CLI shows no top-level `zone` for it.
 
@@ -109,7 +106,6 @@ $ head -3 stream.txt
 20:35:38.838893654 ok
 20:35:39.848499032 ok
 ```
-<!-- ev: s2 -->
 
 ## Step 3: Cause the failover
 
@@ -130,7 +126,6 @@ $ stream.txt, lines where the result changes (UTC):
 20:40:32.826915150 ok
 (The result went back to ok only after two fixes by hand, described in "What can go wrong".)
 ```
-<!-- ev: s3 -->
 
 The stream failed four seconds after the command. It did not come back by itself. Stopping the active server instead of using the command was not run in this step. It was run with the loop in step 7.
 
@@ -147,7 +142,6 @@ C       10.10.64.0/24 is directly connected, port1, 00:08:07
 C       10.10.65.0/24 is directly connected, port2, 00:08:07
         (no route for 10.20.0.0/16 or 10.30.0.0/16: the static routes name 10.10.1.1, a gateway in node 1's subnet)
 ```
-<!-- ev: s4 -->
 
 **The first failover did not recover on its own, and the gap is not a clean number.** Traffic stopped at 20:37:45 and returned at 20:40:32, after two fixes made by hand, so the gap of 2 minutes 47 seconds measures the lab's debugging, not the pair. The two fixes:
 
@@ -177,7 +171,6 @@ Failover command: 20:37:41   New routes created: 20:37:51, 20:37:53, 20:37:54   
 $ ibmcloud is public-address-range vpct-hub-fgt-par-jkcw --output json | jq -c '{name, cidr, zone: .target.zone.name}'
 {"name":"vpct-hub-fgt-par-jkcw","cidr":"<par-address>/32","zone":"us-east-1"}
 ```
-<!-- ev: s5 -->
 
 **The connector does update a custom ingress table.** Ten, twelve and thirteen seconds after the command it created the two hub ingress routes and the range's route again, with the next hop `10.10.65.10` (and `10.10.64.10` for the range), in zone `us-east-2`, with new route IDs and the same names. So IBM's pages and the 2 October 2026 blog are right for this table, in this version of FortiOS (8.0.2). Fortinet's 7.6.0 sentence "You cannot use non-default route tables for the internal subnet's route table failover" did not hold. The range itself reads `us-east-1` in the capture because it was read before the failover; its zone binding was not read afterwards.
 
@@ -200,7 +193,6 @@ vpct-hub-tgw-prod-to-fgt-rt	us-east-1	10.10.1.10	2026-10-31T20:46:19.000Z
 vpct-hub-tgw-dev-to-fgt-rt	us-east-1	10.10.1.10	2026-10-31T20:46:21.000Z
 par-route-jkcw	us-east-1	10.10.0.10	2026-10-31T20:46:22.000Z
 ```
-<!-- ev: s6 -->
 
 `execute ha failover set 1` on the current primary hands the role back; `set 0` only clears the flag and does nothing else. The lab's first failback command was `set 0` and changed nothing.
 
@@ -242,7 +234,6 @@ cost-guard: nothing costing money is tagged project:vpc-tutorials
 $ tools/hygiene-check.sh
 hygiene-check: 55 resources checked, 0 violations
 ```
-<!-- ev: s7 -->
 
 ## Where these come from
 

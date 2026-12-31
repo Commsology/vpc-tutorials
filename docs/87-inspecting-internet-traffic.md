@@ -1,6 +1,4 @@
 # Sending internet traffic through the hub firewall
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Reserve a public address range in the hub, send inbound web traffic to the FortiGate with an ingress table, and route prod's outbound traffic through it.
 
@@ -93,7 +91,6 @@ Resource group       vpct-lab
 Href                 https://us-east.iaas.cloud.ibm.com/v1/public_address_ranges/r014-00000199-0000-4000-8000-000000000199
 CRN                  crn:v1:bluemix:public:is:us-east:a/<redacted>::public-address-range:r014-00000199-0000-4000-8000-000000000199
 ```
-<!-- ev: s1 -->
 
 The range is a `/32` and the address is the one used in the rest of this chapter. Tag the range with `resource tag-attach` and its CRN. IBM's catalogue lists a public address range at $0.006 an hour in us-east.
 
@@ -119,7 +116,6 @@ Destination   <par-address>/32
 Next hop      10.10.0.4
 Zone          us-east-1
 ```
-<!-- ev: s2 -->
 
 The next hop is the firewall's port1 address, in the same zone as the route.
 
@@ -192,7 +188,6 @@ end
 
 FGT-IBM # 
 ```
-<!-- ev: s3 -->
 
 The policy `prod-to-internet` (policy 3) goes in with the policy commands in this step. Step 4 needs it. The commands are Fortinet's; no Fortinet page was read. The firewall already had its route to `10.20.0.0/16` from chapter 86.
 
@@ -239,7 +234,6 @@ Name          vpct-prod-platform-dns-delegate-rt
 Action        delegate
 Destination   161.26.0.0/16
 ```
-<!-- ev: s4 -->
 
 The policy `prod-to-internet` (policy 3 in step 3) allows port2 to port1 with source NAT. The app subnet has no public gateway, so the lab did not learn which of a custom default route and a public gateway wins.
 
@@ -263,7 +257,6 @@ $ the same firewall log, newest lines for policies 2 and 3
 2026-10-31 13:19:39 srcip=10.20.1.31 dstip=34.160.111.145 dstport=443 action=close policyid=3
 2026-10-31 13:18:42 srcip=<your-address> dstip=<par-address> dstport=80 action=close policyid=2
 ```
-<!-- ev: s5 -->
 
 The first request returns the web server's response. The second prints the firewall's floating IP, not a public gateway's. The firewall's log shows both: policy 2 for the inbound request and policy 3 for the outbound one.
 
@@ -301,7 +294,6 @@ Deleting public address range vpct-hub-par-z1 under account <redacted> as user <
 OK
 Public address range vpct-hub-par-z1 is deleted.
 ```
-<!-- ev: s6 -->
 
 Both tables were deleted with their routes still in them, so no route needs deleting first. The range deleted without waiting.
 

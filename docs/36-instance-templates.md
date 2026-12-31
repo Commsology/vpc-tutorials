@@ -1,6 +1,4 @@
 # Creating an instance template for the web tier in IBM VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create an instance template for the web tier from the custom image of chapter 32, then create one server from it with names of your own.
 
@@ -103,7 +101,6 @@ Reservation Affinity Pool     -
 Created                       2026-10-29T22:16:35+00:00
 Volume bandwidth qos mode     -
 ```
-<!-- ev: tpl -->
 
 The template names the primary network attachment, the virtual network interface and its reserved IP. Without `--pnac-name` the attachment gets four random words, and without the other two the interface and its address do too. These names must be unique in the VPC, so one server made from the template needs its own (Step 4), but an instance group (chapter 37) adds two random strings to each and builds as many members as it needs. IBM validates the template when you create it, so that a server can be created from it. The template names no floating IP, because IBM's instance groups do not accept one (see "What an instance group does not accept").
 
@@ -146,7 +143,6 @@ Listing instance templates in resource group vpct-lab and region us-east under a
 ID                                          Name                   Image                                       VPC                                         Zone        Profile   Resource group   Created                     Reservation Affinity Policy   Reservation Affinity Pool   Cluster Network Attachments Name   Volume bandwidth qos mode   vCPU Percentage   Availability Class   Threads per core
 0757-0000008d-0000-4000-8000-00000000008d   vpct-prod-web-tpl-v1   r014-0000007d-0000-4000-8000-00000000007d   r014-0000006d-0000-4000-8000-00000000006d   us-east-1   bx2-2x8   vpct-lab         2026-10-29T22:16:35+00:00   -                             -                           -                                  -                           -
 ```
-<!-- ev: read -->
 
 The detail shows the settings from Step 1.
 
@@ -159,7 +155,6 @@ $ ibmcloud resource tag-attach --tag-names "$TAGS" --resource-id "$CRN"
 FAILED
 The specified resource type is not supported: project
 ```
-<!-- ev: tag-error -->
 
 ## Step 4: Create a server from the template
 
@@ -230,7 +225,6 @@ Health State                          ok
 Volume bandwidth qos mode             weighted
 Threads per core                      2
 ```
-<!-- ev: server -->
 
 Check the server and its parts:
 
@@ -293,7 +287,6 @@ Health State                          ok
 Volume bandwidth qos mode             weighted
 Threads per core                      2
 ```
-<!-- ev: check -->
 
 The server runs from the template's image and user data. Chapter 31's user data starts the web server on port 80. Tag the server and its interface:
 
@@ -308,7 +301,6 @@ tag virtual-network-interface vpct-prod-web-z1-03-vni0
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## What an instance group does not accept
 
@@ -327,7 +319,6 @@ Deleting instance vpct-prod-web-z1-03 under account <redacted> as user <redacted
 OK
 Deletion request for instance vpct-prod-web-z1-03 has been accepted.
 ```
-<!-- ev: teardown -->
 
 To remove the template, run `ibmcloud is instance-template-delete vpct-prod-web-tpl-v1 -f`.
 

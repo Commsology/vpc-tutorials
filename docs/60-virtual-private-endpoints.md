@@ -1,6 +1,4 @@
 # Reaching Object Storage and Key Protect with VPE gateways
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create virtual private endpoint gateways for Object Storage and Key Protect in vpct-prod, and show that a server resolves both services to private addresses.
 
@@ -101,7 +99,6 @@ Local                  0.0.0.0/0
 Name                   vpe-https-in
 Remote                 vpct-prod-app-sg
 ```
-<!-- ev: step1 -->
 
 ## Step 2: Find the targets
 
@@ -128,7 +125,6 @@ Details about bucket vpct-backups-nrt29b:
 Region: us
 Class: Standard
 ```
-<!-- ev: step2 -->
 
 IBM's Terraform example for Object Storage uses a target of the form `crn:v1:bluemix:public:cloud-object-storage:global:::endpoint:s3.direct.<location>.cloud-object-storage.appdomain.cloud`. Set `COS_TARGET` to the entry that matches the location of the bucket from chapter 46. A bucket in `us-geo` matches the `us` entry:
 
@@ -206,7 +202,6 @@ Service Endpoints             private.us-east.kms.cloud.ibm.com
 Lifecycle State               stable
 Health State                  ok
 ```
-<!-- ev: step3all -->
 
 The state moves from `updating` to `stable`. The `endpoint-gateway-create` command has no option for tags, so attach them with the gateway's CRN:
 
@@ -221,7 +216,6 @@ The tags were attached
 $ ibmcloud resource tag-attach --tag-names "project:vpc-tutorials,owner:<your-user-name>,series:6,chapter:60" --resource-id "$CRN"   (vpct-prod-kp-vpe)
 The tags were attached
 ```
-<!-- ev: tag4 -->
 
 ## Step 4: Create the Key Protect gateway
 
@@ -268,7 +262,6 @@ Security groups               ID                                          Name
 Created                       2026-10-30T18:13:13+00:00
 Resource Group                vpct-lab
 ```
-<!-- ev: step4 -->
 
 IBM's Key Protect page on VPEs describes a route to `166.9.0.0/16` and the address `https://private.<region>.kms.cloud.ibm.com`, and needs VRF and service endpoints on the account. Those steps use a private service endpoint, not a gateway in your VPC. This chapter uses IBM's VPC pages.
 
@@ -293,7 +286,6 @@ $ dig +short s3.direct.us.cloud-object-storage.appdomain.cloud   (on a vpct-prod
 $ dig +short private.us-east.kms.cloud.ibm.com
 10.20.1.25
 ```
-<!-- ev: s5a -->
 
 Each name resolves to the reserved IPs that Step 3 and Step 4 bound. A server that resolved the same name to a public address would reach the service over the public endpoint instead.
 
@@ -323,7 +315,6 @@ Direction              inbound
 $ nc -zv -w 5 s3.direct.us.cloud-object-storage.appdomain.cloud 443   (rule restored)
 Connection to s3.direct.us.cloud-object-storage.appdomain.cloud (10.20.1.24) 443 port [tcp/https] succeeded!
 ```
-<!-- ev: s5b -->
 
 ## Where IBM's pages disagree
 
@@ -373,7 +364,6 @@ Deleting security group vpct-prod-vpe-sg
 OK
 Security group vpct-prod-vpe-sg is deleted.
 ```
-<!-- ev: teardown -->
 
 ## Where these come from
 

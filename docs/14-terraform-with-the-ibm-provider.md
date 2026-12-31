@@ -1,6 +1,4 @@
 # Creating a VPC with Terraform and the IBM Cloud provider
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Write a small Terraform configuration for the IBM Cloud provider, create a test VPC in `vpct-lab` with every resource named and tagged, then delete it.
 
@@ -47,7 +45,6 @@ Terraform v1.17.1
 on darwin_arm64
 ```
 
-<!-- ev: tf-version -->
 
   If the command is not found, install Terraform with HashiCorp's instructions, and make sure its folder is on your `PATH`.
 
@@ -174,7 +171,6 @@ Initializing provider plugins...
 Terraform has been successfully initialized!
 ```
 
-<!-- ev: tf-init -->
 
 `init` downloads the provider into `.terraform/` and writes `.terraform.lock.hcl`. Terraform suggests keeping the lock file in version control.
 
@@ -207,7 +203,6 @@ The plan lists four resources to create: the VPC and three tag attachments. Chec
 Plan: 4 to add, 0 to change, 0 to destroy.
 ```
 
-<!-- ev: tf-plan -->
 
 ## Step 5: Apply the plan
 
@@ -232,7 +227,6 @@ Outputs:
 vpc_id = "<vpc-id>"
 ```
 
-<!-- ev: tf-apply -->
 
 A saved plan applies without asking for confirmation.
 
@@ -253,7 +247,6 @@ vpct-tf-test-default-acl
 vpct-tf-test-default-rt
 ```
 
-<!-- ev: tf-check -->
 
 Check the tags on all four:
 
@@ -270,7 +263,6 @@ vpct-tf-test-default-acl Tags:                chapter:14,owner:<your-user-name>,
 vpct-tf-test-default-rt Tags:                chapter:14,owner:<your-user-name>,project:vpc-tutorials,series:1
 ```
 
-<!-- ev: tf-tags -->
 
 Run the plan again. It finds nothing to change:
 
@@ -282,7 +274,6 @@ terraform plan
 No changes. Your infrastructure matches the configuration.
 ```
 
-<!-- ev: tf-replan -->
 
 ## Step 7: Destroy the test VPC
 
@@ -298,7 +289,6 @@ ibm_is_vpc.test: Destruction complete after 13s
 Destroy complete! Resources: 4 destroyed.
 ```
 
-<!-- ev: tf-destroy -->
 
 Check that it is gone:
 
@@ -310,7 +300,6 @@ ibmcloud is vpcs | grep -c vpct-tf-test
 0
 ```
 
-<!-- ev: tf-gone -->
 
 ## Next steps
 

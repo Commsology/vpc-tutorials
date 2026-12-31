@@ -1,6 +1,4 @@
 # Choosing how a VPC server reaches the internet
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare a public gateway, a floating IP, a public address range and a firewall, and learn what infrastructure NAT does, to choose a way to the internet.
 

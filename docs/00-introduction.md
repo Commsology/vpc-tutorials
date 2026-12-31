@@ -1,6 +1,4 @@
 # Building a hub-and-spoke estate on IBM Cloud VPC
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Learn what the series builds, how its checkpoints let you start at any series, what it costs to run once, and which rules keep the lab account tidy.
 

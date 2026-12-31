@@ -1,6 +1,4 @@
 # Choosing a firewall for an IBM Cloud VPC hub network
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare IBM's FortiGate offerings for a VPC hub, and learn why the estate uses the cross-zone active-passive pair with its licence included.
 

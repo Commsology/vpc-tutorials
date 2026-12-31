@@ -1,6 +1,4 @@
 # The address plan for the IBM Cloud VPC estate
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Look up the address range, zone prefix and subnet of every VPC in the series, the client VPN pool and the ranges to avoid, so that no two networks overlap.
 

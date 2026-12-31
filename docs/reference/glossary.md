@@ -1,6 +1,4 @@
 # Glossary of terms for the IBM Cloud VPC estate series
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Look up the term the series uses for each thing, what it means, and the shorter names IBM or the community use for the same thing.
 

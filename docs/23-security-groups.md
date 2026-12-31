@@ -1,6 +1,4 @@
 # Controlling server traffic with security groups in IBM VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a security group for the web tier and one for the app tier of vpct-prod, add rules that name an address or another security group, and read them back.
 
@@ -95,7 +93,6 @@ VPC              ID                                          Name
 Resource group   ID                                 Name
                  0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: sg-create -->
 
 A new group has no rules. Check:
 
@@ -116,7 +113,6 @@ VPC              ID                                          Name
 Resource group   ID                                 Name
                  0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: sg-new -->
 
 ## Step 2: Add the web rules
 
@@ -145,7 +141,6 @@ Local                  0.0.0.0/0
 Name                   web-https-in
 Remote                 0.0.0.0/0
 ```
-<!-- ev: rule-add-first -->
 
 A rule with no `--remote` allows `0.0.0.0/0`. A rule with no `--name` gets a name made of four random words, so every rule here passes one.
 
@@ -171,7 +166,6 @@ Local                  0.0.0.0/0
 Name                   app-8080-in
 Remote                 vpct-prod-web-sg
 ```
-<!-- ev: rule-add-remote -->
 
 ## Step 4: Check the rules
 
@@ -194,7 +188,6 @@ r014-00000039-0000-4000-8000-000000000039   inbound     ipv4         vpct-prod-w
 r014-0000003e-0000-4000-8000-00000000003e   inbound     ipv4         vpct-prod-web-sg   tcp Ports:Min=22,Max=22       0.0.0.0/0   app-ssh-in
 r014-0000003f-0000-4000-8000-00000000003f   outbound    ipv4         0.0.0.0/0          icmp_tcp_udp                  0.0.0.0/0   app-all-out
 ```
-<!-- ev: rules -->
 
 Check that each rule matches its table row, and that the two app rules show `vpct-prod-web-sg` as the remote.
 
@@ -212,7 +205,6 @@ done
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 No server uses the groups yet. Chapter 25 attaches `vpct-prod-web-sg` to the first server's network interface.
 
@@ -233,7 +225,6 @@ Deleting security group vpct-prod-web-sg under account <redacted> as user <redac
 OK
 Security group vpct-prod-web-sg is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 24, public gateways, which give a subnet outbound access to the internet.
 

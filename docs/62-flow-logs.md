@@ -1,6 +1,4 @@
 # Capturing VPC flow logs and finding a blocked connection
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Send flow logs for vpct-prod to a regional Object Storage bucket, make a connection that a security group blocks, then find it in the logs with a query.
 
@@ -90,7 +88,6 @@ Details about bucket vpct-flowlogs-nrt29b:
 Region: us-east
 Class: Standard
 ```
-<!-- ev: bucket -->
 
 ## Step 2: Authorize flow log collectors
 
@@ -106,7 +103,6 @@ $ ibmcloud iam authorization-policies --output json | jq -c ...   (only source r
 {"id":"00000153-0000-4000-8000-000000000153","roles":["Writer"],"target":{"resource":"example-workload-bucket-0abc1234","serviceName":"cloud-object-storage","resourceType":"bucket"}}
 {"id":"00000154-0000-4000-8000-000000000154","roles":["Writer"],"target":{"resource":"example-management-bucket-0abc1234","serviceName":"cloud-object-storage","resourceType":"bucket"}}
 ```
-<!-- ev: existing -->
 
 Create the authorization for this instance:
 
@@ -128,7 +124,6 @@ Target service name:       cloud-object-storage
 Target service instance:   0000014e-0000-4000-8000-00000000014e
 Roles:                     Writer
 ```
-<!-- ev: auth -->
 
 IBM's page shows a second command, for source resource type `image` with the role `Reader`. That one lets images be imported from Object Storage, as in chapter 32. The collector does not need it.
 
@@ -164,7 +159,6 @@ $ ibmcloud is flow-log vpct-prod-flow-log | grep -E "Lifecycle|Active"
 Lifecycle State   stable
 Active            true
 ```
-<!-- ev: coll2 -->
 
 The command has no option for tags, so they go on with the CRN.
 
@@ -185,7 +179,6 @@ nc: connect to 10.20.1.28 port 9090 (tcp) timed out: Operation now in progress
 Connection to 10.20.1.28 22 port [tcp/ssh] succeeded!
 2026-10-30T18:53:42Z
 ```
-<!-- ev: connect -->
 
 The connection to port 9090 fails. The one to port 22 succeeds.
 
@@ -208,7 +201,6 @@ $ ibmcloud cos object-get --bucket vpct-flowlogs-nrt29b --region us-east --key "
 panic: runtime error: invalid memory address or nil pointer dereference   (plug-in 1.11.2, for these keys)
 $ curl -s -o flow.gz -H "Authorization: $TOK" "https://s3.us-east.cloud-object-storage.appdomain.cloud/vpct-flowlogs-nrt29b/$ENCODED_KEY"   (HTTP 200)
 ```
-<!-- ev: list -->
 
 `cos objects` needs `--region us-east` for a regional bucket, or it says the bucket was not found. `cos object-get` stopped with a nil pointer panic (plug-in 1.11.2) on these keys, which hold encoded CRNs, so the page reads the object over the Object Storage API. The path of each object holds the VPC, the subnet, the instance, the network interface and the direction. Pick the object for the interface of `vpct-prod-app-z1-01`. Then query it:
 
@@ -226,7 +218,6 @@ $ gunzip -c flow.gz | jq -c ".flow_logs[] | {start_time, action, direction, init
 {"start_time":"2026-10-30T16:33:42Z","action":"rejected","direction":"I","initiator_ip":"10.20.0.25","target_ip":"10.20.1.28","target_port":9090,"transport_protocol":6}
 {"start_time":"2026-10-30T16:33:48Z","action":"rejected","direction":"I","initiator_ip":"10.20.0.25","target_ip":"10.20.1.28","target_port":9090,"transport_protocol":6}
 ```
-<!-- ev: query -->
 
 The result holds a flow with `action` `rejected`, `direction` `I`, the bastion's address as `initiator_ip`, the app server's address as `target_ip` and `target_port` 9090. The connection to port 22 appears in the same object with `action` `accepted`.
 
@@ -286,7 +277,6 @@ $ ibmcloud iam authorization-policy-delete 00000155-0000-4000-8000-000000000155 
 OK
 Authorization policy 00000155-0000-4000-8000-000000000155 is deleted successfully
 ```
-<!-- ev: teardown -->
 
 Chapter 63 finds who changed what in Activity Tracker events.
 

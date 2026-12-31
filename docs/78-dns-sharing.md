@@ -1,6 +1,4 @@
 # Sharing DNS across VPCs through a DNS hub in IBM Cloud
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Make vpct-shared the DNS hub, bind vpct-prod and vpct-dev to it, delegate their resolvers, and resolve a private zone name from a spoke.
 
@@ -115,7 +113,6 @@ $ ibmcloud is vpc vpct-shared --output json | jq ".dns"
   }
 }
 ```
-<!-- ev: s1 -->
 
 The hub's resolver type is `system` and its configuration is `custom_resolver`, which meets IBM's rule. The servers listed are the two locations of the resolver from chapter 55. IBM's page uses `vpc-create` for this step; `vpc-update` is the command for a VPC that exists.
 
@@ -170,7 +167,6 @@ Target service name:       is
 Target service instance:   All instances
 Roles:                     DNS Binding Connector
 ```
-<!-- ev: s2 -->
 
 The account had no policy with this role before. Policies take no tags, so list them with `ibmcloud iam authorization-policies` to clean up.
 
@@ -213,7 +209,6 @@ $ ibmcloud is vpc-dns-resolution-bindings vpct-prod
 ID                                          Name                    Lifecycle State   Target VPC    Endpoint Gateways   Created                     Health state
 r014-0000018d-0000-4000-8000-00000000018d   vpct-prod-dns-binding   stable            vpct-shared   -                   2026-10-31T18:18:16+00:00   ok
 ```
-<!-- ev: s3 -->
 
 Both bindings were `stable` within seconds, and neither failed. IBM's warning about operations that take under 5 minutes did not apply to these two.
 
@@ -244,7 +239,6 @@ DNS Resolver Servers                           Address      Zone
 DNS Resolver Type                              delegated
 DNS Resolver VPC                               ID                                          Name
 ```
-<!-- ev: s4 -->
 
 Each spoke now lists the hub's resolver addresses and has `DNS Hub` false.
 
@@ -270,7 +264,6 @@ Type          A
 TTL           60
     ip        10.40.0.12
 ```
-<!-- ev: s5 -->
 
 Both spokes use the hub's resolver. The dev VPC is not permitted on the zone, and it resolves the name through the hub.
 
@@ -323,7 +316,6 @@ Deleting authorization policy 0000018b-0000-4000-8000-00000000018b under account
 OK
 Authorization policy 0000018b-0000-4000-8000-00000000018b is deleted successfully
 ```
-<!-- ev: s6 -->
 
 The bindings were gone about 14 seconds after the deletes, and the hub switch went off straight after. Also delete the record, and remove the ACL and security group rules you added.
 

@@ -1,6 +1,4 @@
 # Choosing a Direct Link connection for a Transit Gateway
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare Direct Link Dedicated and Direct Link Connect, see how each joins a Transit Gateway, and tell them apart from the retired Direct Link on Classic.
 

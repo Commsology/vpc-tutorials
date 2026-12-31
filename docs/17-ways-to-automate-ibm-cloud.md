@@ -1,6 +1,4 @@
 # Choosing how to automate IBM Cloud with Terraform
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare the Terraform provider, IBM's modules, deployable architectures, projects and Schematics, and see why this series uses the provider with Schematics.
 

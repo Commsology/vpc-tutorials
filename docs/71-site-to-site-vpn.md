@@ -1,6 +1,4 @@
 # Connecting two VPCs with a site-to-site IBM VPN
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a route-mode VPN gateway in vpct-prod and one in vpct-onprem, join them with static connections and routes, and reach a server across the tunnel.
 
@@ -96,7 +94,6 @@ Status              pending
 IPv4 CIDR           192.168.1.0/24
 Zone                us-east-1
 ```
-<!-- ev: c1 -->
 
 ## Step 2: Create the gateways
 
@@ -128,7 +125,6 @@ $ ibmcloud is vpn-gateway vpct-prod-vpngw-z1 --output json | jq -c ...   (member
 {"name":"vpct-prod-vpngw-z1","mode":"route","availability_mode":"zonal","health_state":"ok","lifecycle_state":"stable","members":[{"public":"203.0.113.28","private":"10.20.3.4","role":"active"},{"public":"198.51.100.203","private":"10.20.3.5","role":"active"}]}
 {"name":"vpct-onprem-vpngw-z1","mode":"route","availability_mode":"zonal","health_state":"ok","lifecycle_state":"stable","members":[{"public":"198.51.100.103","private":"192.168.1.4","role":"active"},{"public":"203.0.113.119","private":"192.168.1.5","role":"active"}]}
 ```
-<!-- ev: c2 -->
 
 A zonal route-mode gateway has two members, both `active`, each with its own public address. Use the first member's address as the peer address. Each connection then has two tunnels: one comes up and the other stays down (Step 5).
 
@@ -165,7 +161,6 @@ Establish mode                            bidirectional
 Status reason                             -
 Peer IKE Identity                         Type           Value
 ```
-<!-- ev: c3 -->
 
 A route-mode connection takes no local or peer subnet lists. It shows the status `down` at first. **`ibmcloud is vpn-gateway-connection` prints the preshared key in clear text.** Keep that output out of anything you share. Delete `psk.txt` afterwards.
 
@@ -192,7 +187,6 @@ Destination   10.20.0.0/16
 Next hop      0757-0000016f-0000-4000-8000-00000000016f
 Zone          us-east-1
 ```
-<!-- ev: c4 -->
 
 A route belongs to one zone, and `Next hop` shows the connection's ID. These routes are in zone `us-east-1`, where both gateways are. A server in another zone of `vpct-prod` needs a route in that zone too; this chapter did not test that.
 
@@ -228,7 +222,6 @@ Local IKE Identities                      Type           Value
 Attached routes                           ID   Name   Action   Status   Destination   Next hop   Zone
                                           203.0.113.119    down
 ```
-<!-- ev: c5 -->
 
 The connection is `up` when one tunnel is up. The second tunnel stayed `down` on both sides, and traffic passed.
 
@@ -257,7 +250,6 @@ Name                   allow-onprem-dns-out
 $ ibmcloud is network-acl-rule-add vpct-prod-web-acl allow inbound udp 192.168.0.0/24 10.20.0.0/16 --source-port-min 53 --source-port-max 53 --name allow-onprem-dns-replies-in --before-rule-id <deny-all-in-id>
 Name                   allow-onprem-dns-replies-in
 ```
-<!-- ev: c6 -->
 
 From the on-premises server, connect to the prod server, and from the prod server, look up the on-premises name:
 
@@ -281,7 +273,6 @@ Remote                 10.20.0.0/16
 $ nc -zv -w 3 $PROD_IP 22   (on vpct-onprem-dns-z1-01)
 Connection to 10.20.0.29 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: c7 -->
 
 Before the network ACL rules, the connection from the site timed out although the tunnel was up. After them, and after the outbound rule on the on-premises group, SSH worked in both directions and the prod server got the answer `192.168.0.10`.
 
@@ -327,7 +318,6 @@ Subnet vpct-prod-vpn-z1 is deleted.
 $ ibmcloud is subnet-delete vpct-onprem-vpn-z1 --vpc vpct-onprem -f
 Subnet vpct-onprem-vpn-z1 is deleted.
 ```
-<!-- ev: c8 -->
 
 The gateways were gone after about 85 seconds. Delete the network ACL rules and the security group rules you added in Step 5 as well.
 

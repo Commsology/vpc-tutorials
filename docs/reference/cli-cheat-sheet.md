@@ -1,6 +1,4 @@
 # IBM Cloud CLI cheat sheet for the VPC estate series
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Find the command the chapters use for each common task, with the plug-in it needs, and the habits that keep the shared lab account safe.
 

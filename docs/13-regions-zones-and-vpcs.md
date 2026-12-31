@@ -1,6 +1,4 @@
 # Choosing IBM Cloud VPC regions and zones for the estate
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 List the IBM Cloud VPC regions and zones, see what a VPC contains, and see where each VPC of the estate is built and which zones it uses.
 
@@ -84,7 +82,6 @@ us-east    https://us-east.iaas.cloud.ibm.com    available
 us-south   https://us-south.iaas.cloud.ibm.com   available
 ```
 
-<!-- ev: regions -->
 
 Each region has its own API endpoint, in the `Endpoint` column.
 
@@ -104,7 +101,6 @@ us-east-2   us-east   available   WDC06         us-east-wdc06-a
 us-east-3   us-east   available   WDC07         us-east-wdc07-a
 ```
 
-<!-- ev: zones-us-east -->
 
 The `Data center` column can differ in your account. IBM maps zone names such as `us-east-1` to physical zones separately for each account.
 
@@ -126,11 +122,9 @@ us-south-2   us-south   available   DAL12         us-south-dal12-a
 us-south-3   us-south   available   DAL14         us-south-dal14-a
 ```
 
-<!-- ev: zones-us-south -->
 
 The first line of the output names the region it lists. Check it says `us-south`. A region name after `zones`, such as `ibmcloud is zones us-south`, is ignored with no error, and the command lists the targeted region.
 
-<!-- ev: zones-ignores-region -->
 
 ## Step 4: Where the estate goes
 

@@ -1,6 +1,4 @@
 # Creating address prefixes and subnets in an IBM Cloud VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Apply the estate's address plan to the vpct-prod VPC: one address prefix per zone, then a web, an app and a management subnet in each of the three zones.
 
@@ -94,7 +92,6 @@ Has subnets   false
 Is default    false
 Created       2026-10-29T15:39:08+00:00
 ```
-<!-- ev: prefix-create -->
 
 An address prefix takes no resource group option: it belongs to the VPC.
 
@@ -111,7 +108,6 @@ r014-00000009-0000-4000-8000-000000000009   vpct-prod-prefix-z1   10.20.0.0/18  
 r014-0000000a-0000-4000-8000-00000000000a   vpct-prod-prefix-z2   10.20.64.0/18    us-east-2   false         false        2026-10-29T15:39:10+00:00
 r014-0000000b-0000-4000-8000-00000000000b   vpct-prod-prefix-z3   10.20.128.0/18   us-east-3   false         false        2026-10-29T15:39:12+00:00
 ```
-<!-- ev: prefixes -->
 
 Check that each zone has one prefix, with the range from the plan.
 
@@ -155,7 +151,6 @@ VPC                 ID                                          Name
 Resource group      ID                                 Name
                     0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: subnet-create -->
 
 Each new subnet takes the VPC's default network ACL and default route table, which chapter 20 renamed. Chapter 22 gives the subnets their own ACLs.
 
@@ -180,7 +175,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 5: Check the subnets
 
@@ -200,7 +194,6 @@ vpct-prod-web-z1	us-east-1	10.20.0.0/24	251	vpct-lab	vpct-prod-default-acl
 vpct-prod-web-z2	us-east-2	10.20.64.0/24	251	vpct-lab	vpct-prod-default-acl
 vpct-prod-web-z3	us-east-3	10.20.128.0/24	251	vpct-lab	vpct-prod-default-acl
 ```
-<!-- ev: subnets -->
 
 Each row shows the zone and range from the plan, `vpct-lab`, and `vpct-prod-default-acl`.
 
@@ -227,7 +220,6 @@ Address prefix vpct-prod-prefix-z1 is deleted.
 Address prefix vpct-prod-prefix-z2 is deleted.
 Address prefix vpct-prod-prefix-z3 is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 22, network ACLs.
 

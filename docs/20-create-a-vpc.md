@@ -1,7 +1,5 @@
 # Create a VPC in IBM Cloud with manual address prefixes
 
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create the vpct-prod VPC in IBM Cloud in us-east and resource group vpct-lab with manual address prefixes, then rename, tag and check its default resources.
 
@@ -83,7 +81,6 @@ User:             <redacted>
 Account:          <redacted> (<redacted>) <-> <redacted>
 Resource group:   vpct-lab
 ```
-<!-- ev: target -->
 
 The output shows the region `us-east` and the resource group `vpct-lab`. If either differs, run `ibmcloud target -r us-east -g vpct-lab`.
 
@@ -107,7 +104,7 @@ Status                                         available
 Classic access                                 false
 Created                                        2026-10-28T16:38:52+00:00
 Resource group                                 ID                                 Name
-                                               fedcba9876543210fedcba9876543210   vpct-lab
+                                               <resource-group-id>                vpct-lab
 
 Default network ACL                            ID                                          Name
                                                r014-00000002-0000-4000-8000-000000000002   tremble-admit-study-angelic
@@ -139,7 +136,6 @@ DNS Resolver Servers                           Address       Zone
 DNS Resolver Type                              system
 DNS Resolver Configuration                     default
 ```
-<!-- ev: vpc-create -->
 
 The output shows `Status available` and prints the ID and the generated name of the default network ACL, the default security group and the default routing table. The generated names are random words.
 
@@ -172,7 +168,6 @@ echo "$DEFAULT_SG_ID" "$DEFAULT_RT_ID" "$DEFAULT_ACL_ID"
 ```text
 r014-00000003-0000-4000-8000-000000000003 r014-00000004-0000-4000-8000-000000000004 r014-00000002-0000-4000-8000-000000000002
 ```
-<!-- ev: default-ids -->
 
 The three IDs match the IDs in the `vpc-create` output.
 
@@ -203,7 +198,7 @@ VPC              ID                                          Name
                  r014-00000001-0000-4000-8000-000000000001   vpct-prod
 
 Resource group   ID                                 Name
-                 fedcba9876543210fedcba9876543210   vpct-lab
+                 <resource-group-id>                vpct-lab
 
 
 Rules
@@ -212,7 +207,6 @@ r014-00000005-0000-4000-8000-000000000005   outbound    ipv4         0.0.0.0/0  
 r014-00000006-0000-4000-8000-000000000006   inbound     ipv4         vpct-prod-default-sg   icmp_tcp_udp   0.0.0.0/0   inbound-icmp-tcp-udp-from-this-security-group
 ```
 
-<!-- ev: renames -->
 
 ```text
 Updating network ACL r014-00000002-0000-4000-8000-000000000002 under account <redacted> as user <redacted>...
@@ -225,7 +219,7 @@ VPC              ID                                          Name
                  r014-00000001-0000-4000-8000-000000000001   vpct-prod
 
 Resource group   ID                                 Name
-                 fedcba9876543210fedcba9876543210   vpct-lab
+                 <resource-group-id>                vpct-lab
 
 
 Rules
@@ -239,7 +233,6 @@ ID                                          Name             Action   IP version
 r014-00000008-0000-4000-8000-000000000008   allow-outbound   allow    ipv4         icmp_tcp_udp   0.0.0.0/0   0.0.0.0/0     2026-10-28T16:38:53+00:00
 ```
 
-<!-- ev: renames -->
 
 ```text
 Update routing table r014-00000004-0000-4000-8000-000000000004 of vpc vpct-prod under account <redacted> as user <redacted>...
@@ -262,9 +255,8 @@ Subnets                                    ID                          Name
 
 Created                                    2026-10-28T16:38:58+00:00
 Resource group                             ID                                 Name
-                                           fedcba9876543210fedcba9876543210   vpct-lab
+                                           <resource-group-id>                vpct-lab
 ```
-<!-- ev: renames -->
 
 Each output shows the new name. The route table output shows `Status pending` at that moment. Step 8 shows the final names.
 
@@ -309,7 +301,6 @@ Each `tag-attach` command prints one line:
 ```text
 The tags were attached
 ```
-<!-- ev: tags -->
 
 All four resources accept the four user tags.
 
@@ -331,7 +322,6 @@ ID                                          Direction   IP version   Remote     
 r014-00000005-0000-4000-8000-000000000005   outbound    ipv4         0.0.0.0/0              icmp_tcp_udp   0.0.0.0/0   outbound-icmp-tcp-udp
 r014-00000006-0000-4000-8000-000000000006   inbound     ipv4         vpct-prod-default-sg   icmp_tcp_udp   0.0.0.0/0   inbound-icmp-tcp-udp-from-this-security-group
 ```
-<!-- ev: sg-rules -->
 
 The default security group has two rules. The rule `inbound-icmp-tcp-udp-from-this-security-group` allows inbound ICMP, TCP and UDP traffic from members of the same security group. The `Remote` column shows the group's own name, `vpct-prod-default-sg`. The rule `outbound-icmp-tcp-udp` allows outbound ICMP, TCP and UDP traffic to any destination. No rule allows inbound ping or SSH from outside the group. IBM's page [Updating a VPC's default security group rules](https://cloud.ibm.com/docs/vpc?topic=vpc-updating-the-default-security-group) lists the same two rules.
 
@@ -358,7 +348,6 @@ outbound
 ID                                          Name             Action   IP version   Protocol       Source      Destination   Created
 r014-00000008-0000-4000-8000-000000000008   allow-outbound   allow    ipv4         icmp_tcp_udp   0.0.0.0/0   0.0.0.0/0     2026-10-28T16:38:53+00:00
 ```
-<!-- ev: acl-rules -->
 
 The default network ACL has two rules. The rule `allow-inbound` allows inbound ICMP, TCP and UDP traffic (protocol `icmp_tcp_udp`) from any source. The rule `allow-outbound` allows outbound ICMP, TCP and UDP traffic to any destination. IBM's page [About network ACLs](https://cloud.ibm.com/docs/vpc?topic=vpc-using-acls) lists the same two rule names.
 
@@ -378,7 +367,6 @@ ibmcloud is vpc-routing-table-routes vpct-prod vpct-prod-default-rt
 Listing routes for routing table vpct-prod-default-rt of vpc vpct-prod under account <redacted> as user <redacted>...
 No route was found.
 ```
-<!-- ev: rt-routes -->
 
 The default route table has no routes. IBM says the same: by default, the routing table is empty. A subnet created without a routing table uses it. Traffic that matches no route in the table is looked up in the VPC's system-implicit routing table, which holds a route to the CIDR of each subnet in the VPC.
 
@@ -408,7 +396,6 @@ ibmcloud is vpc vpct-prod --output JSON | jq '.dns'
   }
 }
 ```
-<!-- ev: dns -->
 
 The `type` field under `resolver` is `system` and the `configuration` field is `default`. The two servers listed are IBM's DNS servers. A later chapter changes the resolver type for DNS sharing.
 
@@ -424,7 +411,6 @@ ibmcloud is vpc-address-prefixes vpct-prod
 Listing address prefixes of vpc vpct-prod under account <redacted> as user <redacted>...
 No address prefixes were found.
 ```
-<!-- ev: no-prefixes -->
 
 Show the VPC.
 
@@ -442,7 +428,7 @@ Status                                         available
 Classic access                                 false
 Created                                        2026-10-28T16:38:52+00:00
 Resource group                                 ID                                 Name
-                                               fedcba9876543210fedcba9876543210   vpct-lab
+                                               <resource-group-id>                vpct-lab
 
 Default network ACL                            ID                                          Name
                                                r014-00000002-0000-4000-8000-000000000002   vpct-prod-default-acl
@@ -474,7 +460,6 @@ DNS Resolver Servers                           Address       Zone
 DNS Resolver Type                              system
 DNS Resolver Configuration                     default
 ```
-<!-- ev: vpc-details -->
 
 The `Resource group` field shows `vpct-lab`. The three default resources now show the names you gave them.
 
@@ -525,7 +510,6 @@ Tags:                chapter:20,owner:<your-user-name>,project:vpc-tutorials,ser
 Service Tags:
 Access Tags:
 ```
-<!-- ev: resource-search -->
 
 The output lists four resources: the VPC, the security group, the network ACL and the route table. Each shows the four tags. Each also shows `Resource Group ID: No resource group`, although all four are in `vpct-lab`. The search output does not show the resource group of these resource types. To see the resource group, use the VPC commands. `ibmcloud is vpc vpct-prod` shows `Resource group` as `vpct-lab`, and so do the `security-group`, `network-acl` and `vpc-routing-table` show commands.
 
@@ -533,7 +517,6 @@ Open the VPC in the console. Go to **Infrastructure > Network > VPCs** and selec
 
 ![Console overview page of vpct-prod: status Available, resource group vpct-lab, location Washington DC (us-east), and the default ACL, security group and routing table named vpct-prod-default-acl, vpct-prod-default-sg and vpct-prod-default-rt. The Address prefixes panel has column headers and a Manage address prefixes link, with no rows.](images/20/course-vpc-overview.png)
 
-<!-- ev: screenshot -->
 
 The overview page shows the resource group `vpct-lab`, the three renamed defaults and an empty Address prefixes panel. The page also shows the VPC CRN, which contains your account ID. Hide it before you share a screenshot.
 

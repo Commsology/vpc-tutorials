@@ -1,6 +1,4 @@
 # Configuring a VPC server at first boot with user data
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Pass cloud-init user data to a new server, check that it configured itself at first boot, and read the same data back from the metadata service.
 
@@ -85,7 +83,6 @@ The `write_files` key writes the page. The `runcmd` key runs a command at first 
 $ curl -m 5 http://$FIP/   (after a reboot)
 curl: (7) Failed to connect to 203.0.113.23 port 80 after 99 ms: Could not connect to server
 ```
-<!-- ev: reboot -->
 
 ## Step 2: Create the server
 
@@ -154,7 +151,6 @@ Network Attachments                   Interface   Name                       ID 
 
 Boot volume                           ID   Name   Attachment ID                               Attachment name
 ```
-<!-- ev: instance -->
 
 Reserve and tag a floating IP, as in chapter 25:
 
@@ -186,7 +182,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: fip -->
 
 ## Step 3: Check that the server configured itself
 
@@ -199,7 +194,6 @@ curl -m 5 http://$FIP/
 ```text
 configured by cloud-init on vpct-prod-web-z1-02
 ```
-<!-- ev: curl -->
 
 The page text from the user data prints. Then log in and ask cloud-init:
 
@@ -224,7 +218,6 @@ WARNING:
 /usr/bin/curl
 /usr/bin/python3
 ```
-<!-- ev: cloudinit -->
 
 The status is `done`. `extended_status` reads `degraded done`, with a warning that `lock_passwd` is set for `ubuntu` and no password is given. Cloud-init ran; the warning is about the default user's password, which the user data does not set.
 
@@ -245,7 +238,6 @@ echo ${#identity_token}
 # service off (after step 6): the request gets no answer and curl gives up (exit 28)
 rc=28
 ```
-<!-- ev: token-both -->
 
 The image already has `jq`. The web subnet has no public gateway, so the server could not install it. The token is valid for one hour here. IBM's default is 5 minutes.
 
@@ -288,7 +280,6 @@ curl -s -H "Authorization: Bearer $identity_token" \
   }
 }
 ```
-<!-- ev: reads -->
 
 The first call returns the user data given at creation and the SSH key. The second returns the server's name, profile, zone and VPC. The service answers only from inside the server. Exit the session.
 
@@ -361,7 +352,6 @@ Threads per core                      2
 Metadata service                      Enabled   Protocol   Response hop limit
                                       false     http       1
 ```
-<!-- ev: off -->
 
 ## Next steps
 
@@ -382,7 +372,6 @@ Floating IP vpct-prod-web-z1-02-fip is deleted.
 --- volumes, interfaces and floating IPs that name vpct-prod-web-z1-02
 (none)
 ```
-<!-- ev: teardown -->
 
 Next is chapter 32, custom images.
 

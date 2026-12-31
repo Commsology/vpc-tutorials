@@ -1,6 +1,4 @@
 # Adding reserved IPs and a second interface to a VPC server
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Read the first server's reserved IP and interface, add a secondary private address and a second interface, and learn what the IP spoofing check drops.
 
@@ -118,7 +116,6 @@ ID                                          Name                      Address   
 0757-00000054-0000-4000-8000-000000000054   vpct-prod-web-z1-01-ip0   10.20.0.4     true          user       0757-0000004c-0000-4000-8000-00000000004c   virtual_network_interface
 0757-00000059-0000-4000-8000-000000000059   ibm-broadcast-address     10.20.0.255   false         provider   -                                           -
 ```
-<!-- ev: read -->
 
 The attachment names the VNI. The VNI shows its primary reserved IP, the security group `vpct-prod-web-sg` and its target, the attachment. The `virtual-network-interface` output does not show the floating IP; `ibmcloud is floating-ip vpct-prod-web-z1-01-fip` does. The reserved IP list shows `vpct-prod-web-z1-01-ip0` bound to the VNI.
 
@@ -140,7 +137,6 @@ Created           2026-10-29T15:48:53+00:00
 Lifecycle state   pending
 Target            -
 ```
-<!-- ev: ip-create -->
 
 The address `10.20.0.50` is inside `vpct-prod-web-z1` (10.20.0.0/24) and is not one of the five reserved addresses. The reserved IP has no target yet.
 
@@ -158,7 +154,6 @@ Address         10.20.0.50
 Name            vpct-prod-web-z1-01-ip-sec
 Resource Type   subnet_reserved_ip
 ```
-<!-- ev: bind -->
 
 ## Step 3: Add a second interface
 
@@ -195,7 +190,6 @@ Reserved IP                 ID                                          Name    
 Created                     2026-10-29T15:49:00+00:00
 Resource type               instance_network_attachment
 ```
-<!-- ev: attach-create -->
 
 The new interface takes its address from `vpct-prod-app-z1` and its rules from `vpct-prod-app-sg`. The server's own security group, ACL and routes do not change.
 
@@ -210,7 +204,6 @@ ibmcloud resource tag-attach --tag-names "$TAGS" --resource-id "$CRN"
 ```text
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 4: Make the guest use the new address and interface
 
@@ -235,7 +228,6 @@ default via 10.20.0.1 dev ens3 proto dhcp src 10.20.0.4 metric 100
 161.26.0.10 via 10.20.0.1 dev ens3 proto dhcp src 10.20.0.4 metric 100 
 161.26.0.11 via 10.20.0.1 dev ens3 proto dhcp src 10.20.0.4 metric 100 
 ```
-<!-- ev: guest -->
 
 The interfaces are named `ens3` and `ens9`, not `eth0` and `eth1`. `ens3` has `10.20.0.4` and `ens9` has `10.20.1.4`, the address of `vpct-prod-web-z1-01-ip1`. The secondary address `10.20.0.50` is not on any interface: reserving it and binding it to the VNI does not configure it in the guest.
 
@@ -252,7 +244,6 @@ ibmcloud is virtual-network-interface vpct-prod-web-z1-01-vni1 --output json | j
   "enable_infrastructure_nat": true
 }
 ```
-<!-- ev: spoof -->
 
 `allow_ip_spoofing` is `false`. The check compares the source address of every outbound packet with the address assigned to the interface and drops packets that do not match. A server that forwards traffic for other addresses, such as a firewall used as a next hop, needs it turned on. A later chapter on the hub firewall does that.
 
@@ -284,7 +275,6 @@ vpct-prod-web-z1-01-vni0
 ---
 vpct-prod-web-z1-01-ip0
 ```
-<!-- ev: teardown -->
 
 Next is chapter 27, a bastion host.
 

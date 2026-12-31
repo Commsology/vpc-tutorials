@@ -1,6 +1,4 @@
 # Sending traffic between spokes through the hub firewall
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Route prod-to-dev traffic through the hub FortiGate, allow it with a logged policy, then block it with a firewall rule and read the log.
 
@@ -110,7 +108,6 @@ Destination   10.30.0.0/16
 Next hop      10.10.1.4
 Zone          us-east-1
 ```
-<!-- ev: s1 -->
 
 The API accepts a next hop in another VPC (`10.10.1.4`, in the hub) and the routes are `stable`. The hub's route to `10.0.0.0/8` from chapter 85 already matches; the two hub routes here are narrower. Before the firewall has routes and a policy, a connection from prod to dev times out.
 
@@ -155,7 +152,6 @@ C       10.10.1.0/24 is directly connected, port2, 00:09:18
 S       10.20.0.0/16 [10/0] via 10.10.1.1, port2, 00:06:31, [1/0]
 S       10.30.0.0/16 [10/0] via 10.10.1.1, port2, 00:06:31, [1/0]
 ```
-<!-- ev: s2 -->
 
 Port2 takes its address by DHCP. The gateway `10.10.1.1` is the first address of the private subnet and the VPC's router; the firewall's table shows port2 as directly connected on `10.10.1.0/24`. Send the commands as a file over SSH (`ssh admin@<floating-ip> < routes.cfg`). The commands are Fortinet's; no Fortinet page was read.
 
@@ -192,7 +188,6 @@ FGT-IBM # config firewall policy
     next
 end
 ```
-<!-- ev: s3 -->
 
 The policy used `all` for both addresses, and it worked. The same policy serves both directions because both interfaces are port2. The firewall does not take an address object here.
 
@@ -218,7 +213,6 @@ $ execute log filter category 0 ; execute log display   (lines for policy 1)
 2026-10-31 13:10:16 srcip=10.20.1.31 dstip=10.30.0.5 dstport=22 action=client-rst policyid=1
 2026-10-31 13:10:08 srcip=10.20.1.31 dstip=10.30.0.5 dstport=22 action=client-rst policyid=1
 ```
-<!-- ev: s4 -->
 
 The connection succeeds and the log shows it. `client-rst` is how the log records a connection that the client closes with a reset, which `nc` does after it connects. Send the log commands on standard input (`printf 'execute log filter category 0\nexecute log display\n' | ssh admin@<floating-ip>`). The raw lines carry many fields. The sketch in Step 4 keeps the date, the time, the two addresses, the port, the action and the policy.
 
@@ -253,7 +247,6 @@ $ execute log filter category 0 ; execute log display   (lines for policy 1)
 2026-10-31 13:10:42 srcip=10.20.1.31 dstip=10.30.0.5 dstport=22 action=deny policyid=1
 2026-10-31 13:10:41 srcip=10.20.1.31 dstip=10.30.0.5 dstport=22 action=deny policyid=1
 ```
-<!-- ev: s5 -->
 
 The connection fails. The firewall's log shows the denied connection, one line for each attempt of the client.
 
@@ -285,7 +278,6 @@ Route vpct-hub-tgw-prod-to-fgt-rt is deleted.
 $ ibmcloud is vpc-routing-table-route-delete vpct-hub vpct-hub-tgw-ingress-rt vpct-hub-tgw-dev-to-fgt-rt -f
 Route vpct-hub-tgw-dev-to-fgt-rt is deleted.
 ```
-<!-- ev: s6 -->
 
 Also delete the policy on the firewall (`config firewall policy`, `delete 1`, `end`).
 

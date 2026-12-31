@@ -1,6 +1,4 @@
 # Choosing a bare metal server instead of a virtual server
-<!-- evidence: cited -->
-<!-- style: v1 -->
 
 Compare bare metal servers with virtual servers in IBM Cloud VPC, see how their network interfaces differ, and decide which one a workload needs.
 

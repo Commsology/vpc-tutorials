@@ -1,6 +1,4 @@
 # Choosing a profile and a stock image for a VPC server
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Read how IBM names profiles and images, list those in us-east, check which profiles an image accepts, and choose a family and image for the web tier.
 
@@ -97,7 +95,6 @@ bx2-16x64               amd64   32000             8000                  -      -
 bx2-2x8                 amd64   4000              1000                  -      -             1-5    1-5    current   divided                   100    
 ...
 ```
-<!-- ev: profiles-head -->
 
 Find the families in the first column. To see the second-generation Balanced, Compute and Memory profiles only:
 
@@ -134,7 +131,6 @@ mx2-64x512              amd64   80000             20000                 -      -
 mx2-8x64                amd64   16000             4000                  -      -             1-5    1-5    current   divided                   100               standard             us-east-1,us-east-2,us-east-3   2
 mx2-96x768              amd64   80000             20000                 -      -             1-15   1-15   current   divided                   100               standard             us-east-1,us-east-2,us-east-3   2
 ```
-<!-- ev: filtered -->
 
 IBM's tables show the 4th generation profiles (`bx4`, `cx4`, `mx4`) in the Dallas region. us-east lists none of them: its Balanced, Compute and Memory profiles are second and third generation (`bx2`, `bx3`, `cx2`, `cx3`, `mx2`, `mx3`).
 
@@ -201,7 +197,6 @@ vCPU Percentage                    Default   Type   Values
 Availability Class                 Type   Values
                                    enum   standard
 ```
-<!-- ev: detail -->
 
 The output shows the bandwidth cap and the limits on network interfaces. The `Volume bandwidth` line shows `-` for this profile; the server's own output (chapter 25) shows the split. IBM's example for `bx2-2x8` splits its 4 Gbps into 1 Gbps for storage and 3 Gbps for the network. Both parts must be at least 500 MBps.
 
@@ -223,7 +218,6 @@ r014-00000047-0000-4000-8000-000000000047   ibm-ubuntu-26-04-1-minimal-amd64-2  
 r014-00000048-0000-4000-8000-000000000048   ibm-ubuntu-22-04-5-minimal-s390x-9                  available   public       Default          cloud_init         000000000000e5a00000000000000001
 r014-00000049-0000-4000-8000-000000000049   ibm-ubuntu-24-04-4-minimal-s390x-2                  available   public       Default          cloud_init         000000000000e5a00000000000000001
 ```
-<!-- ev: images -->
 
 IBM names stock images `ibm-<family>-<version>-<type>-<architecture>-<build>`. For two images with the same family, version and type, the one with the larger build number is newer. IBM says the naming convention can change and the names are not meant to be parsed in scripts. For scripts, use `ibmcloud is images --output json`.
 
@@ -266,7 +260,6 @@ mx2-64x512
 mx2-8x64
 mx2-96x768
 ```
-<!-- ev: accepted -->
 
 A profile can be absent from the list for two reasons: the server has more network interfaces than the profile allows, or the image has an allowed-use expression that does not fit the profile.
 

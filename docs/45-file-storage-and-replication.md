@@ -1,6 +1,4 @@
 # Sharing files with a VPC file share and replicating it
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a zonal file share, mount it on an app server, replicate it to another zone, fail over to the zone replica, and replicate the new source to us-south.
 
@@ -99,7 +97,6 @@ Local                  0.0.0.0/0
 Name                   app-nfs-in
 Remote                 vpct-prod-app-sg
 ```
-<!-- ev: sg -->
 
 ## Step 2: Create the share and its mount target
 
@@ -169,7 +166,6 @@ Transit Encryption          none
 Created                     2026-10-30T08:16:00+00:00
 Access Protocol             nfs4
 ```
-<!-- ev: share -->
 
 Read the mount path:
 
@@ -196,7 +192,6 @@ Transit Encryption          none
 Created                     2026-10-30T08:16:00+00:00
 Access Protocol             nfs4
 ```
-<!-- ev: mt -->
 
 ## Step 3: Mount the share
 
@@ -225,7 +220,6 @@ Solving dependencies...
 Filesystem                                        Size  Used Avail Use% Mounted on
 10.20.1.17:/249535af_4dd6_4ab8_801d_1ed3a4196f14   11G  384K   10G   1% /mnt/share
 ```
-<!-- ev: mount -->
 
 `-o sec=sys` sets the NFS security flavour. Without it the Ubuntu 26.04 client mounted with `sec=null`, and every write failed with `Permission denied`. The share is mounted without encryption in transit here. IBM says encryption in transit costs performance and needs a benchmark of your workload.
 
@@ -297,7 +291,6 @@ Replication status                 active
 Replication status reasons         Status code   Status message
 {"completed_at":"2026-10-30T08:16:46.000Z","data_transferred":22687,"started_at":"2026-10-30T08:16:45.000Z"}
 ```
-<!-- ev: replica -->
 
 The replica is read-only. Its `Replication status` is `active` after the first sync.
 
@@ -323,7 +316,6 @@ Replication role                   source
 Replication status                 failover_pending
 Replication status reasons         Status code   Status message
 ```
-<!-- ev: failover -->
 
 A failover swaps the roles. The share in us-east-2 becomes the source and the share in us-east-1 becomes its replica.
 
@@ -376,7 +368,6 @@ Created                     2026-10-30T08:17:09+00:00
 Access Protocol             nfs4
 mount path: 10.20.65.6:/a6a4af91_c796_4a37_8093_d2d9147cac17
 ```
-<!-- ev: mt2 -->
 
 On server 01:
 
@@ -394,7 +385,6 @@ $ cat /mnt/replica/hello.txt
 $ echo "written after failover" > /mnt/replica/after.txt
 written on vpct-prod-app-z1-01
 ```
-<!-- ev: read -->
 
 IBM says a server in another zone can mount a share through a mount target in the share's zone, and that performance can be impacted when the server and the share are in different zones.
 
@@ -423,7 +413,6 @@ Replication role                   none
 Replication status                 none
 Replication status reasons         Status code   Status message
 ```
-<!-- ev: delold -->
 
 Run `sudo umount /mnt/share` on server 01. The `ibmcloud` commands run on your computer. Wait until `share-mount-targets` lists no mount target before the `share-delete`. After the delete, the share in us-east-2 can still show `Replication role source` for a short time. Wait until the last command shows `Replication role none`: until then the us-south replica fails with `shares_replica_cannot_be_created`.
 
@@ -510,7 +499,6 @@ Replication role                   replica
 Replication status                 active
 Replication status reasons         Status code   Status message
 ```
-<!-- ev: xr -->
 
 If the account already holds the authorization, for example from an earlier run, its creation fails with `policy_conflict_error` (status 409). The existing rule then does the work.
 
@@ -572,7 +560,6 @@ Target vpct-prod-app-z1-01-vni0 is detached.
 No file shares found
 No file shares found
 ```
-<!-- ev: teardown -->
 
 Next is chapter 46, Object Storage.
 

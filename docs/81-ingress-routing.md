@@ -1,6 +1,4 @@
 # Routing traffic that arrives from a Transit Gateway
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create an ingress route table in vpct-prod for traffic from the Transit Gateway, add a drop route for the dev range, and test which direction it stops.
 
@@ -93,7 +91,6 @@ Error target name: route_transit_gateway_ingress, type: field
 Error target value: true
 Trace ID: 00000194-0000-4000-8000-000000000194
 ```
-<!-- ev: s1 -->
 
 The list does not show the ingress flags. The create output does. A second table with the same flag is refused.
 
@@ -120,7 +117,6 @@ Destination   10.0.0.0/8
 Priority      2
 Zone          us-east-1
 ```
-<!-- ev: s2 -->
 
 The prod app subnet is in zone 1, so these two routes are enough for the test. The routes of other zones were not made or tested.
 
@@ -144,7 +140,6 @@ Connection to 10.20.1.31 22 port [tcp/ssh] succeeded!
 $ nc -zv -w 4 10.20.1.31 22   (from shared)
 Connection to 10.20.1.31 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: s3 -->
 
 Everything still works. The drop route on `10.30.0.0/16` stops nothing, because the destination of traffic that arrives in prod is a prod address. Packets from dev have the prod server as their destination, and the replies to a prod connection to dev also have a prod address. A route on the dev range matches only traffic going to dev.
 
@@ -170,7 +165,6 @@ nc: connect to 10.20.1.31 port 22 (tcp) timed out: Operation now in progress
 $ nc -zv -w 4 10.30.0.5 22   (from prod)
 nc: connect to 10.30.0.5 port 22 (tcp) timed out: Operation now in progress
 ```
-<!-- ev: s3d -->
 
 This stops dev, and also shared services, and also the replies to connections that prod starts. Prod can no longer reach dev, because the replies are dropped. An ingress route cannot tell one source from another. To stop dev alone, use a network ACL rule on the source range, or a security group rule.
 
@@ -193,7 +187,6 @@ Connection to 10.20.1.31 22 port [tcp/ssh] succeeded!
 $ nc -zv -w 4 10.30.0.5 22   (from prod)
 Connection to 10.30.0.5 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: s3c -->
 
 Both paths work again for that server. The longer prefix beats the drop route at equal priority.
 
@@ -220,7 +213,6 @@ Deleting routing table vpct-prod-tgw-ingress-rt from vpc vpct-prod under account
 OK
 Routing table vpct-prod-tgw-ingress-rt is deleted.
 ```
-<!-- ev: s4 -->
 
 The table was deleted with its four routes in it, and prod could reach dev again.
 

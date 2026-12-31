@@ -1,6 +1,4 @@
 # Running Terraform in an IBM Cloud Schematics workspace
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Run chapter 14's Terraform in an IBM Cloud Schematics workspace in Washington: upload it, plan, apply, destroy, then delete the workspace.
 
@@ -119,7 +117,6 @@ owner   <your-user-name>
 OK
 ```
 
-<!-- ev: ws-new -->
 
 Save the workspace ID from the first line:
 
@@ -148,7 +145,6 @@ Upload Status   true
 OK
 ```
 
-<!-- ev: ws-upload -->
 
 Schematics scans the files. Wait until the status is `INACTIVE` before Step 5:
 
@@ -160,7 +156,6 @@ ibmcloud schematics workspace get --id "$WS" --output json | jq -r .status
 INACTIVE
 ```
 
-<!-- ev: ws-inactive -->
 
 ## Step 5: Plan
 
@@ -176,7 +171,6 @@ Activity ID   <activity-id>
 OK
 ```
 
-<!-- ev: ws-plan -->
 
 The plan runs as a job. Check its status until it is `COMPLETED`, then read the log:
 
@@ -192,7 +186,6 @@ COMPLETED
  <date> <time> Terraform plan | Plan: 4 to add, 0 to change, 0 to destroy.
 ```
 
-<!-- ev: ws-plan -->
 
 ## Step 6: Apply
 
@@ -217,7 +210,6 @@ ibmcloud schematics logs --id "$WS" --act-id "$ACT" | grep -E 'complete'
  <date> <time> Terraform refresh | data.ibm_resource_group.lab: Read complete after 0s [id=<resource-group-id>]
 ```
 
-<!-- ev: ws-apply -->
 
 The status of the workspace is now `ACTIVE`.
 
@@ -233,13 +225,11 @@ Tags:                chapter:14,owner:<your-user-name>,project:vpc-tutorials,sch
 Tags:                chapter:15,owner:<your-user-name>,project:vpc-tutorials,schematics:us-east.workspace.vpct-tf-test-ws.<suffix>,series:1
 ```
 
-<!-- ev: ws-tags -->
 
 Schematics adds a `schematics:<workspace-id>` user tag to the VPC and to the workspace. The VPC keeps `chapter:14`, because the Terraform is chapter 14's. The three defaults carry only the four tags from `main.tf`.
 
 Schematics also attaches a service tag of the same name to the `vpct-lab` resource group, which the Terraform only reads. That tag stays after the workspace is deleted, and IBM states that no user can detach a service tag.
 
-<!-- ev: ws-service-tag -->
 
 ## Step 8: Destroy the resources
 
@@ -260,7 +250,6 @@ ibmcloud schematics logs --id "$WS" --act-id "$ACT" | grep -E 'Destroy complete'
  <date> <time> Terraform destroy | Destroy complete! Resources: 4 destroyed.
 ```
 
-<!-- ev: ws-destroy -->
 
 ## Step 9: Delete the workspace
 
@@ -277,7 +266,6 @@ OK
 0
 ```
 
-<!-- ev: ws-delete -->
 
 ## If it fails
 

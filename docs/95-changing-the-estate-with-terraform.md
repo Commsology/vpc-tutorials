@@ -1,6 +1,4 @@
 # Changing the estate with Terraform and finding drift
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Change one variable of the estate module, read the plan, apply it, then change a resource by hand and find the drift with a refresh-only plan.
 
@@ -89,7 +87,6 @@ Plan: 4 to add, 4 to change, 0 to destroy.
   ibm_resource_tag.server_vni["app-z1-01"] will be updated in-place
   ibm_resource_tag.server_vni["web-z1-01"] will be updated in-place
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Apply
 
@@ -105,7 +102,6 @@ ssh-ok
 $ ibmcloud is sg vpct-prod-bastion-sg --output json | jq '[.rules[]|select(.remote.cidr_block=="192.0.2.10/32")]|length'
 1
 ```
-<!-- ev: s2 -->
 
 The apply also updated two network ACLs and two tag resources in place. The tags were set again to the module's values, so tags added by hand to those resources are lost.
 
@@ -136,7 +132,6 @@ $ terraform plan -refresh-only -input=false -var series=9 -var-file=est.tfvars
         ]
 (also reported as changed: the app server, three security groups, the prod and shared VPCs and two tag resources, which still held the changes from the first apply and the hand work of chapters 92 to 94)
 ```
-<!-- ev: s3 -->
 
 The module tracks the VPC's tags, so the plan reports the new tag as a change to `tags`.
 
@@ -155,7 +150,6 @@ $ terraform plan -refresh-only -input=false -var series=9 -var-file=est.tfvars  
   # ibm_resource_tag.server_vni["app-z1-01"] has changed     tags added by hand
   # ibm_resource_tag.server_vni["web-z1-01"] has changed     tags added by hand
 ```
-<!-- ev: s5 -->
 
 Each line is something done outside the module: volumes attached, security groups and rules made by hand, tags added. The refresh-only plan does not say who did it.
 
@@ -181,7 +175,6 @@ Apply complete! Resources: 0 added, 5 changed, 4 destroyed.
 $ ibmcloud resource search 'name:vpct-dev AND tags:"tag:drift-demo"'
 No resources found
 ```
-<!-- ev: s4 -->
 
 An apply puts back what the module owns. It does not remove a resource the module does not know. The security groups, volumes and attachments made by hand in the earlier chapters stay, and they stay in the drift list.
 

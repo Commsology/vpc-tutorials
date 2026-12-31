@@ -1,6 +1,4 @@
 # Why can't my VPC server reach another private address?
-<!-- evidence: none -->
-<!-- style: v1 -->
 
 Work through the checks in order when a connection to a private address fails, from the target's state to route tables, security groups and network ACLs.
 

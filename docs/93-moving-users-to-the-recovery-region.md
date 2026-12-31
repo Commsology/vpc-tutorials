@@ -1,6 +1,4 @@
 # Moving users to the recovery region with DNS and a balancer
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Put a network load balancer in front of the recovery app server, point the private DNS name at it, and check that a client in each region reaches it.
 
@@ -97,7 +95,6 @@ $ ibmcloud is load-balancer-pool-members vpct-dr-prod-app-nlb <pool-id>
 10.120.1.5 ok
 (the east balancer vpct-prod-app-nlb, built the same way: 10.20.1.8, member 10.20.1.5 ok, active 10:44:26)
 ```
-<!-- ev: s1 -->
 
 ## Step 2: Permit the recovery VPCs
 
@@ -115,7 +112,6 @@ $ ibmcloud dns permitted-network-add <zone-id> --vpc-crn <vpct-dr-prod-crn>    S
 $ ibmcloud dns permitted-network-add <zone-id> --vpc-crn <vpct-dr-hub-crn>     State ACTIVE
 (the commands ran with the DNS Services instance targeted: ibmcloud dns instance-target vpct-dns)
 ```
-<!-- ev: s2 -->
 
 The DNS Services instance is global, so the same commands work with either region targeted.
 
@@ -137,7 +133,6 @@ Name  app.vpct.internal
 TTL   60
 (the update needs --name and --ipv4; with --ipv4 alone it fails: "Resource record name can not be empty.")
 ```
-<!-- ev: s3 -->
 
 The update needs `--name` as well as `--ipv4`. With `--ipv4` alone it fails.
 
@@ -158,7 +153,6 @@ Change at 10:54:44. Polled every 5 seconds from 10:55:02:
 From the prod app server (us-east): curl http://app.vpct.internal:8080 -> app served from us-south
 From the prod web server (us-east): curl http://10.120.1.7:8080 -> timed out (8 s)
 ```
-<!-- ev: s4 -->
 
 Both clients use the DNS Services resolvers. The change was made at 10:54:44 with a TTL of 60. Both clients still had the old address 18 seconds later, and both had the new one within 37 seconds. A client keeps the old answer for part of the TTL, at most 60 seconds here.
 

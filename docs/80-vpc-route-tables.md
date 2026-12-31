@@ -1,6 +1,4 @@
 # Controlling traffic with custom VPC route tables
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a custom route table in vpct-prod, attach it to one subnet, add a route that drops traffic to the shared VPC, and see how priority and action decide.
 
@@ -91,7 +89,6 @@ Zone          us-east-1
 $ ssh ubuntu@<app-server> 'nc -zv -w 4 <shared-server> 22'
 nc: connect to 10.40.0.14 port 22 (tcp) timed out: Operation now in progress
 ```
-<!-- ev: s0 -->
 
 The connection times out. The subnet uses the default table, so the drop applies.
 
@@ -131,7 +128,6 @@ ID                                          Name                   Status   Is d
 r014-00000190-0000-4000-8000-000000000190   vpct-prod-egress-rt    stable   false        2026-10-31T18:48:18+00:00
 r014-00000191-0000-4000-8000-000000000191   vpct-prod-default-rt   stable   true         2026-10-29T17:54:44+00:00
 ```
-<!-- ev: s1 -->
 
 The new table has no routes. Its ingress flags are all false.
 
@@ -147,7 +143,6 @@ ssh -J ubuntu@<bastion-floating-ip> ubuntu@<app-server> 'nc -zv -w 4 <shared-ser
 $ ssh ubuntu@<app-server> 'nc -zv -w 4 <shared-server> 22'   (subnet now on vpct-prod-egress-rt, which has no routes)
 Connection to 10.40.0.14 22 port [tcp/ssh] succeeded!
 ```
-<!-- ev: s2 -->
 
 The connection succeeds. A subnet uses the one table you attach, so the drop route in the default table no longer applies to it. The empty custom table leaves the system routes, which carry the traffic to the Transit Gateway. This is why a subnet that moves to a custom table loses the default table's routes, such as a VPN route.
 
@@ -168,7 +163,6 @@ Zone          us-east-1
 $ nc -zv -w 4 <shared-server> 22
 nc: connect to 10.40.0.14 port 22 (tcp) timed out: Operation now in progress
 ```
-<!-- ev: s3 -->
 
 The connection fails and no message says why. The packets are dropped. The route gets priority 2 unless you set one.
 
@@ -211,7 +205,6 @@ $ ibmcloud is vpc-routing-table-route-create ... --destination 10.40.0.0/16 --ac
 Name          vpct-prod-third-rt
 Priority      4
 ```
-<!-- ev: s4 -->
 
 With the delegate route at priority 0 the connection succeeds, and with it at priority 3 the drop route wins and the connection fails. The lower number wins. The CLI accepted a drop route and a delegate route to one destination, and a third route to the same destination. IBM's rule that only two `deliver` routes may share a destination did not stop them.
 
@@ -246,7 +239,6 @@ Deleting route vpct-prod-default-drop-shared-rt for routing table vpct-prod-defa
 OK
 Route vpct-prod-default-drop-shared-rt is deleted.
 ```
-<!-- ev: s5 -->
 
 The table was deleted with its three routes still in it. Delete the drop route you added to the default table too.
 

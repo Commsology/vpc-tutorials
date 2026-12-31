@@ -1,6 +1,4 @@
 # Controlling subnet traffic with network ACLs in IBM VPC
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create network ACLs for the web, app and management subnets of vpct-prod, add rules to each, attach them, and read back what they allow and deny.
 
@@ -124,7 +122,6 @@ VPC              ID                                          Name
 Resource group   ID                                 Name
                  0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: acl-create -->
 
 Check the new ACLs have no rules:
 
@@ -136,7 +133,6 @@ ibmcloud is network-acl-rules vpct-prod-web-acl --vpc vpct-prod
 Listing rules of network ACL vpct-prod-web-acl under account <redacted> as user <redacted>...
 No rules were found.
 ```
-<!-- ev: acl-rules-empty -->
 
 ## Step 2: Add the web ACL rules
 
@@ -185,7 +181,6 @@ Destination   0.0.0.0/0
 Protocol      icmp_tcp_udp
 Created       2026-11-02T12:43:15+00:00
 ```
-<!-- ev: rule-add-first -->
 
 ## Step 3: Add the app ACL rules
 
@@ -330,7 +325,6 @@ ID                                     Name                    Action   IP versi
                                                                                      Destination ports: Min=53,Max=53
 00000033-0000-4000-8000-000000000033   deny-all-out            deny     ipv4         any                                  0.0.0.0/0      0.0.0.0/0           2026-11-02T12:44:22+00:00
 ```
-<!-- ev: rules -->
 
 Check that each direction lists its rules in the order of the tables, with the deny rule last.
 
@@ -369,7 +363,6 @@ VPC                 ID                                          Name
 Resource group      ID                                 Name
                     0123456789abcdef0123456789abcdef   vpct-lab
 ```
-<!-- ev: subnet-update -->
 
 ## Step 7: Tag the ACLs
 
@@ -386,7 +379,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 8: Check the attachment
 
@@ -406,7 +398,6 @@ vpct-prod-web-z1	us-east-1	vpct-prod-web-acl
 vpct-prod-web-z2	us-east-2	vpct-prod-web-acl
 vpct-prod-web-z3	us-east-3	vpct-prod-web-acl
 ```
-<!-- ev: subnets -->
 
 The three web subnets show `vpct-prod-web-acl`, the three app subnets `vpct-prod-app-acl` and the three management subnets `vpct-prod-mgmt-acl`.
 
@@ -462,7 +453,6 @@ Deleting network ACL vpct-prod-mgmt-acl under account <redacted> as user <redact
 OK
 Network ACL vpct-prod-mgmt-acl is deleted.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 23, security groups, which control traffic at the server instead of the subnet.
 

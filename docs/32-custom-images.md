@@ -1,6 +1,4 @@
 # Creating, exporting and importing a custom VPC image
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Make an image from a server's boot volume, export it to Object Storage as a qcow2 file, and import that file as a second custom image.
 
@@ -113,7 +111,6 @@ Details about bucket vpct-images-nrt29b:
 Region: us-east
 Class: Standard
 ```
-<!-- ev: cos -->
 
 `service-instance-create` asks you to choose a deployment when the plan has more than one, and fails without a terminal. The catalogue lists `premium-global-deployment` and `premium-global-deployment-iam` for the `standard` plan; the command names the second, the IAM one. The `ibmcloud cos` commands read the instance from the plug-in's configuration file, so `config crn` must point at the instance you just made before any `cos` command runs. Bucket names are unique across all of Object Storage, so add a suffix of your own. Chapter 46 uses this instance again.
 
@@ -129,7 +126,6 @@ ibmcloud iam authorization-policies --output json | jq -c '.[] | select(.subject
 {"id":"00000077-0000-4000-8000-000000000077","source":["accountId=<other-account>","serviceName=is","resourceType=image"],"target":["accountId=<redacted>","serviceName=cloud-object-storage"],"roles":["Reader"]}
 {"id":"00000078-0000-4000-8000-000000000078","source":["accountId=<redacted>","serviceName=is","resourceType=image"],"target":["accountId=<redacted>","serviceName=cloud-object-storage"],"roles":["Reader","Writer"]}
 ```
-<!-- ev: auth-list -->
 
 Then create one for this instance only. Reader lets the service import. Writer lets it export:
 
@@ -150,7 +146,6 @@ Target service name:       cloud-object-storage
 Target service instance:   00000075-0000-4000-8000-000000000075
 Roles:                     Reader, Writer
 ```
-<!-- ev: auth-create -->
 
 ## Step 3: Stop the server
 
@@ -167,7 +162,6 @@ Type      stop
 Created   2026-10-29T21:55:51+00:00
 Status                                stopped
 ```
-<!-- ev: stop-c -->
 
 ## Step 4: Create an image from the boot volume
 
@@ -205,7 +199,6 @@ Allowed Use Bare Metal Server   true
 Allowed Use Instance            true
 Zones                           Name   Href
 ```
-<!-- ev: image-create -->
 
 The status goes from `pending` to `partially_available` and then `available`. Wait until it is `available`:
 
@@ -221,7 +214,6 @@ elapsed  status
 410s pending
 545s available
 ```
-<!-- ev: image-wait -->
 
 Start the server again:
 
@@ -261,7 +253,6 @@ Found 1 object in bucket 'vpct-images-nrt29b':
 Name                                                         Last Modified (UTC)        Object Size   
 vpct-prod-web-image-v1-vpct-prod-web-image-v1-export.qcow2   Oct 29, 2026 at 22:05:37   2.61 GiB   
 ```
-<!-- ev: export-all -->
 
 ## Step 6: Import the file as a new image
 
@@ -301,7 +292,6 @@ Allowed Use Instance            true
 
 461s available
 ```
-<!-- ev: import-all -->
 
 ## Step 7: Tag and use the images
 
@@ -321,7 +311,6 @@ Listing images in resource group vpct-lab and region us-east under account <reda
 r014-0000007a-0000-4000-8000-00000000007a   vpct-prod-web-image-v1   available   private      vpct-lab         cloud_init
 r014-0000007d-0000-4000-8000-00000000007d   vpct-prod-web-image-v2   available   private      vpct-lab         cloud_init
 ```
-<!-- ev: tags -->
 
 Chapter 36 builds the web tier's instance template from `vpct-prod-web-image-v2`.
 
@@ -348,7 +337,6 @@ Delete 'vpct-prod-web-image-v1-vpct-prod-web-image-v1-export.qcow2' from bucket 
 OK
 Successfully deleted bucket 'vpct-images-nrt29b'. The bucket name 'vpct-images-nrt29b' will be available for reuse after 15 minutes.
 ```
-<!-- ev: teardown -->
 
 Next is chapter 33, placement groups.
 

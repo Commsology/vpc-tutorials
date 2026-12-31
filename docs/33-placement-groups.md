@@ -1,6 +1,4 @@
 # Spreading VPC servers across hosts with a placement group
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Create a host spread placement group, put two app servers in it, check where each server sits, and see which changes IBM does not allow afterwards.
 
@@ -77,7 +75,6 @@ Strategy         host_spread
 Resource Group   vpct-lab
 Created          2026-10-29T22:14:07+00:00
 ```
-<!-- ev: pg-create -->
 
 IBM says the strategy cannot be changed after creation. To change it, delete the group and create a new one.
 
@@ -164,7 +161,6 @@ Creating instance vpct-prod-app-z1-02 in resource group vpct-lab under account <
 Placement                             ID                                          Name               Resource type
                                       r014-0000007e-0000-4000-8000-00000000007e   vpct-prod-app-pg   placement_group
 ```
-<!-- ev: servers -->
 
 If a server fails to provision because no separate host is free, IBM says the placement is not retried. Stop and start the server to try again.
 
@@ -187,7 +183,6 @@ The tags were attached
 The tags were attached
 The tags were attached
 ```
-<!-- ev: tags -->
 
 ## Step 4: Check where the servers sit
 
@@ -228,7 +223,6 @@ Created          2026-10-29T22:14:07+00:00
   }
 }
 ```
-<!-- ev: where -->
 
 The placement group shows its strategy. Each server shows the placement group it belongs to.
 
@@ -250,7 +244,6 @@ Error code: placement_group_in_use
 Error message: placement group is referenced by one or more instances
 Trace ID: 00000084-0000-4000-8000-000000000084
 ```
-<!-- ev: delete-try -->
 
 IBM says a group with servers cannot be deleted, and that a server cannot be moved out of a group. To remove a server from a group, delete the server.
 
@@ -290,7 +283,6 @@ Placement group vpct-prod-app-pg is deleted.
 --- leftover volumes and interfaces naming vpct-prod-app-z1
 (none)
 ```
-<!-- ev: teardown -->
 
 Next is chapter 34, dedicated hosts.
 

@@ -1,7 +1,5 @@
 # Install the IBM Cloud CLI and create an API key
 
-<!-- evidence: executed -->
-<!-- style: v1 -->
 
 Install the IBM Cloud CLI and the VPC plug-in, create an API key with the CLI, log in with it, and target the us-east region for the later chapters.
 
@@ -63,7 +61,6 @@ ibmcloud 2.48.1 (38ea1e00d-2026-10-21T16:03:06+00:00)
 Copyright IBM Corp. 2014, 2026
 ```
 
-<!-- ev: ibmcloud-version -->
 
 The output shows the CLI version number. To update an installed CLI later, run `ibmcloud update`.
 
@@ -99,7 +96,6 @@ drwxr-xr-x  3 <user>  wheel    96 Oct 29 06:57 ..
 drwx------@ 3 <user>  wheel    96 Oct 29 06:57 plugins
 ```
 
-<!-- ev: ibmcloud-home -->
 
 The CLI creates and uses the `.bluemix` folder inside `IBMCLOUD_HOME`. It holds `config.json` and the `plugins` folder. The CLI does not read the plug-ins in `~/.bluemix`, so step 3 downloads every plug-in again, about 200 MB in all. Set `IBMCLOUD_HOME` again in every new command line window before you use `ibmcloud`.
 
@@ -121,7 +117,6 @@ Plug-ins used in the series, and the command each adds:
 | `dl-cli` | `ibmcloud dl` | Direct Link |
 | `backup-recovery` | `ibmcloud br` | IBM Cloud Backup and Recovery |
 
-<!-- ev: plugin-namespaces -->
 
 Install them in one command:
 
@@ -206,7 +201,6 @@ ibmcloud plugin install vpc-infrastructure tg-cli cloud-dns-services schematics 
     Plug-in 'backup-recovery 1.5.0' was successfully installed into <scratch>/ich-tester/.bluemix/plugins/backup-recovery. Use 'ibmcloud plugin show backup-recovery' to show its details.
     ```
 
-<!-- ev: plugin-install -->
 
 The install took about one minute. List the installed plug-ins:
 
@@ -229,7 +223,6 @@ tg-cli[tg]                                      0.8.29             true
 vpc-infrastructure[infrastructure-service/is]   17.3.1             true
 ```
 
-<!-- ev: plugin-list -->
 
 The `Plugin Name` column lists all nine plug-ins. Seven show a short name in square brackets. Your version numbers can be higher than these. To update the plug-ins later, run `ibmcloud plugin update`.
 
@@ -263,7 +256,6 @@ ibmcloud iam api-key-create vpct-lab-cli -d "CLI key for the VPC tutorials" --fi
 created
 ```
 
-<!-- ev: key-create-file -->
 
 Make the key file readable by you only:
 
@@ -274,7 +266,6 @@ ls -l ~/vpct/key.json
 
 The mode at the start of the line is `-rw-------`.
 
-<!-- ev: key-file-mode -->
 
 !!! warning
     The key is shown only at the time of creation. If you lose the file, you create a new key. A user API key inherits all the access that your user has. Whether that access works outside the account where the key was created depends on the External Identity Interactions setting, which defaults to **Limited** for new accounts. Treat the key like a password and never share it. [IBM: Managing user API keys](https://cloud.ibm.com/docs/iam?topic=iam-userapikey)
@@ -295,7 +286,6 @@ cut -d= -f1 ~/vpct/.env; ls -l ~/vpct/.env
 
 The first line of the output is `IBMCLOUD_API_KEY`, and the mode of the file is `-rw-------`.
 
-<!-- ev: env-check -->
 
 Delete the key file, so that the key is in one file only:
 
@@ -333,7 +323,6 @@ Account:          <redacted> (<redacted>) <-> <redacted>
 Resource group:   No resource group targeted, use 'ibmcloud target -g RESOURCE_GROUP'
 ```
 
-<!-- ev: login-key -->
 
 The output shows `Logging in with API key from environment variable...`, then the account and the region `us-east`. If you have more than one account, `ibmcloud login` prompts you to select one. When a newer CLI version exists, the login ends with `Do you want to update? [y/N] >`. Answer `N` to continue, or run `ibmcloud config --check-version=false` to stop the check. Chapter 11 creates the `vpct-lab` resource group and targets it. This chapter sets no resource group.
 
@@ -353,7 +342,6 @@ Account:          <redacted> (<redacted>) <-> <redacted>
 Resource group:   No resource group targeted, use 'ibmcloud target -g RESOURCE_GROUP'
 ```
 
-<!-- ev: target-no-rg -->
 
 The `Region` field shows `us-east`. Show the account:
 
@@ -378,7 +366,6 @@ PoC (Commercial Proof of Concept)   false
 HIPAA Supported                     false
 ```
 
-<!-- ev: account-show -->
 
 Check that the account is the one you meant to use. Every later chapter creates resources in the account that these commands show. The `Account Owner` and `Linked Softlayer Account` lines hold other people's details when the account is shared, so do not paste this output into a ticket or a chat.
 
@@ -398,7 +385,6 @@ us-east-2   us-east   available   WDC06         us-east-wdc06-a
 us-east-3   us-east   available   WDC07         us-east-wdc07-a
 ```
 
-<!-- ev: zones -->
 
 The output lists the zones `us-east-1`, `us-east-2` and `us-east-3`.
 
@@ -427,7 +413,6 @@ IBM documents the console route for a user API key. Use it in place of step 5, t
 
 ![The Create IBM Cloud API key form with the name vpct-lab-cli, the description CLI key for the VPC tutorials, Disable the leaked key selected, Set expiration cleared and Session management set to No](images/10/iam-create-api-key-form-vpct-lab-cli.png)
 
-<!-- ev: create-api-key-form -->
 
 1. Click **Create**.
 1. Copy the key. IBM's page offers **Show**, **Copy** and **Download** for the dialog that follows.
@@ -448,7 +433,6 @@ ibmcloud iam api-keys --output JSON | jq -r ".[] | select(.name==\"vpct-lab-cli\
 vpct-lab-cli	CLI key for the VPC tutorials	false	2026-10-28T16:36+0000
 ```
 
-<!-- ev: key-list -->
 
 The `locked` value is `false`. A locked key cannot be deleted until it is unlocked. Delete the key. The `-f` option deletes without asking for confirmation:
 
@@ -462,7 +446,6 @@ OK
 API key vpct-lab-cli is deleted
 ```
 
-<!-- ev: key-delete -->
 
 Check that no key of that name is left:
 
@@ -474,7 +457,6 @@ ibmcloud iam api-keys --output JSON | jq -r "[.[] | select(.name==\"vpct-lab-cli
 0
 ```
 
-<!-- ev: key-delete-check -->
 
 Then delete the `.env` file, or remove its `IBMCLOUD_API_KEY` line.
 
