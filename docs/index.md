@@ -54,4 +54,4 @@ The series and the chapters in each:
 Each series ends with a checkpoint: Terraform, run by Schematics, that builds the estate as it
 stands at that point. Apply the checkpoint before a series to start there.
 
-The chapters are being written. This page lists the plan.
+All of these chapters are written. Of the 84 chapters, 71 were run in a lab account, 10 are cited from IBM pages and were not run, and 3 are introductions with no steps. Chapter 01 explains the difference.
